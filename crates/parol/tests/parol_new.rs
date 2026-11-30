@@ -5,6 +5,9 @@ use std::{
     sync::OnceLock,
 };
 
+#[cfg(unix)]
+use std::os::unix::fs::PermissionsExt;
+
 use assert_cmd::{Command, cargo::cargo_bin_cmd};
 use owo_colors::OwoColorize;
 use tempfile::tempdir;
@@ -106,7 +109,9 @@ fn copy_directory_contents<P: AsRef<Path>>(
             }
 
             fs::copy(&source_path, &target_path)?;
-
+            // Normalize file permissions to avoid git diff permission mismatches
+            #[cfg(unix)]
+            fs::set_permissions(&target_path, fs::Permissions::from_mode(0o644))?;
             // Log version-affected files specifically
             if file_name == "Cargo.toml" {
                 std::io::stderr().write_all(
@@ -155,6 +160,10 @@ fn copy_directory_for_diff<P: AsRef<Path>>(
                 fs::create_dir_all(parent)?;
             }
             fs::copy(&source_path, &target_path)?;
+
+            // Normalize file permissions to avoid git diff permission mismatches
+            #[cfg(unix)]
+            fs::set_permissions(&target_path, fs::Permissions::from_mode(0o644))?
         }
     }
 
