@@ -1,0 +1,29 @@
+{
+    "name": "Parol Dev Container",
+    "image": "mcr.microsoft.com/devcontainers/rust:latest",
+    "features": {
+        "ghcr.io/devcontainers/features/dotnet:1": {
+            "version": "10"
+        }
+    },
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "rust-lang.rust-analyzer",
+                "ms-dotnettools.csharp",
+                "ms-dotnettools.vscode-dotnet-runtime",
+                "eamodio.gitlens",
+                "jsinger67.parol-vscode"
+            ],
+            "settings": {
+                "rust-analyzer.checkOnSave.command": "clippy",
+                "dotnet.defaultSolutionOrFolder": ""
+            }
+        }
+    },
+    "postCreateCommand": "rustup component add rustfmt clippy && dotnet --version && cargo --version && cargo install parol && cargo install parol-ls",
+    "remoteUser": "vscode",
+    "mounts": [
+        "source=${localEnv:HOME}${localEnv:USERPROFILE}/.cargo,target=/home/vscode/.cargo,type=bind"
+    ]
+}
