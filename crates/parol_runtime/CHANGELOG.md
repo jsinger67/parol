@@ -5,6 +5,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## 5.0.4 - Not released yet
+
+- using updated syntree-layout 0.5.1 to enable update to syntree 0.20
+
 ## 5.0.3 - 2026-10-31
 
 - Update syntree_layout from 0.4.0 to 0.5.0 and syntree from 0.18.0 to 0.19.0

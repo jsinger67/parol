@@ -966,7 +966,7 @@ dependencies = [
  "serde",
  "serde_json",
  "syn 3.0.10",
- "syntree 0.20.3",
+ "syntree",
  "syntree_layout",
  "tempfile",
  "thiserror",
@@ -994,7 +994,7 @@ dependencies = [
  "scnr2",
  "serde",
  "serde_json",
- "syntree 0.20.3",
+ "syntree",
  "thiserror",
  "url",
 ]
@@ -1020,7 +1020,7 @@ dependencies = [
  "quickcheck",
  "quickcheck_macros",
  "scnr2",
- "syntree 0.20.3",
+ "syntree",
  "syntree_layout",
  "thiserror",
 ]
@@ -1453,24 +1453,17 @@ dependencies = [
 
 [[package]]
 name = "syntree"
-version = "0.19.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "405a3fe0a84d49fc0013dca61b09e29f59e268b9bd45c0c7abd3ad6ff28ab99b"
-
-[[package]]
-name = "syntree"
 version = "0.20.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0b11f3c4647db2a806205e16755a70d5c2faa0c84d06de50454282fee7fea944"
 
 [[package]]
 name = "syntree_layout"
-version = "0.5.0"
+version = "0.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f1cd199782ff53ff3f11ecbeff9d0d586800598354e3352d325261ade3c903bb"
+checksum = "9b9e52318907aeb990b34d727379735ac8a57bbb2fbbf1a1188cb9425c19ba18"
 dependencies = [
- "anyhow",
- "syntree 0.19.1",
+ "syntree",
  "thiserror",
  "xml_writer",
 ]
