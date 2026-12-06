@@ -13,6 +13,9 @@ file.
   - Update `@types/node` from 26.6.4 to 26.6.5.
   - Update Prettier from 3.9.9 to 3.9.10.
   - Update TypeScript-ESLint packages to 8.71.1.
+  - Update transitive `qs` from 6.15.3 to 6.17.1.
+  - Update transitive `@azure/msal-node` from 6.0.1 to 7.2.4 and `@azure/identity` from 4.13.3 to
+    4.14.1.
 
 ## v0.6.1 - 2026-10-10
 
