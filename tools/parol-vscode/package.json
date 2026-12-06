@@ -9,7 +9,7 @@
   "license": "SEE LICENSE IN LICENSE",
   "publisher": "jsinger67",
   "description": "Language extension for `parol`",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "repository": {
     "url": "https://github.com/jsinger67/parol.git",
     "type": "git",
@@ -109,6 +109,7 @@
     "fix": "prettier --write . && eslint ./src --fix"
   },
   "overrides": {
+    "cross-spawn": "^7.1.0",
     "uuid": "^14.0.0"
   }
 }

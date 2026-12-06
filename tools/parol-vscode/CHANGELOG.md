@@ -5,14 +5,23 @@ All notable changes to the "parol-vscode" extension will be documented in this f
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this
 file.
 
-## v0.6.1 - Not yet released
+## v0.6.2 - 2026-12-06
 
-* Dependency maintenance and security updates:
-  * Update `vscode-languageclient` from 9.0.1 to 10.1.2.
-  * Update `@types/vscode` to 1.140.0 for latest VS Code API support.
-  * Update `@types/node` and other development dependencies.
-  * Update TypeScript-ESLint packages to latest versions.
-  * Update `eslint` and other development tools.
+- Dependency maintenance and security updates:
+  - Fix vulnerability CVE-2026-137198 ([#1428](https://github.com/jsinger67/parol/issues/1428)).
+  - Override `cross-spawn` with `^7.1.0` and update the lockfile to `cross-spawn` 7.1.2.
+  - Update `@types/node` from 26.6.4 to 26.6.5.
+  - Update Prettier from 3.9.9 to 3.9.10.
+  - Update TypeScript-ESLint packages to 8.71.1.
+
+## v0.6.1 - 2026-10-10
+
+- Dependency maintenance and security updates:
+  - Update `vscode-languageclient` from 9.0.1 to 10.1.2.
+  - Update `@types/vscode` to 1.140.0 for latest VS Code API support.
+  - Update `@types/node` and other development dependencies.
+  - Update TypeScript-ESLint packages to latest versions.
+  - Update `eslint` and other development tools.
 
 ## v0.6.0 - 2026-05-11
 
