@@ -5,9 +5,28 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
-## 5.0.6 - Not released yet
+## 5.0.6 - 2026-12-07
 
-- using updated syntree-layout 0.5.1 to enable update to syntree 0.20
+- **Dependency fixes**:
+  - Fix dependency conflict between `syntree 0.19.0` and `syntree_layout 0.5.1`.
+  - Update `syntree` from 0.19.0 to 0.20.1 to match `syntree_layout 0.5.1` requirements.
+  - This resolves issue [#1432](https://github.com/jsinger67/parol/issues/1432).
+
+- **Dependency updates**:
+  - Bump `owo-colors` from 4.3.0 to 4.4.2.
+  - Bump `anyhow` from 1.0.104 to 1.0.105.
+  - Bump `url` from 2.5.8 to 2.5.9.
+  - Bump `regex` from 1.13.1 to 1.13.2.
+  - Bump `env_logger` from 0.11.11 to 0.11.12.
+  - Remove `derive-new` dependency.
+  - Remove unnecessary dependencies `bitflags`, `num_cpus` and `rayon`
+
+- **Testing improvements**:
+  - Fix file permission normalization in `copy_directory_contents` to avoid git diff mismatches in tests.
+
+- **Development enhancements**:
+  - Add DevContainer configuration for .NET support.
+  - Refactor parser loop iteration in `try_to_convert` and `LookaheadDFA`.
 
 ## 5.0.5 - 2026-11-18
 
