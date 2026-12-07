@@ -7,13 +7,13 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## 5.0.4 - 2026-12-07
 
-- Dependency compatibility fix:
+- **Dependency fixes**:
   - Update `syntree` from 0.19.0 to 0.20.1.
   - Update `syntree_layout` from 0.5.0 to 0.5.1.
   - Align runtime dependencies to avoid mixed `syntree` versions in downstream builds.
 
-- Code quality:
-  - Refactor loop iteration in lookahead DFA handling for cleaner parser code paths.
+- **Code quality improvements**:
+  - Refactor loop iteration in `LookaheadDFA` handling for cleaner parser code paths.
 
 ## 5.0.3 - 2026-10-31
 

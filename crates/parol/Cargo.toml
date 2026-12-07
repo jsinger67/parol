@@ -22,7 +22,7 @@ derive_builder = { version = "0.20.2" }
 env_logger = { workspace = true }
 function_name = { workspace = true }
 owo-colors = "4.3.0"
-parol_runtime = { path = "../parol_runtime", version = "5.0.3" }
+parol_runtime = { path = "../parol_runtime", version = "5.0.4" }
 parol-macros = { path = "../parol-macros", version = "1.0.0" }
 petgraph = { workspace = true }
 rand = "0.10.1"

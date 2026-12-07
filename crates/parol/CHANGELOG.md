@@ -19,12 +19,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
   - Bump `regex` from 1.13.1 to 1.13.2.
   - Bump `env_logger` from 0.11.11 to 0.11.12.
   - Remove `derive-new` dependency.
-  - Remove unnecessary dependencies `bitflags`, `num_cpus` and `rayon`
+  - Remove unnecessary dependencies `bitflags`, `num_cpus`, and `rayon`.
 
 - **Testing improvements**:
   - Fix file permission normalization in `copy_directory_contents` to avoid git diff mismatches in tests.
 
-- **Development enhancements**:
+- **Code quality improvements**:
   - Add DevContainer configuration for .NET support.
   - Refactor parser loop iteration in `try_to_convert` and `LookaheadDFA`.
 
