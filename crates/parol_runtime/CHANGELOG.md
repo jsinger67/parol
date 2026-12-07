@@ -5,9 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
-## 5.0.4 - Not released yet
+## 5.0.4 - 2026-12-07
 
-- using updated syntree-layout 0.5.1 to enable update to syntree 0.20
+- Dependency compatibility fix:
+  - Update `syntree` from 0.19.0 to 0.20.1.
+  - Update `syntree_layout` from 0.5.0 to 0.5.1.
+  - Align runtime dependencies to avoid mixed `syntree` versions in downstream builds.
+
+- Code quality:
+  - Refactor loop iteration in lookahead DFA handling for cleaner parser code paths.
 
 ## 5.0.3 - 2026-10-31
 
