@@ -120,6 +120,10 @@ harness = false
 name = "analysis_benchmark"
 harness = false
 
+[[bench]]
+name = "e2e_parsing_benchmark"
+harness = false
+
 [dev-dependencies]
 assert_cmd = "2.2"
 criterion = "0.8.2"
