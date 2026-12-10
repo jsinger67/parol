@@ -1,47 +1,8 @@
-%start stored_definition
+%start modelica
 %title "Modelica grammar"
 %comment "Modelica grammar 3.7-dev for `parol`"
 %line_comment "//"
 %block_comment "/\*" "\*/"
-%t_type crate::ir::ast::Token
-%nt_type algorithm_section = crate::modelica_grammar::AlgorithmSection
-%nt_type argument = crate::ir::ast::Expression
-%nt_type argument_list = crate::modelica_grammar::ExpressionList
-%nt_type arithmetic_expression = crate::ir::ast::Expression
-%nt_type array_subscripts = crate::modelica_grammar::ArraySubscripts
-%nt_type class_definition = crate::ir::ast::ClassDefinition
-%nt_type component_list = crate::modelica_grammar::ComponentList
-%nt_type component_reference = crate::ir::ast::ComponentReference
-%nt_type component_ref_part = crate::ir::ast::ComponentRefPart
-%nt_type composition = crate::modelica_grammar::Composition
-%nt_type description_string = crate::modelica_grammar::TokenList
-%nt_type element_list = crate::modelica_grammar::ElementList
-%nt_type equation_block = crate::ir::ast::EquationBlock
-%nt_type equation_section = crate::modelica_grammar::EquationSection
-%nt_type expression = crate::ir::ast::Expression
-%nt_type factor = crate::ir::ast::Expression
-%nt_type function_call_args = crate::modelica_grammar::ExpressionList
-%nt_type function_argument = crate::ir::ast::Expression
-%nt_type function_arguments = crate::modelica_grammar::ExpressionList
-%nt_type function_arguments_non_first = crate::modelica_grammar::ExpressionList
-%nt_type ident = crate::ir::ast::Token
-%nt_type logical_expression = crate::ir::ast::Expression
-%nt_type logical_factor = crate::ir::ast::Expression
-%nt_type logical_term = crate::ir::ast::Expression
-%nt_type name = crate::ir::ast::Name
-%nt_type output_expression_list = crate::modelica_grammar::ExpressionList
-%nt_type primary = crate::ir::ast::Expression
-%nt_type relation = crate::ir::ast::Expression
-%nt_type simple_expression = crate::ir::ast::Expression
-%nt_type some_equation = crate::ir::ast::Equation
-%nt_type statement = crate::ir::ast::Statement
-%nt_type statement_block = crate::ir::ast::StatementBlock
-%nt_type stored_definition = crate::ir::ast::StoredDefinition
-%nt_type string = crate::ir::ast::Token
-%nt_type subscript = crate::ir::ast::Subscript
-%nt_type term = crate::ir::ast::Expression
-%nt_type unsigned_integer = crate::ir::ast::Token
-%nt_type unsigned_real = crate::ir::ast::Token
 
 %%
 
@@ -270,9 +231,11 @@ within
 //=============================================================================
 // A.1 Lexical conventions
 // IDENT = NON-DIGIT { DIGIT | NON-DIGIT } | Q-IDENT
+// MLS lexical contract LEX-001: identifiers are ASCII-only.
+// Q-IDENT supports escape sequences: \' \" \\ \n \t \r \a \b \f \v \?
 ident
-    : /[_a-zA-Z][_a-zA-Z0-9]*/@basic_ident
-    | /\'[_a-zA-Z0-9!#\$%&\(\)\*\+,-\.\/:;<>=\?@\[\]\^\{\}\|~ \"]*\'/@q_ident
+    : /[_A-Za-z][_A-Za-z0-9]*/@basic_ident
+    | /\'([[:ascii:]&&[^\'\\]]|\\[\'\"\\ntrfabv?])*\'/@q_ident
     ;
 
 // 🟨 IDENT = NON-DIGIT { DIGIT | NON-DIGIT } | Q-IDENT
@@ -282,11 +245,11 @@ ident
 // ✅ Q-CHAR = NON-DIGIT | DIGIT | "!" | "#" | "$" | "%" | "&" | "(" | ")"
 //    | "*" | "+" s| "," | "-" | "." | "/" | ":" | ";" | "<" | ">" | "="
 //    | "?" | "@" | "[" | "]" | "^" | "{" | "}" | "|" | "~" | " " | """
-// 🟥 S-ESCAPE = "\'" | "\"" | "\?" | "\\"
+// ✅ S-ESCAPE = "\'" | "\"" | "\?" | "\\"
 //    | "\a" | "\b" | "\f" | "\n" | "\r" | "\t" | "\v"
-// 🟨 STRING = """ { S-CHAR | S-ESCAPE } """ ;
+// ✅ STRING = """ { S-CHAR | S-ESCAPE } """ ;
 string
-    : /"[' \w]*"/
+    : /"([^"\\]|\\[^\r\n])*"/
     ;
 
 // S-CHAR is any member of the Unicode character set
@@ -306,6 +269,7 @@ unsigned_real
     : /[0-9]+\.[0-9]+/@decimal
     | /[0-9]+\.([0-9]+)?([eE][+-]?[0-9]+)?/@scientific
     | /\.[0-9]+([eE][+-]?[0-9]+)?/@scientific2
+    | /[0-9]+[eE][+-]?[0-9]+/@scientific_int
     ;
 
 //=============================================================================
@@ -313,8 +277,8 @@ unsigned_real
 //✅ stored-definition :
 //✅    [ within [ name ] ";" ]
 //✅    { [ final ] class-definition ";" }
-stored_definition
-    : [ within^ [ name ] ';'^ ] { [ final ] class_definition ';'^ }
+modelica
+    : [ within [ name ] ';'^ ] { [ final ] class_definition ';' }
     ;
 
 //=============================================================================
@@ -358,17 +322,14 @@ class_prefixes
 //✅    | short-class-specifier
 //✅    | der-class-specifier
 class_specifier
-    : long_class_specifier
-    | short_class_specifier
-    | der_class_specifier
+    : long_class_specifier | short_class_specifier | der_class_specifier
     ;
 
 //✅ long-class-specifier :
 //✅    IDENT description-string composition end IDENT
 //✅    | extends IDENT [ class-modification ] description-string composition end IDENT
 long_class_specifier
-    : standard_class_specifier
-    | extends_class_specifier
+    : standard_class_specifier | extends_class_specifier
     ;
 
 standard_class_specifier
@@ -383,9 +344,13 @@ extends_class_specifier
 //✅    IDENT "=" base-prefix type-specifier [ array-subscripts ]
 //✅    [ class-modification ] description
 //✅    | IDENT "=" enumeration "(" ( [ enum-list ] | ":" ) ")" description
+// Extended to support: function F1 = function F2(a = 1); (MLS §12.4.2.1)
 short_class_specifier
-    : type_class_specifier
-    | enum_class_specifier
+    : type_class_specifier | enum_class_specifier | function_partial_class_specifier
+    ;
+
+function_partial_class_specifier
+    : ident '='^ function_partial_application description
     ;
 
 type_class_specifier
@@ -454,7 +419,7 @@ external_function_call
 //✅ element-list :
 //✅    { element ";" }
 element_list
-    : { element ';'^ }
+    : { element ';' }
     ;
 
 //✅ element :
@@ -469,18 +434,15 @@ element_list
 //✅          [ constraining-clause description ]
 //✅      )
 element
-    : import_clause
-    | extends_clause
-    | element_definition
-    | element_replaceable_definition
+    : import_clause | extends_clause | element_definition
     ;
 
 element_definition
-    : [ redeclare ] [ final ] [ inner ] [ outer ] ( class_definition | component_clause )
-    ;
-
-element_replaceable_definition
-    : replaceable ( class_definition | component_clause ) [ constraining_clause description ]
+    : [ redeclare ] [ final ] [ inner ] [ outer ]
+      ( class_definition
+    | component_clause
+    | replaceable ( class_definition
+    | component_clause ) [ constraining_clause description ] )
     ;
 
 //✅ import-clause :
@@ -489,8 +451,11 @@ element_replaceable_definition
 //✅      | name [ ".*" | "." ( "*" | "{" import-list "}" ) ]
 //✅    )
 //✅    description
+// Note: MLS allows optional leading dot for global scope imports (e.g., import .Lib.c;)
 import_clause
-    : import ( ident '='^ name | name [ '.*' | '.' ( '*' | '{'^ import_list '}'^ ) ] ) description
+    : import
+      ( ident '='^ [ '.'^ ] name | [ '.'^ ] name [ '.*' | '.' ( '*' | '{'^ import_list '}'^ ) ] )
+      description
     ;
 
 //✅ import-list :
@@ -504,7 +469,7 @@ import_list
 //✅ extends-clause :
 //✅    extends type-specifier [ class-or-inheritance-modification ] [ annotation-clause ]
 extends_clause
-    : extends^ type_specifier [ class_or_inheritance_modification ] [ annotation_clause ]
+    : extends type_specifier [ class_or_inheritance_modification ] [ annotation_clause ]
     ;
 
 //✅ constraining-clause :
@@ -577,22 +542,20 @@ declaration
 //✅    class-modification [ "=" modification-expression ]
 //✅    | "=" modification-expression
 modification
-    : class_modification [ '='^ modification_expression ]
-    | '='^ modification_expression
+    : class_modification [ '='^ modification_expression ] | '='^ modification_expression
     ;
 
 //✅ modification-expression :
 //✅    expression
 //✅    | break
 modification_expression
-    : expression
-    | break
+    : expression | break
     ;
 
 //✅ class-modification :
 //✅    "(" [ argument-list ] ")"
 class_modification
-    : '('^ [ argument_list ] ')'^
+    : '(' [ argument_list ] ')'
     ;
 
 //✅ argument-list :
@@ -605,8 +568,7 @@ argument_list
 //✅    element-modification-or-replaceable
 //✅    | element-redeclaration
 argument
-    : element_modification_or_replaceable
-    | element_redeclaration
+    : element_modification_or_replaceable | element_redeclaration
     ;
 
 //✅ element-modification-or-replaceable :
@@ -659,13 +621,13 @@ short_class_definition
 //✅ equation-section :
 //✅    [ initial ] equation { some-equation ";" }
 equation_section
-    : [ initial^ ] equation^ { some_equation ';'^ }
+    : [ initial ] equation { some_equation ';'^ }
     ;
 
 //✅ algorithm-section :
 //✅    [ initial ] algorithm { statement ";" }
 algorithm_section
-    : [ initial^ ] algorithm^ { statement ';'^ }
+    : [ initial ] algorithm { statement ';'^ }
     ;
 
 //✅ some-equation :
@@ -678,11 +640,7 @@ algorithm_section
 //✅    )
 //✅    description
 some_equation_option
-    : simple_equation
-    | if_equation
-    | for_equation
-    | connect_equation
-    | when_equation
+    : simple_equation | if_equation | for_equation | connect_equation | when_equation
     ;
 
 // This also handles componet-reference function-call-args
@@ -842,12 +800,11 @@ connect_equation
 //✅      { elseif expression then expression }
 //✅      else expression
 expression
-    : simple_expression
-    | if_expression
+    : simple_expression | if_expression
     ;
 
 if_expression
-    : if^ expression then^ expression { elseif^ expression then^ expression } else^ expression
+    : if expression then^ expression { elseif^ expression then^ expression } else^ expression
     ;
 
 //✅ simple-expression :
@@ -883,12 +840,7 @@ relation
 //✅ relational-operator :
 //✅    "<" | "<=" | ">" | ">=" | "==" | "<>"
 relational_operator
-    : '<'
-    | '<='
-    | '>'
-    | '>='
-    | '=='
-    | '<>'
+    : '<' | '<=' | '>' | '>=' | '==' | '<>'
     ;
 
 //✅ arithmetic-expression :
@@ -900,10 +852,7 @@ arithmetic_expression
 //✅ add-operator :
 //✅    "+" | "-" | ".+" | ".-"
 add_operator
-    : '+'
-    | '-'
-    | '.+'
-    | '.-'
+    : '+' | '-' | '.+' | '.-'
     ;
 
 //✅ term :
@@ -914,10 +863,7 @@ term: factor { mul_operator factor }
 //✅ mul-operator :
 //✅    "*" | "/" | ".*" | "./"
 mul_operator
-    : '*'
-    | '/'
-    | '.*'
-    | './'
+    : '*' | '/' | '.*' | './'
     ;
 
 //✅ factor :
@@ -950,31 +896,32 @@ primary
     | end
     ;
 
+// Extended to support f(x)[i] syntax - subscripts after function calls
 component_primary
-    : component_reference [ function_call_args ]
+    : component_reference [ function_call_args [ array_subscripts ] ]
     ;
 
 output_primary
-    : '('^ output_expression_list ')'^ [ ( array_subscripts | '.'^ ident ) ]
+    : '(' output_expression_list ')' [ ( array_subscripts | '.'^ ident ) ]
     ;
 
 range_primary
-    : '['^ expression_list { ';'^ expression_list } ']'^
+    : '[' expression_list { ';'^ expression_list } ']'
     ;
 
 array_primary
-    : '{'^ array_arguments '}'^
+    : '{' [ array_arguments ] '}'
     ;
 
+// Extended to support der(x)[i] syntax - subscripts after builtin function calls
 global_function_call
-    : ( der | initial | pure ) function_call_args
+    : ( der | initial | pure ) function_call_args [ array_subscripts ]
     ;
 
 //✅ UNSIGNED-NUMBER :
 //✅    UNSIGNED-INTEGER | UNSIGNED-REAL
 unsigned_number
-    : unsigned_integer
-    | unsigned_real
+    : unsigned_integer | unsigned_real
     ;
 
 //✅ type-specifier :
@@ -991,7 +938,7 @@ name: ident { '.'^ ident }
 //✅ component-reference :
 //✅    [ "." ] IDENT [ array-subscripts ] { "." IDENT [ array-subscripts ] }
 component_reference
-    : [ '.'^ ] ident [ array_subscripts ] { component_ref_part }
+    : [ '.' ] ident [ array_subscripts ] { component_ref_part }
     ;
 
 component_ref_part
@@ -1001,7 +948,7 @@ component_ref_part
 //✅ function-call-args :
 //✅    "(" [ function-arguments ] ")"
 function_call_args
-    : '('^ [ function_arguments ] ')'^
+    : '(' [ function_arguments ] ')'
     ;
 
 //✅ function-arguments :
@@ -1018,14 +965,14 @@ function_arguments
 //✅    function-argument [ "," function-arguments-non-first ]
 //✅    | named-arguments
 function_arguments_non_first
-    : function_argument [ ','^ function_arguments_non_first ]
-    | named_arguments
+    : function_argument [ ','^ function_arguments_non_first ] | named_arguments
     ;
 
 //✅ array-arguments :
-//✅    expression [ "," array-arguments-non-first | for for-indices ]
+//✅    expression [ "," array-arguments-non-first | for for-indices [ if expression ] ]
+// Extended with optional 'if' filter clause for array comprehensions (MLS §10.4)
 array_arguments
-    : expression [ ','^ array_arguments_non_first | for for_indices ]
+    : expression [ ','^ array_arguments_non_first | for for_indices [ if expression ] ]
     ;
 
 //✅ array-arguments-non-first :
@@ -1047,8 +994,7 @@ named_argument
 //✅ function-argument :
 //✅    function-partial-application | expression
 function_argument
-    : function_partial_application
-    | expression
+    : function_partial_application | expression
     ;
 
 //✅ function-partial-application :
@@ -1060,7 +1006,7 @@ function_partial_application
 //✅ output-expression-list :
 //✅    [ expression ] { "," [ expression ] }
 output_expression_list
-    : [ expression ] { ','^ [ expression ] }
+    : [ expression ] { ',' [ expression ] }
     ;
 
 //✅ expression-list :
@@ -1072,14 +1018,13 @@ expression_list
 //✅ array-subscripts :
 //✅    "[" subscript { "," subscript } "]"
 array_subscripts
-    : '['^ subscript { ','^ subscript } ']'^
+    : '[' subscript { ','^ subscript } ']'
     ;
 
 //✅ subscript :
 //✅    ":" | expression
 subscript
-    : ':'
-    | expression
+    : ':' | expression
     ;
 
 //✅ description :

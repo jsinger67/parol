@@ -7,6 +7,7 @@ members = ["crates/*"]
 exclude = [
   "crates/parol/tests/snapshots/bin",
   "crates/parol/tests/snapshots/lib",
+  "crates/parol/benches/e2e",
 ]
 
 [workspace.dependencies]

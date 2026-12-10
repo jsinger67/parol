@@ -1,349 +1,157 @@
-// Large Modelica source file for benchmarking end-to-end parsing
-// This file represents a realistic complex system model
+model NeuralODEBackprop
+  final parameter Integer nState = 2 "Spiral state dimension";
+  parameter Integer nHidden(min = 2) = 12
+    "Hidden width; nHidden=314 gives about 100k trainable states";
+  parameter Integer nBatch(min = 2) = 8 "Streaming training batch size";
+  final parameter Integer trainableParams =
+    nHidden * nState + nHidden
+    + nHidden * nHidden + nHidden
+    + nState * nHidden + nState;
+  parameter Real learningRate = 0.35 "Continuous-time gradient descent gain";
+  parameter Real weightDecay = 1.0e-4 "Small L2 regularization";
+  parameter Real omega = 2.2 "Target spiral angular rate";
+  parameter Real damping = 0.18 "Target spiral contraction rate";
+  parameter Real dataRate = 0.55 "Rotates the training batch over time";
+  parameter Real pi = 3.141592653589793;
+  parameter Real inputScale = 0.6 / sqrt(nState);
+  parameter Real recurrentScale = 0.22 / sqrt(nHidden);
+  parameter Real outputScale = 0.12 / sqrt(nHidden);
 
-package ComplexSystemModel
-  "A complex system model for benchmarking parsing performance"
+  Real W1[nHidden, nState](
+    start = {{if i == j then inputScale
+      else 0.10 * inputScale * (sin(0.17 * i + 0.31 * j)
+                              + 0.5 * cos(0.11 * i - 0.23 * j))
+      for j in 1:nState} for i in 1:nHidden},
+    each fixed = true) "Trainable first-layer weights";
+  Real b1[nHidden](
+    start = {0.02 * sin(0.19 * i) for i in 1:nHidden},
+    each fixed = true) "Trainable first-layer bias";
+  Real Wmid[nHidden, nHidden](
+    start = {{if i == j then recurrentScale
+      else 0.04 * recurrentScale * (sin(0.07 * i + 0.13 * j)
+                                  - 0.3 * cos(0.05 * i - 0.17 * j))
+      for j in 1:nHidden} for i in 1:nHidden},
+    each fixed = true) "Trainable hidden-layer weights";
+  Real bmid[nHidden](
+    start = {0.01 * cos(0.17 * i) for i in 1:nHidden},
+    each fixed = true) "Trainable hidden-layer bias";
+  Real W2[nState, nHidden](
+    start = {{outputScale * (sin(0.23 * i + 0.07 * j)
+                           - 0.4 * cos(0.13 * i - 0.11 * j))
+      for j in 1:nHidden} for i in 1:nState},
+    each fixed = true) "Trainable output weights";
+  Real b2[nState](start = {0.0 for i in 1:nState}, each fixed = true)
+    "Trainable output bias";
 
-  package Common
-    "Common types and utilities"
-    
-    type Angle = Real(unit="rad");
-    type AngularVelocity = Real(unit="rad/s");
-    type Temperature = Real(unit="K", min=0);
-    type Voltage = Real(unit="V");
-    type Current = Real(unit="A");
-    type Resistance = Real(unit="Ohm", min=0);
-    type Capacitance = Real(unit="F", min=0);
-    type Time = Real(unit="s", min=0);
-    
-    constant Real PI = 3.14159265358979;
-    constant Real EPSILON = 1e-10;
-    
-  end Common;
+  Real angle[nBatch] "Training sample phase";
+  Real sampleX[nState, nBatch] "Mini-batch state samples";
+  Real targetDX[nState, nBatch] "Target spiral vector field";
+  Real z1[nHidden, nBatch] "First affine layer output";
+  Real a1[nHidden, nBatch] "First hidden activation";
+  Real z2[nHidden, nBatch] "Second affine layer output";
+  Real a2[nHidden, nBatch] "Second hidden activation";
+  Real pred[nState, nBatch] "Network vector-field prediction before bias";
+  Real error[nState, nBatch] "Prediction error";
 
-  package Electrical
-    "Electrical components and systems"
-    
-    model Resistor
-      "A linear resistor"
-      parameter Common.Resistance R = 1 "Resistance";
-      Common.Voltage v "Voltage drop";
-      Common.Current i "Current";
-    equation
-      v = R * i;
-    end Resistor;
-    
-    model Capacitor
-      "A linear capacitor"
-      parameter Common.Capacitance C = 1 "Capacitance";
-      Common.Voltage v "Voltage";
-      Common.Current i "Current";
-    equation
-      i = C * der(v);
-    end Capacitor;
-    
-    model Inductor
-      "A linear inductor"
-      parameter Real L = 1 "Inductance";
-      Common.Voltage v "Voltage";
-      Common.Current i "Current";
-    equation
-      v = L * der(i);
-    end Inductor;
-    
-    model RCCircuit
-      "A series RC circuit"
-      parameter Common.Resistance R = 1 "Resistance";
-      parameter Common.Capacitance C = 1 "Capacitance";
-      Common.Voltage v_in "Input voltage";
-      Common.Voltage v_out "Output voltage";
-      Common.Current i "Current";
-      
-      Resistor r(R=R);
-      Capacitor c(C=C);
-    equation
-      r.v = v_in - v_out;
-      c.v = v_out;
-      r.i = i;
-      c.i = i;
-    end RCCircuit;
-    
-    model PowerSupply
-      "An idealized power supply"
-      parameter Common.Voltage V_set = 5 "Set voltage";
-      parameter Real tau = 0.1 "Time constant";
-      Common.Voltage V_out "Output voltage";
-      Common.Current I_out "Output current";
-    equation
-      tau * der(V_out) + V_out = V_set;
-      I_out = 0;
-    end PowerSupply;
-    
-  end Electrical;
+  Real delta2[nHidden, nBatch] "Backprop signal at second hidden layer";
+  Real delta1[nHidden, nBatch] "Backprop signal at first hidden layer";
+  Real gradW1[nHidden, nState] "Gradient of loss with respect to W1";
+  Real gradb1[nHidden] "Gradient of loss with respect to b1";
+  Real gradWmid[nHidden, nHidden] "Gradient of loss with respect to Wmid";
+  Real gradbmid[nHidden] "Gradient of loss with respect to bmid";
+  Real gradW2[nState, nHidden] "Gradient of loss with respect to W2";
+  Real gradb2[nState] "Gradient of loss with respect to b2";
 
-  package Mechanical
-    "Mechanical components and systems"
-    
-    model Mass
-      "A point mass"
-      parameter Real m = 1 "Mass";
-      Real x "Position";
-      Real v "Velocity";
-      Real a "Acceleration";
-      Real f "Applied force";
-    equation
-      v = der(x);
-      a = der(v);
-      f = m * a;
-    end Mass;
-    
-    model Spring
-      "A linear spring"
-      parameter Real k = 1 "Spring constant";
-      parameter Real x0 = 0 "Rest length";
-      Real f "Force";
-      Real x1 "Position 1";
-      Real x2 "Position 2";
-    equation
-      f = k * ((x2 - x1) - x0);
-    end Spring;
-    
-    model Damper
-      "A linear damper"
-      parameter Real c = 1 "Damping coefficient";
-      Real f "Force";
-      Real v1 "Velocity 1";
-      Real v2 "Velocity 2";
-    equation
-      f = c * (v2 - v1);
-    end Damper;
-    
-    model MassSpringDamper
-      "A mass-spring-damper system"
-      parameter Real m = 1 "Mass";
-      parameter Real k = 1 "Spring constant";
-      parameter Real c = 0.1 "Damping coefficient";
-      
-      Real x "Position";
-      Real v "Velocity";
-      Real f "Applied force";
-      
-      Mass mass(m=m);
-      Spring spring(k=k);
-      Damper damper(c=c);
-    equation
-      mass.x = x;
-      mass.v = v;
-      mass.f = f + spring.f + damper.f;
-      
-      spring.x1 = x;
-      spring.x2 = 0;
-      
-      damper.v1 = v;
-      damper.v2 = 0;
-    end MassSpringDamper;
-    
-  end Mechanical;
+  output Real loss "Mean mini-batch squared vector-field loss";
+  output Real rmsError "Root-mean-square vector-field error";
+  output Real learnedDX[nState] "Prediction for the first training sample";
+  output Real targetFirst[nState] "Target derivative for the first training sample";
+equation
+  for b in 1:nBatch loop
+    angle[b] = dataRate * time + 2.0 * pi * (b - 1) / nBatch;
+    sampleX[1, b] = cos(angle[b]);
+    sampleX[2, b] = sin(angle[b]);
+    targetDX[1, b] = -damping * sampleX[1, b] - omega * sampleX[2, b];
+    targetDX[2, b] = omega * sampleX[1, b] - damping * sampleX[2, b];
+  end for;
 
-  package Control
-    "Control systems"
-    
-    model PIDController
-      "A PID controller"
-      parameter Real Kp = 1 "Proportional gain";
-      parameter Real Ki = 0.1 "Integral gain";
-      parameter Real Kd = 0.01 "Derivative gain";
-      
-      Real r "Reference signal";
-      Real y "Measured signal";
-      Real u "Control signal";
-      Real e "Error";
-      Real integral_e "Integral of error";
-      Real derivative_e "Derivative of error";
-    equation
-      e = r - y;
-      der(integral_e) = e;
-      derivative_e = der(e);
-      u = Kp * e + Ki * integral_e + Kd * derivative_e;
-    end PIDController;
-    
-    model LowPassFilter
-      "A first-order low-pass filter"
-      parameter Real tau = 1 "Time constant";
-      
-      Real u_in "Input signal";
-      Real u_out "Output signal";
-    equation
-      tau * der(u_out) + u_out = u_in;
-    end LowPassFilter;
-    
-    model LinearSystem
-      "A general linear system"
-      parameter Real A[:, :] = [[1, 0]; [0, 1]] "State matrix";
-      parameter Real B[:, :] = [[1]; [0]] "Input matrix";
-      parameter Real C[:, :] = [[1, 0]] "Output matrix";
-      parameter Real D[:, :] = [[0]] "Feedthrough matrix";
-      
-      input Real u "Input";
-      output Real y "Output";
-      Real x[size(A, 1)] "State";
-    equation
-      der(x) = A * x + B * {u};
-      y = (C * x + D * {u})[1];
-    end LinearSystem;
-    
-    model ControlledProcess
-      "A process with feedback control"
-      parameter Real Kp = 1 "Plant gain";
-      parameter Real tau_p = 1 "Plant time constant";
-      parameter Real tau_c = 0.1 "Controller time constant";
-      
-      Real r "Reference";
-      Real y "Process output";
-      Real u "Control signal";
-      
-      PIDController controller(Kp=1, Ki=0.1, Kd=0.01);
-      LowPassFilter process_filter(tau=tau_p);
-      LowPassFilter controller_filter(tau=tau_c);
-    equation
-      controller.r = r;
-      controller.y = y;
-      u = controller.u;
-      
-      process_filter.u_in = Kp * u;
-      process_filter.u_out = y;
-      
-      controller_filter.u_in = u;
-    end ControlledProcess;
-    
-  end Control;
-
-  model SystemSimulation
-    "Top-level system combining electrical and mechanical components"
-    
-    // Parameters
-    parameter Common.Resistance R_load = 10 "Load resistance";
-    parameter Common.Temperature T_ref = 300 "Reference temperature";
-    parameter Real m_system = 5 "System mass";
-    parameter Real k_spring = 100 "Spring constant";
-    
-    // Variables
-    Real time_start = 0;
-    Real time_current;
-    Common.Voltage supply_voltage;
-    Common.Current supply_current;
-    Real displacement;
-    Real velocity;
-    Real acceleration;
-    
-    // Components
-    Electrical.PowerSupply power_supply;
-    Electrical.RCCircuit filter_circuit(R=100, C=1e-6);
-    Mechanical.MassSpringDamper mechanical_system(m=m_system, k=k_spring, c=1);
-    Control.PIDController position_controller(Kp=10, Ki=1, Kd=0.5);
-    Control.LowPassFilter sensor_filter(tau=0.05);
-    
-  equation
-    // Time tracking
-    time_current = time;
-    
-    // Power supply subsystem
-    power_supply.V_set = 5.0;
-    supply_voltage = power_supply.V_out;
-    supply_current = power_supply.I_out;
-    
-    // Filter circuit
-    filter_circuit.v_in = supply_voltage;
-    
-    // Mechanical subsystem
-    mechanical_system.f = 1.0;
-    displacement = mechanical_system.x;
-    velocity = mechanical_system.v;
-    acceleration = mechanical_system.a;
-    
-    // Control subsystem
-    position_controller.r = 0.0;
-    sensor_filter.u_in = displacement;
-    position_controller.y = sensor_filter.u_out;
-    
-    // Simulation logic
-    if time_current < 1.0 then
-      power_supply.V_set = 5.0;
-    elseif time_current < 2.0 then
-      power_supply.V_set = 10.0;
-    else
-      power_supply.V_set = 5.0;
-    end if;
-    
-  end SystemSimulation;
-
-  model TestBench
-    "A comprehensive test bench for the system"
-    
-    SystemSimulation system;
-    
-  equation
-    // Initialize and run simulation
-  
-  end TestBench;
-
-  // Additional test models for benchmarking
-  
-  model TestModel1
-    "First test model with multiple equations"
-    Real x, y, z;
-    parameter Real a = 1, b = 2, c = 3;
-  equation
-    der(x) = a * x + b * y;
-    der(y) = b * y + c * z;
-    der(z) = c * z + x;
-    0 = x + y + z;
-  end TestModel1;
-
-  model TestModel2
-    "Second test model with complex structure"
-    Real u[10];
-    Real v[10];
-    parameter Real M[10, 10] = identity(10);
-  equation
-    for i in 1:10 loop
-      der(u[i]) = sum(M[i, :] .* v);
+  z1 = W1 * sampleX;
+  for i in 1:nHidden loop
+    for b in 1:nBatch loop
+      a1[i, b] = tanh(z1[i, b] + b1[i]);
     end for;
-  end TestModel2;
+  end for;
 
-  model TestModel3
-    "Third test model with function calls"
-    Real x, y;
-  equation
-    der(x) = sin(y);
-    der(y) = cos(x) * exp(-0.1 * time);
-  end TestModel3;
-
-  model TestModel4
-    "Fourth test model with conditionals"
-    Real x;
-  equation
-    when x > 0 then
-      reinit(x, 0);
-    end when;
-    der(x) = 1 - x * x;
-  end TestModel4;
-
-  model TestModel5
-    "Fifth test model with complex declarations"
-    type MyReal = Real(min=0, max=100, unit="m");
-    type MyAngle = Real(unit="rad", min=-Common.PI, max=Common.PI);
-    
-    MyReal position;
-    MyAngle angle;
-    Real[3] vector_state;
-    Real[3, 3] matrix_state;
-  equation
-    der(position) = 1;
-    der(angle) = 0.1;
-    for i in 1:3 loop
-      der(vector_state[i]) = i;
+  z2 = Wmid * a1;
+  for i in 1:nHidden loop
+    for b in 1:nBatch loop
+      a2[i, b] = tanh(z2[i, b] + bmid[i]);
     end for;
-  end TestModel5;
+  end for;
 
-end ComplexSystemModel;
+  pred = W2 * a2;
+  for j in 1:nState loop
+    for b in 1:nBatch loop
+      error[j, b] = pred[j, b] + b2[j] - targetDX[j, b];
+    end for;
+  end for;
+
+  loss = 0.5 * sum(sum(error[j, b] * error[j, b] for j in 1:nState)
+                   for b in 1:nBatch) / nBatch;
+  rmsError = sqrt(2.0 * loss / nState);
+
+  for j in 1:nState loop
+    learnedDX[j] = pred[j, 1] + b2[j];
+    targetFirst[j] = targetDX[j, 1];
+    gradb2[j] = sum(error[j, b] for b in 1:nBatch) / nBatch;
+    der(b2[j]) = -learningRate * (gradb2[j] + weightDecay * b2[j]);
+    for i in 1:nHidden loop
+      gradW2[j, i] = sum(error[j, b] * a2[i, b] for b in 1:nBatch) / nBatch;
+      der(W2[j, i]) = -learningRate * (gradW2[j, i] + weightDecay * W2[j, i]);
+    end for;
+  end for;
+
+  for i in 1:nHidden loop
+    for b in 1:nBatch loop
+      delta2[i, b] =
+        sum(W2[j, i] * error[j, b] for j in 1:nState)
+        * (1.0 - a2[i, b] * a2[i, b]);
+    end for;
+  end for;
+
+  for i in 1:nHidden loop
+    gradbmid[i] = sum(delta2[i, b] for b in 1:nBatch) / nBatch;
+    der(bmid[i]) = -learningRate * (gradbmid[i] + weightDecay * bmid[i]);
+    for k in 1:nHidden loop
+      gradWmid[i, k] = sum(delta2[i, b] * a1[k, b] for b in 1:nBatch)
+        / nBatch;
+      der(Wmid[i, k]) =
+        -learningRate * (gradWmid[i, k] + weightDecay * Wmid[i, k]);
+    end for;
+  end for;
+
+  for i in 1:nHidden loop
+    for b in 1:nBatch loop
+      delta1[i, b] =
+        sum(Wmid[k, i] * delta2[k, b] for k in 1:nHidden)
+        * (1.0 - a1[i, b] * a1[i, b]);
+    end for;
+  end for;
+
+  for i in 1:nHidden loop
+    gradb1[i] = sum(delta1[i, b] for b in 1:nBatch) / nBatch;
+    der(b1[i]) = -learningRate * (gradb1[i] + weightDecay * b1[i]);
+    for j in 1:nState loop
+      gradW1[i, j] = sum(delta1[i, b] * sampleX[j, b] for b in 1:nBatch)
+        / nBatch;
+      der(W1[i, j]) = -learningRate * (gradW1[i, j] + weightDecay * W1[i, j]);
+    end for;
+  end for;
+
+  annotation(experiment(StopTime = 8.0, Interval = 0.05, Solver = "rk-like"));
+end NeuralODEBackprop;
+
+model NeuralODEBackprop1k
+  extends NeuralODEBackprop(nHidden = 30);
+  annotation(experiment(StopTime = 0.2, Interval = 0.02, Solver = "rk-like"));
+end NeuralODEBackprop1k;

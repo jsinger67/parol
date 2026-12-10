@@ -1,0 +1,42 @@
+[package]
+name = "parol-e2e-bench"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "End-to-end parsing benchmark for the Modelica grammar (excluded from the root workspace)"
+
+# This package is excluded from the root workspace (see the root `Cargo.toml`)
+# so that regular workspace builds and CI are not affected by the parser
+# generation performed in `build.rs`.
+#
+# Run the benchmark with:
+#   cargo bench --manifest-path crates/parol/benches/e2e/Cargo.toml
+
+[dependencies]
+parol_runtime = { path = "../../../parol_runtime" }
+scnr2 = "0.5.2"
+
+[build-dependencies]
+parol = { path = "../.." }
+
+[dev-dependencies]
+criterion = "0.8.2"
+
+[[bench]]
+name = "e2e_parsing"
+harness = false
+
+# Mirror the profiles of the root workspace so that the benchmark measurements
+# are comparable with release builds of the generated parsers. The
+# `build-override` settings keep the parser generation in `build.rs` fast.
+[profile.release]
+lto = true
+
+[profile.bench]
+debug = true
+
+[profile.dev.build-override]
+opt-level = 3
+
+[profile.release.build-override]
+opt-level = 3
