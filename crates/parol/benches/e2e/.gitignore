@@ -1,0 +1,7 @@
+/target
+
+# The root .gitignore ignores Cargo.lock at any depth. Keep this package's
+# lock file tracked: a fresh resolution would currently pick syntree_layout
+# 0.5.1 (requiring syntree 0.20), which is incompatible with the syntree 0.19
+# used by parol. The lock file pins the versions the workspace uses.
+!Cargo.lock
