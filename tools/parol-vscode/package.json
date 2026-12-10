@@ -87,7 +87,7 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.5",
-    "@types/vscode": "^1.140.0",
+    "@types/vscode": "^1.146.0",
     "@typescript-eslint/eslint-plugin": "^8.74.0",
     "@typescript-eslint/parser": "^8.74.0",
     "@vscode/test-electron": "^3.1.0",
