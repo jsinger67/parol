@@ -93,7 +93,7 @@ impl LookaheadDFA {
 
             // Filter the transitions with the matching from-state
             let mut any_matching_found = false;
-            for item in self.transitions.iter().take(self.transitions.len()) {
+            for item in self.transitions.iter() {
                 let current_transition = item;
 
                 if current_transition.0 != state {

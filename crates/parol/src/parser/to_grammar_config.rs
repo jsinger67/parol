@@ -68,7 +68,6 @@ pub(crate) fn try_to_convert(parol_grammar: ParolGrammar) -> Result<GrammarConfi
         .scanner_configurations
         .iter()
         .enumerate()
-        .take(parol_grammar.scanner_configurations.len())
         .skip(1)
     {
         grammar_config = grammar_config.add_scanner(try_from_scanner_config(item, s)?);
