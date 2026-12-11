@@ -17,7 +17,7 @@
   },
   "icon": "icons/parol-vscode.png",
   "engines": {
-    "vscode": "^1.140.0"
+    "vscode": "^1.146.0"
   },
   "keywords": [
     "Parol",
@@ -83,7 +83,7 @@
   },
   "dependencies": {
     "systemjs": "6.15.1",
-    "vscode-languageclient": "^10.1.2"
+    "vscode-languageclient": "^12.0.0"
   },
   "devDependencies": {
     "@types/node": "^26.6.5",
@@ -91,7 +91,7 @@
     "@typescript-eslint/eslint-plugin": "^8.74.0",
     "@typescript-eslint/parser": "^8.74.0",
     "@vscode/test-electron": "^3.1.0",
-    "@vscode/vsce": "^4.0.0",
+    "@vscode/vsce": "^4.1.1",
     "esbuild": "^0.28.2",
     "eslint": "^10.16.0",
     "prettier": "^3.10.2"
@@ -110,6 +110,7 @@
   },
   "overrides": {
     "cross-spawn": "^7.1.0",
-    "uuid": "^14.0.0"
+    "uuid": "^14.0.0",
+    "minimatch": "^11.0.12"
   }
 }
