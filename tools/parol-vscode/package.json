@@ -86,7 +86,7 @@
     "vscode-languageclient": "^12.0.0"
   },
   "devDependencies": {
-    "@types/node": "^26.6.5",
+    "@types/node": "^26.6.12",
     "@types/vscode": "^1.150.0",
     "@typescript-eslint/eslint-plugin": "^8.74.0",
     "@typescript-eslint/parser": "^8.75.0",
