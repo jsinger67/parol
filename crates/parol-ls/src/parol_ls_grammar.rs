@@ -1,10 +1,14 @@
 use crate::{
-    formatting::Comments,
     parol_ls_grammar_trait::{
-        self, ASTControl, Declaration, NonTerminal, ParolLs, ParolLsGrammarTrait, Production,
-        ProductionLHS, Prolog, ScannerDirectives, ScannerState, ScannerStateDirectives,
-        SimpleToken, StartDeclaration, TokenLiteral, TokenWithStates, UserTypeDeclaration,
-        UserTypeName,
+        self, ASTControl, AlternationSeparator, AllowUnmatchedKeyword, Assign, AutoNewlineOffKeyword,
+        AutoWsOffKeyword, BlockCommentKeyword, Colon, CommentKeyword, Comma, Declaration,
+        EnterKeyword, GrammarTypeKeyword, LAngle, LBracket, LBrace, LineCommentKeyword, LParen,
+        NtTypeKeyword, NonTerminal, OnKeyword, ParolLs, ParolLsGrammarTrait, PopKeyword,
+        Production, ProductionLHS, Prolog, PushKeyword, RAngle, RBracket, RBrace, RParen,
+        ScannerDirectives, ScannerState, ScannerStateDirectives, ScannerStateKeyword,
+        SectionSeparator, Semicolon, SimpleToken, SkipKeyword, StartDeclaration, StartKeyword,
+        TokenLiteral, TokenWithStates, TitleKeyword, TTypeKeyword, UserTypeDeclaration,
+        UserTypeKeyword, UserTypeName,
     },
     rng::Rng,
     symbol_def::SymbolDefs,
@@ -60,9 +64,6 @@ pub struct ParolLsGrammar {
 
     // The grammar
     pub grammar: Option<ParolLs>,
-
-    // A list of comments
-    pub(crate) comments: Comments,
 }
 
 impl ParolLsGrammar {
@@ -151,11 +152,13 @@ impl ParolLsGrammar {
 
     fn add_scanner_symbols(&mut self, symbols: &mut Vec<DocumentSymbol>, arg: &ScannerDirectives) {
         match arg {
-            ScannerDirectives::PercentLineUnderscoreCommentTokenLiteral(line_comment) => {
+            ScannerDirectives::LineCommentDecl(line_comment_decl) => {
+                let line_comment_decl = &line_comment_decl.line_comment_decl;
                 #[allow(deprecated)]
                 symbols.push(DocumentSymbol {
-                    name: line_comment
-                        .percent_line_underscore_comment
+                    name: line_comment_decl
+                        .line_comment_keyword
+                        .line_comment_keyword
                         .text()
                         .to_string(),
                     detail: Some("Line comment for the scanner state".to_string()),
@@ -164,26 +167,28 @@ impl ParolLsGrammar {
                     deprecated: None,
                     range: Into::<Rng>::into(arg).0,
                     selection_range: Into::<Rng>::into(
-                        &line_comment.percent_line_underscore_comment,
+                        &line_comment_decl.line_comment_keyword.line_comment_keyword,
                     )
                     .0,
                     children: Some(vec![DocumentSymbol {
-                        name: Self::expanded_token_literal(&line_comment.token_literal),
+                        name: Self::expanded_token_literal(&line_comment_decl.token_literal),
                         detail: Some("Text".to_string()),
                         kind: SymbolKind::STRING,
                         tags: None,
                         deprecated: None,
                         range: Into::<Rng>::into(arg).0,
-                        selection_range: Into::<Rng>::into(&line_comment.token_literal).0,
+                        selection_range: Into::<Rng>::into(&line_comment_decl.token_literal).0,
                         children: None,
                     }]),
                 });
             }
-            ScannerDirectives::PercentAllowUnderscoreUnmatched(allow_unmatched) => {
+            ScannerDirectives::AllowUnmatchedDecl(allow_unmatched_decl) => {
+                let allow_unmatched_decl = &allow_unmatched_decl.allow_unmatched_decl;
                 #[allow(deprecated)]
                 symbols.push(DocumentSymbol {
-                    name: allow_unmatched
-                        .percent_allow_underscore_unmatched
+                    name: allow_unmatched_decl
+                        .allow_unmatched_keyword
+                        .allow_unmatched_keyword
                         .text()
                         .to_string(),
                     detail: Some("Allow unmatched tokens".to_string()),
@@ -192,19 +197,19 @@ impl ParolLsGrammar {
                     deprecated: None,
                     range: Into::<Rng>::into(arg).0,
                     selection_range: Into::<Rng>::into(
-                        &allow_unmatched.percent_allow_underscore_unmatched,
+                        &allow_unmatched_decl.allow_unmatched_keyword.allow_unmatched_keyword,
                     )
                     .0,
                     children: None,
                 });
             }
-            ScannerDirectives::PercentBlockUnderscoreCommentTokenLiteralTokenLiteral(
-                block_comment,
-            ) => {
+            ScannerDirectives::BlockCommentDecl(block_comment_decl) => {
+                let block_comment_decl = &block_comment_decl.block_comment_decl;
                 #[allow(deprecated)]
                 symbols.push(DocumentSymbol {
-                    name: block_comment
-                        .percent_block_underscore_comment
+                    name: block_comment_decl
+                        .block_comment_keyword
+                        .block_comment_keyword
                         .text()
                         .to_string(),
                     detail: Some("Block comment for the scanner state".to_string()),
@@ -213,38 +218,41 @@ impl ParolLsGrammar {
                     deprecated: None,
                     range: Into::<Rng>::into(arg).0,
                     selection_range: Into::<Rng>::into(
-                        &block_comment.percent_block_underscore_comment,
+                        &block_comment_decl.block_comment_keyword.block_comment_keyword,
                     )
                     .0,
                     children: Some(vec![
                         DocumentSymbol {
-                            name: Self::expanded_token_literal(&block_comment.token_literal),
+                            name: Self::expanded_token_literal(&block_comment_decl.token_literal),
                             detail: Some("Text".to_string()),
                             kind: SymbolKind::STRING,
                             tags: None,
                             deprecated: None,
                             range: Into::<Rng>::into(arg).0,
-                            selection_range: Into::<Rng>::into(&block_comment.token_literal).0,
+                            selection_range: Into::<Rng>::into(&block_comment_decl.token_literal).0,
                             children: None,
                         },
                         DocumentSymbol {
-                            name: Self::expanded_token_literal(&block_comment.token_literal0),
+                            name: Self::expanded_token_literal(&block_comment_decl.token_literal0),
                             detail: Some("Text".to_string()),
                             kind: SymbolKind::STRING,
                             tags: None,
                             deprecated: None,
                             range: Into::<Rng>::into(arg).0,
-                            selection_range: Into::<Rng>::into(&block_comment.token_literal0).0,
+                            selection_range: Into::<Rng>::into(&block_comment_decl.token_literal0)
+                                .0,
                             children: None,
                         },
                     ]),
                 });
             }
-            ScannerDirectives::PercentAutoUnderscoreNewlineUnderscoreOff(auto_newline) => {
+            ScannerDirectives::AutoNewlineOffDecl(auto_newline_decl) => {
+                let auto_newline_decl = &auto_newline_decl.auto_newline_off_decl;
                 #[allow(deprecated)]
                 symbols.push(DocumentSymbol {
-                    name: auto_newline
-                        .percent_auto_underscore_newline_underscore_off
+                    name: auto_newline_decl
+                        .auto_newline_off_keyword
+                        .auto_newline_off_keyword
                         .text()
                         .to_string(),
                     detail: Some("Handle newlines alone".to_string()),
@@ -253,17 +261,19 @@ impl ParolLsGrammar {
                     deprecated: None,
                     range: Into::<Rng>::into(arg).0,
                     selection_range: Into::<Rng>::into(
-                        &auto_newline.percent_auto_underscore_newline_underscore_off,
+                        &auto_newline_decl.auto_newline_off_keyword.auto_newline_off_keyword,
                     )
                     .0,
                     children: None,
                 });
             }
-            ScannerDirectives::PercentAutoUnderscoreWsUnderscoreOff(auto_ws) => {
+            ScannerDirectives::AutoWsOffDecl(auto_ws_decl) => {
+                let auto_ws_decl = &auto_ws_decl.auto_ws_off_decl;
                 #[allow(deprecated)]
                 symbols.push(DocumentSymbol {
-                    name: auto_ws
-                        .percent_auto_underscore_ws_underscore_off
+                    name: auto_ws_decl
+                        .auto_ws_off_keyword
+                        .auto_ws_off_keyword
                         .text()
                         .to_string(),
                     detail: Some("Handle whitespace alone".to_string()),
@@ -272,22 +282,23 @@ impl ParolLsGrammar {
                     deprecated: None,
                     range: Into::<Rng>::into(arg).0,
                     selection_range: Into::<Rng>::into(
-                        &auto_ws.percent_auto_underscore_ws_underscore_off,
+                        &auto_ws_decl.auto_ws_off_keyword.auto_ws_off_keyword,
                     )
                     .0,
                     children: None,
                 });
             }
-            ScannerDirectives::PercentSkipIdentifierList(skip) => {
+            ScannerDirectives::SkipDecl(skip_decl) => {
+                let skip_decl = &skip_decl.skip_decl;
                 // Add the reference to the non-terminal for hover and rename support
                 // This is the first non-terminal in the struct `identifier_list`
-                self.add_non_terminal_ref(&skip.identifier_list.identifier.identifier);
+                self.add_non_terminal_ref(&skip_decl.identifier_list.identifier.identifier);
 
                 let mut first_id: DocumentSymbol =
-                    (&skip.identifier_list.identifier.identifier).into();
+                    (&skip_decl.identifier_list.identifier.identifier).into();
                 first_id.detail = Some("Skipped terminal".to_string());
 
-                let children: Vec<DocumentSymbol> = skip
+                let children: Vec<DocumentSymbol> = skip_decl
                     .identifier_list
                     .identifier_list_list
                     .iter()
@@ -302,25 +313,28 @@ impl ParolLsGrammar {
                         acc
                     });
 
-                let mut skip_directive: DocumentSymbol = (&skip.percent_skip).into();
+                let mut skip_directive: DocumentSymbol =
+                    (&skip_decl.skip_keyword.skip_keyword).into();
                 skip_directive.detail = Some("Skip scanner terminals".to_string());
                 skip_directive.range = Into::<Rng>::into(arg).0;
-                skip_directive.selection_range = Into::<Rng>::into(&skip.percent_skip).0;
+                skip_directive.selection_range =
+                    Into::<Rng>::into(&skip_decl.skip_keyword.skip_keyword).0;
                 skip_directive.kind = SymbolKind::PROPERTY;
                 skip_directive.children = Some(children);
 
                 symbols.push(skip_directive);
             }
-            ScannerDirectives::PercentOnIdentifierListScannerStateDirectives(trans) => {
+            ScannerDirectives::OnDecl(on_decl) => {
+                let on_decl = &on_decl.on_decl;
                 // Add the reference to the non-terminal for hover and rename support
                 // This is the first non-terminal in the struct `identifier_list`
-                self.add_non_terminal_ref(&trans.identifier_list.identifier.identifier);
+                self.add_non_terminal_ref(&on_decl.identifier_list.identifier.identifier);
 
                 let mut first_id: DocumentSymbol =
-                    (&trans.identifier_list.identifier.identifier).into();
+                    (&on_decl.identifier_list.identifier.identifier).into();
                 first_id.detail = Some("Initiating terminal".to_string());
 
-                let mut children: Vec<DocumentSymbol> = trans
+                let mut children: Vec<DocumentSymbol> = on_decl
                     .identifier_list
                     .identifier_list_list
                     .iter()
@@ -334,81 +348,71 @@ impl ParolLsGrammar {
                         acc.push(id_sym);
                         acc
                     });
-                match &trans.scanner_state_directives {
-                    ScannerStateDirectives::PercentEnterIdentifier(
-                        scanner_state_directives_percent_enter_identifier,
-                    ) => {
+                match &on_decl.scanner_state_directives {
+                    ScannerStateDirectives::EnterDecl(scanner_state_directives_enter_decl) => {
+                        let enter_decl = &scanner_state_directives_enter_decl.enter_decl;
                         // Add the reference to the scanner state for hover and rename support
-                        self.add_scanner_state_ref(
-                            &scanner_state_directives_percent_enter_identifier
-                                .identifier
-                                .identifier,
-                        );
+                        self.add_scanner_state_ref(&enter_decl.identifier.identifier);
 
                         let mut target_state: DocumentSymbol =
-                            (&scanner_state_directives_percent_enter_identifier
-                                .identifier
-                                .identifier)
-                                .into();
+                            (&enter_decl.identifier.identifier).into();
                         target_state.detail = Some("Target state".to_string());
                         target_state.kind = SymbolKind::STRUCT;
                         target_state.range = Into::<Rng>::into(arg).0;
-                        target_state.selection_range = Into::<Rng>::into(&trans.percent_on).0;
+                        target_state.selection_range =
+                            Into::<Rng>::into(&on_decl.on_keyword.on_keyword).0;
 
                         children.push(target_state);
 
-                        let mut on_enter_directive: DocumentSymbol = (&trans.percent_on).into();
+                        let mut on_enter_directive: DocumentSymbol =
+                            (&on_decl.on_keyword.on_keyword).into();
                         on_enter_directive.detail = Some("Scanner state transition".to_string());
                         // Extend the range to include the target state
                         on_enter_directive.range = Into::<Rng>::into(arg).0;
-                        on_enter_directive.selection_range = Into::<Rng>::into(&trans.percent_on).0;
+                        on_enter_directive.selection_range =
+                            Into::<Rng>::into(&on_decl.on_keyword.on_keyword).0;
                         on_enter_directive.kind = SymbolKind::STRUCT;
                         on_enter_directive.children = Some(children);
 
                         symbols.push(on_enter_directive);
                     }
-                    ScannerStateDirectives::PercentPushIdentifier(
-                        scanner_state_directives_percent_push_identifier,
-                    ) => {
+                    ScannerStateDirectives::PushDecl(scanner_state_directives_push_decl) => {
+                        let push_decl = &scanner_state_directives_push_decl.push_decl;
                         // Add the reference to the scanner state for hover and rename support
-                        self.add_scanner_state_ref(
-                            &scanner_state_directives_percent_push_identifier
-                                .identifier
-                                .identifier,
-                        );
+                        self.add_scanner_state_ref(&push_decl.identifier.identifier);
 
                         let mut target_state: DocumentSymbol =
-                            (&scanner_state_directives_percent_push_identifier
-                                .identifier
-                                .identifier)
-                                .into();
+                            (&push_decl.identifier.identifier).into();
                         target_state.detail = Some("Target state".to_string());
                         target_state.kind = SymbolKind::STRUCT;
                         target_state.range = Into::<Rng>::into(arg).0;
-                        target_state.selection_range = Into::<Rng>::into(&trans.percent_on).0;
+                        target_state.selection_range =
+                            Into::<Rng>::into(&on_decl.on_keyword.on_keyword).0;
 
                         children.push(target_state);
 
-                        let mut on_push_directive: DocumentSymbol = (&trans.percent_on).into();
+                        let mut on_push_directive: DocumentSymbol =
+                            (&on_decl.on_keyword.on_keyword).into();
                         on_push_directive.detail =
                             Some("Scanner state transition with push".to_string());
                         // Extend the range to include the target state
                         on_push_directive.range = Into::<Rng>::into(arg).0;
-                        on_push_directive.selection_range = Into::<Rng>::into(&trans.percent_on).0;
+                        on_push_directive.selection_range =
+                            Into::<Rng>::into(&on_decl.on_keyword.on_keyword).0;
                         on_push_directive.kind = SymbolKind::STRUCT;
                         on_push_directive.children = Some(children);
 
                         symbols.push(on_push_directive);
                     }
-                    ScannerStateDirectives::PercentPop(scanner_state_directives_percent_pop) => {
+                    ScannerStateDirectives::PopDecl(_) => {
                         let mut on_pop_directive: DocumentSymbol =
-                            (&scanner_state_directives_percent_pop.percent_pop).into();
+                            (&on_decl.on_keyword.on_keyword).into();
                         on_pop_directive.detail =
                             Some("Scanner state transition with pop".to_string());
-                        // Extend the range to include the target state
-                        on_pop_directive.range = Into::<Rng>::into(arg).0;
-                        on_pop_directive.selection_range = Into::<Rng>::into(&trans.percent_on).0;
                         on_pop_directive.kind = SymbolKind::STRUCT;
+                        on_pop_directive.range = Into::<Rng>::into(arg).0;
+                        on_pop_directive.selection_range =
+                            Into::<Rng>::into(&on_decl.on_keyword.on_keyword).0;
                         on_pop_directive.children = Some(children);
 
                         symbols.push(on_pop_directive);
@@ -610,7 +614,6 @@ impl ParolLsGrammar {
                 <&parol_ls_grammar_trait::ParolLs as crate::formatting::Format>::format(
                     &grammar,
                     &params.options,
-                    self.comments.clone(),
                 ),
             )
         } else {
@@ -645,6 +648,8 @@ impl ParolLsGrammar {
 impl ParolLsGrammarTrait for ParolLsGrammar {
     /// Semantic action for non-terminal 'ParolLs'
     fn parol_ls(&mut self, arg: &ParolLs) -> Result<()> {
+        // Comments are part of the AST now; the formatter renders them from
+        // their syntactic slots (no trivia queue to maintain).
         self.grammar = Some(arg.clone());
         Ok(())
     }
@@ -668,13 +673,13 @@ impl ParolLsGrammarTrait for ParolLsGrammar {
 
         #[allow(deprecated)]
         self.symbols.push(DocumentSymbol {
-            name: arg.percent_start.text().to_string(),
+            name: arg.start_keyword.start_keyword.text().to_string(),
             detail: Some("Start symbol".to_string()),
             kind: SymbolKind::PROPERTY,
             tags: None,
             deprecated: None,
             range: Into::<Rng>::into(arg).0,
-            selection_range: Into::<Rng>::into(&arg.percent_start).0,
+            selection_range: Into::<Rng>::into(&arg.start_keyword.start_keyword).0,
             children: Some(vec![DocumentSymbol {
                 name: arg.identifier.identifier.text().to_string(),
                 detail: Some("Non-terminal".to_string()),
@@ -692,61 +697,67 @@ impl ParolLsGrammarTrait for ParolLsGrammar {
     /// Semantic action for non-terminal 'Declaration'
     fn declaration(&mut self, arg: &Declaration) -> Result<()> {
         match arg {
-            Declaration::PercentTitleString(title) => {
+            Declaration::TitleDecl(title_decl) => {
+                let title_decl = &title_decl.title_decl;
                 #[allow(deprecated)]
                 self.symbols.push(DocumentSymbol {
-                    name: title.percent_title.text().to_string(),
+                    name: title_decl.title_keyword.title_keyword.text().to_string(),
                     detail: Some("Title of the grammar".to_string()),
                     kind: SymbolKind::PROPERTY,
                     tags: None,
                     deprecated: None,
                     range: Into::<Rng>::into(arg).0,
-                    selection_range: Into::<Rng>::into(&title.percent_title).0,
+                    selection_range: Into::<Rng>::into(&title_decl.title_keyword.title_keyword)
+                        .0,
                     children: Some(vec![DocumentSymbol {
-                        name: title.string.string.text().to_string(),
+                        name: title_decl.string.string.text().to_string(),
                         detail: Some("Text".to_string()),
                         kind: SymbolKind::STRING,
                         tags: None,
                         deprecated: None,
                         range: Into::<Rng>::into(arg).0,
-                        selection_range: Into::<Rng>::into(&title.string.string).0,
+                        selection_range: Into::<Rng>::into(&title_decl.string.string).0,
                         children: None,
                     }]),
                 });
             }
-            Declaration::PercentCommentString(comment) => {
+            Declaration::CommentDecl(comment_decl) => {
+                let comment_decl = &comment_decl.comment_decl;
                 #[allow(deprecated)]
                 self.symbols.push(DocumentSymbol {
-                    name: comment.percent_comment.text().to_string(),
+                    name: comment_decl.comment_keyword.comment_keyword.text().to_string(),
                     detail: Some("Comment for the grammar".to_string()),
                     kind: SymbolKind::PROPERTY,
                     tags: None,
                     deprecated: None,
                     range: Into::<Rng>::into(arg).0,
-                    selection_range: Into::<Rng>::into(&comment.percent_comment).0,
+                    selection_range: Into::<Rng>::into(&comment_decl.comment_keyword.comment_keyword)
+                        .0,
                     children: Some(vec![DocumentSymbol {
-                        name: comment.string.string.text().to_string(),
+                        name: comment_decl.string.string.text().to_string(),
                         detail: Some("Text".to_string()),
                         kind: SymbolKind::STRING,
                         tags: None,
                         deprecated: None,
                         range: Into::<Rng>::into(arg).0,
-                        selection_range: Into::<Rng>::into(&comment.string.string).0,
+                        selection_range: Into::<Rng>::into(&comment_decl.string.string).0,
                         children: None,
                     }]),
                 });
             }
-            Declaration::PercentUserUnderscoreTypeIdentifierEquUserTypeName(user_type_def) => {
-                let token = &user_type_def.identifier.identifier;
+            Declaration::UserTypeDecl(user_type_decl) => {
+                let user_type_decl = &user_type_decl.user_type_decl;
+                let token = &user_type_decl.identifier.identifier;
                 let range: Rng = arg.into();
                 let range = self.add_user_type_definition(range.into(), token);
                 self.add_user_type_ref(range, token);
-                let range = Into::<Rng>::into(&user_type_def.identifier.identifier).0;
+                let range = Into::<Rng>::into(&user_type_decl.identifier.identifier).0;
 
                 #[allow(deprecated)]
                 self.symbols.push(DocumentSymbol {
-                    name: user_type_def
-                        .percent_user_underscore_type
+                    name: user_type_decl
+                        .user_type_keyword
+                        .user_type_keyword
                         .text()
                         .to_string(),
                     detail: Some("User type definition".to_string()),
@@ -754,10 +765,12 @@ impl ParolLsGrammarTrait for ParolLsGrammar {
                     tags: None,
                     deprecated: None,
                     range: Into::<Rng>::into(arg).0,
-                    selection_range: Into::<Rng>::into(&user_type_def.percent_user_underscore_type)
-                        .0,
+                    selection_range: Into::<Rng>::into(
+                        &user_type_decl.user_type_keyword.user_type_keyword,
+                    )
+                    .0,
                     children: Some(vec![DocumentSymbol {
-                        name: user_type_def.identifier.identifier.text().to_string(),
+                        name: user_type_decl.identifier.identifier.text().to_string(),
                         detail: Some("Type alias".to_string()),
                         kind: SymbolKind::CONSTANT,
                         tags: None,
@@ -768,16 +781,18 @@ impl ParolLsGrammarTrait for ParolLsGrammar {
                     }]),
                 });
             }
-            Declaration::ScannerDirectives(scanner) => {
+            Declaration::ScannerDirectives(scanner_directives) => {
                 let mut scanner_symbols: Vec<DocumentSymbol> = vec![];
-                self.add_scanner_symbols(&mut scanner_symbols, &scanner.scanner_directives);
+                self.add_scanner_symbols(&mut scanner_symbols, &scanner_directives.scanner_directives);
                 self.symbols.extend(scanner_symbols);
             }
-            Declaration::PercentGrammarUnderscoreTypeLiteralString(grammar_type) => {
+            Declaration::GrammarTypeDecl(grammar_type_decl) => {
+                let grammar_type_decl = &grammar_type_decl.grammar_type_decl;
                 #[allow(deprecated)]
                 self.symbols.push(DocumentSymbol {
-                    name: grammar_type
-                        .percent_grammar_underscore_type
+                    name: grammar_type_decl
+                        .grammar_type_keyword
+                        .grammar_type_keyword
                         .text()
                         .to_string(),
                     detail: Some("Grammar type".to_string()),
@@ -786,11 +801,11 @@ impl ParolLsGrammarTrait for ParolLsGrammar {
                     deprecated: None,
                     range: Into::<Rng>::into(arg).0,
                     selection_range: Into::<Rng>::into(
-                        &grammar_type.percent_grammar_underscore_type,
+                        &grammar_type_decl.grammar_type_keyword.grammar_type_keyword,
                     )
                     .0,
                     children: Some(vec![DocumentSymbol {
-                        name: grammar_type
+                        name: grammar_type_decl
                             .literal_string
                             .literal_string
                             .text()
@@ -801,18 +816,19 @@ impl ParolLsGrammarTrait for ParolLsGrammar {
                         deprecated: None,
                         range: Into::<Rng>::into(arg).0,
                         selection_range: Into::<Rng>::into(
-                            &grammar_type.literal_string.literal_string,
+                            &grammar_type_decl.literal_string.literal_string,
                         )
                         .0,
                         children: None,
                     }]),
                 });
             }
-            Declaration::PercentNtUnderscoreTypeNtNameEquNtType(nt_type) => {
+            Declaration::NtTypeDecl(nt_type_decl) => {
+                let nt_type_decl = &nt_type_decl.nt_type_decl;
                 // Allow the non-terminal to be renamed
-                self.add_non_terminal_ref(&nt_type.nt_name.identifier);
+                self.add_non_terminal_ref(&nt_type_decl.nt_name.identifier);
 
-                let range = Into::<Rng>::into(&nt_type.percent_nt_underscore_type).0;
+                let range = Into::<Rng>::into(&nt_type_decl.nt_type_keyword.nt_type_keyword).0;
 
                 let nt_types_node = if let Some(nt_types_node) = self
                     .symbols
@@ -835,7 +851,7 @@ impl ParolLsGrammarTrait for ParolLsGrammar {
                     self.symbols.last_mut().unwrap()
                 };
 
-                let range = Into::<Rng>::into(&nt_type.nt_type).0;
+                let range = Into::<Rng>::into(&nt_type_decl.nt_type).0;
 
                 #[allow(deprecated)]
                 nt_types_node
@@ -845,19 +861,22 @@ impl ParolLsGrammarTrait for ParolLsGrammar {
                     .push(DocumentSymbol {
                         name: format!(
                             "{} {}",
-                            nt_type.percent_nt_underscore_type.text(),
-                            nt_type.nt_name.identifier.text()
+                            nt_type_decl.nt_type_keyword.nt_type_keyword.text(),
+                            nt_type_decl.nt_name.identifier.text()
                         ),
                         detail: Some("Non-terminal type".to_string()),
                         kind: SymbolKind::PROPERTY,
                         tags: None,
                         deprecated: None,
-                        range: Into::<Rng>::into(&nt_type.percent_nt_underscore_type)
-                            .extend(Into::<Rng>::into(&nt_type.nt_name))
+                        range: Into::<Rng>::into(&nt_type_decl.nt_type_keyword.nt_type_keyword)
+                            .extend(Into::<Rng>::into(&nt_type_decl.nt_name))
                             .0,
-                        selection_range: Into::<Rng>::into(&nt_type.percent_nt_underscore_type).0,
+                        selection_range: Into::<Rng>::into(
+                            &nt_type_decl.nt_type_keyword.nt_type_keyword,
+                        )
+                        .0,
                         children: Some(vec![DocumentSymbol {
-                            name: nt_type.nt_name.identifier.text().to_string(),
+                            name: nt_type_decl.nt_name.identifier.text().to_string(),
                             detail: Some("Text".to_string()),
                             kind: SymbolKind::STRING,
                             tags: None,
@@ -868,25 +887,27 @@ impl ParolLsGrammarTrait for ParolLsGrammar {
                         }]),
                     });
             }
-            Declaration::PercentTUnderscoreTypeTType(t_type) => {
-                self.add_terminal_type_def(&t_type.t_type);
+            Declaration::TTypeDecl(t_type_decl) => {
+                let t_type_decl = &t_type_decl.t_type_decl;
+                self.add_terminal_type_def(&t_type_decl.t_type);
                 #[allow(deprecated)]
                 self.symbols.push(DocumentSymbol {
-                    name: t_type.percent_t_underscore_type.text().to_string(),
+                    name: t_type_decl.t_type_keyword.t_type_keyword.text().to_string(),
                     detail: Some("Terminal type".to_string()),
                     kind: SymbolKind::PROPERTY,
                     tags: None,
                     deprecated: None,
                     range: Into::<Rng>::into(arg).0,
-                    selection_range: Into::<Rng>::into(&t_type.percent_t_underscore_type).0,
+                    selection_range: Into::<Rng>::into(&t_type_decl.t_type_keyword.t_type_keyword)
+                        .0,
                     children: Some(vec![DocumentSymbol {
-                        name: t_type.t_type.to_string(),
+                        name: t_type_decl.t_type.to_string(),
                         detail: Some("Text".to_string()),
                         kind: SymbolKind::STRING,
                         tags: None,
                         deprecated: None,
-                        range: Into::<Rng>::into(&t_type.t_type).0,
-                        selection_range: Into::<Rng>::into(&t_type.t_type).0,
+                        range: Into::<Rng>::into(&t_type_decl.t_type).0,
+                        selection_range: Into::<Rng>::into(&t_type_decl.t_type).0,
                         children: None,
                     }]),
                 });
@@ -986,10 +1007,16 @@ impl ParolLsGrammarTrait for ParolLsGrammar {
     fn scanner_state(&mut self, arg: &ScannerState) -> Result<()> {
         let scanner_state_symbols: Vec<DocumentSymbol> =
             arg.scanner_state_list.iter().fold(vec![], |mut acc, s| {
-                self.add_scanner_symbols(&mut acc, &s.scanner_directives);
+                self.add_scanner_symbols(
+                    &mut acc,
+                    &s.scanner_state_element.scanner_directives,
+                );
                 acc
             });
-        let name = format!("{} {}", arg.percent_scanner, arg.identifier.identifier);
+        let name = format!(
+            "{} {}",
+            arg.scanner_state_keyword.scanner_state_keyword, arg.identifier.identifier
+        );
         #[allow(deprecated)]
         let document_symbol = DocumentSymbol {
             name,
@@ -998,7 +1025,8 @@ impl ParolLsGrammarTrait for ParolLsGrammar {
             tags: None,
             deprecated: None,
             range: Into::<Rng>::into(arg).0,
-            selection_range: Into::<Rng>::into(&arg.percent_scanner).0,
+            selection_range: Into::<Rng>::into(&arg.scanner_state_keyword.scanner_state_keyword)
+                .0,
             children: Some(scanner_state_symbols),
         };
         self.add_scanner_state_definition(&arg.identifier.identifier, Into::<Rng>::into(arg).0);
@@ -1013,10 +1041,6 @@ impl ParolLsGrammarTrait for ParolLsGrammar {
         self.add_user_type_ref(range, token);
         Ok(())
     }
-
-    fn on_comment(&mut self, token: Token<'_>) {
-        self.comments.push_back(OwnedToken(token.into_owned()))
-    }
 }
 
 #[derive(Debug, Clone)]
@@ -1027,6 +1051,54 @@ impl OwnedToken {
         self.text().starts_with("//")
     }
 }
+
+// Punctuation and keyword wrappers each hold a single terminal token.
+// Displaying them yields the token text, which keeps formatting code simple.
+
+macro_rules! impl_display_for_wrapper {
+    ($type:ident, $field:ident) => {
+        impl std::fmt::Display for $type {
+            fn fmt(&self, f: &mut Formatter<'_>) -> std::result::Result<(), Error> {
+                write!(f, "{}", self.$field.text())
+            }
+        }
+    };
+}
+
+impl_display_for_wrapper!(LAngle, l_angle);
+impl_display_for_wrapper!(RAngle, r_angle);
+impl_display_for_wrapper!(LParen, l_paren);
+impl_display_for_wrapper!(RParen, r_paren);
+impl_display_for_wrapper!(LBracket, l_bracket);
+impl_display_for_wrapper!(RBracket, r_bracket);
+impl_display_for_wrapper!(LBrace, l_brace);
+impl_display_for_wrapper!(RBrace, r_brace);
+impl_display_for_wrapper!(Semicolon, semicolon);
+impl_display_for_wrapper!(Colon, colon);
+impl_display_for_wrapper!(Comma, comma);
+impl_display_for_wrapper!(Assign, assign);
+impl_display_for_wrapper!(SectionSeparator, section_separator);
+impl_display_for_wrapper!(AlternationSeparator, alternation_separator);
+// Keyword wrappers (terminals that became non-terminals with the LS grammar's
+// comment slots): rendered verbatim by the formatter.
+impl_display_for_wrapper!(StartKeyword, start_keyword);
+impl_display_for_wrapper!(ScannerStateKeyword, scanner_state_keyword);
+impl_display_for_wrapper!(TitleKeyword, title_keyword);
+impl_display_for_wrapper!(UserTypeKeyword, user_type_keyword);
+impl_display_for_wrapper!(NtTypeKeyword, nt_type_keyword);
+impl_display_for_wrapper!(TTypeKeyword, t_type_keyword);
+impl_display_for_wrapper!(GrammarTypeKeyword, grammar_type_keyword);
+impl_display_for_wrapper!(LineCommentKeyword, line_comment_keyword);
+impl_display_for_wrapper!(AutoNewlineOffKeyword, auto_newline_off_keyword);
+impl_display_for_wrapper!(AutoWsOffKeyword, auto_ws_off_keyword);
+impl_display_for_wrapper!(BlockCommentKeyword, block_comment_keyword);
+impl_display_for_wrapper!(SkipKeyword, skip_keyword);
+impl_display_for_wrapper!(OnKeyword, on_keyword);
+impl_display_for_wrapper!(EnterKeyword, enter_keyword);
+impl_display_for_wrapper!(PushKeyword, push_keyword);
+impl_display_for_wrapper!(PopKeyword, pop_keyword);
+impl_display_for_wrapper!(AllowUnmatchedKeyword, allow_unmatched_keyword);
+impl_display_for_wrapper!(CommentKeyword, comment_keyword);
 
 impl<'t> TryFrom<&Token<'t>> for OwnedToken {
     type Error = anyhow::Error;

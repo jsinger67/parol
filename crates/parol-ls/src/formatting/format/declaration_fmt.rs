@@ -1,162 +1,109 @@
-use super::super::comments::Comments;
-use super::super::context::{FormatterContext, context_for_declaration, declaration_delimiter};
-use super::helpers::{
-    comment_opts_left, comment_opts_left_force_remove, format_comments_before_token,
-    format_trailing_comment,
-};
-use super::last_token::LastToken;
-use super::scanner_fmt::format_scanner_directives_with_context;
-use super::traits::Fmt;
-use crate::parol_ls_grammar_trait::Declaration;
+use crate::parol_ls_grammar_trait::{Comments, Declaration};
 
-pub(super) fn format_declaration_with_context(
+use super::super::fmt_options::FmtOptions;
+use super::helpers::{render_slot_left, render_slot_or_space};
+use super::scanner_fmt::format_scanner_directive;
+use super::traits::Fmt;
+
+/// Formats a prolog-level declaration. `prev_ends_nl` tells whether the
+/// content emitted before this declaration ends with a newline; declarations
+/// then start on their own line unless they already do (golden: consecutive
+/// `%comment`/`%line_comment` directives without empty lines between them).
+///
+/// Slot rendering follows the formatter-wide policy: slots between keyword
+/// and value use [`render_slot_or_space`] (an empty slot reproduces the old
+/// single separator space), trailing slots after a value use
+/// [`render_slot_left`] so a same-line comment keeps its separating space.
+pub(super) fn format_declaration(
     declaration: &Declaration,
-    context: &FormatterContext<'_>,
-    comments: Comments,
-) -> (String, Comments) {
+    options: &FmtOptions,
+    prev_ends_nl: bool,
+) -> String {
+    let delim = if prev_ends_nl { "" } else { "\n" };
+    // Appends a trailing comment slot (left-padded, empty => "").
+    let with_trailing = |text: String, node: &Comments| format!("{text}{}", render_slot_left(node, options));
+
     match declaration {
-        Declaration::PercentTitleString(title) => {
-            let (comments_before_token, comments) = format_comments_before_token(
-                comments,
-                &title.percent_title,
-                &comment_opts_left(context.policy()),
-            );
-            let context = context_for_declaration(context, &comments_before_token);
-            let delim = declaration_delimiter(&context);
-            let (str, comments) = title.string.txt(context.policy(), comments);
-            (
-                format!(
-                    "{}{}{} {}",
-                    comments_before_token, delim, title.percent_title, str
-                ),
-                comments,
+        Declaration::TitleDecl(w) => {
+            let d = &w.title_decl;
+            let value = with_trailing(d.string.txt(options, false), &d.comments0);
+            format!(
+                "{delim}{}{}{}",
+                d.title_keyword,
+                render_slot_or_space(&d.comments, options),
+                value,
             )
         }
-        Declaration::PercentCommentString(comment) => {
-            let (comments_before_token, comments) = format_comments_before_token(
-                comments,
-                &comment.percent_comment,
-                &comment_opts_left(context.policy()),
-            );
-            let context = context_for_declaration(context, &comments_before_token);
-            let delim = declaration_delimiter(&context);
-            let (str, comments) = comment.string.txt(context.policy(), comments);
-            (
-                format!(
-                    "{}{}{} {}",
-                    comments_before_token, delim, comment.percent_comment, str
-                ),
-                comments,
+        Declaration::CommentDecl(w) => {
+            let d = &w.comment_decl;
+            let value = with_trailing(d.string.txt(options, false), &d.comments0);
+            format!(
+                "{delim}{}{}{}",
+                d.comment_keyword,
+                render_slot_or_space(&d.comments, options),
+                value,
             )
         }
-        Declaration::PercentUserUnderscoreTypeIdentifierEquUserTypeName(user_type) => {
-            let (comments_before_token, comments) = format_comments_before_token(
-                comments,
-                &user_type.percent_user_underscore_type,
-                &comment_opts_left_force_remove(context.policy()),
+        Declaration::UserTypeDecl(w) => {
+            let d = &w.user_type_decl;
+            let alias_and_type = format!(
+                "{}{} = {}",
+                d.identifier.txt(options, false),
+                render_slot_left(&d.comments0, options),
+                d.user_type_name.txt(options, false),
             );
-            let context = context_for_declaration(context, &comments_before_token);
-            let delim = declaration_delimiter(&context);
-            let (alias_name, comments) = user_type.identifier.txt(context.policy(), comments);
-            let (orig_type_name, comments) =
-                user_type.user_type_name.txt(context.policy(), comments);
-            let (following_comment, comments) = format_trailing_comment(
-                comments,
-                user_type.user_type_name.get_last_token(),
-                &comment_opts_left_force_remove(context.policy()),
-            );
-            (
-                format!(
-                    "{}{}{} {} {} {}{}",
-                    comments_before_token,
-                    delim,
-                    user_type.percent_user_underscore_type,
-                    alias_name,
-                    user_type.equ,
-                    orig_type_name,
-                    following_comment,
-                ),
-                comments,
+            let value = with_trailing(alias_and_type, &d.comments1);
+            format!(
+                "{delim}{}{}{}",
+                d.user_type_keyword,
+                render_slot_or_space(&d.comments, options),
+                value,
             )
         }
-        Declaration::ScannerDirectives(scanner_directives) => {
-            format_scanner_directives_with_context(
-                &scanner_directives.scanner_directives,
-                context,
-                comments,
+        Declaration::NtTypeDecl(w) => {
+            let d = &w.nt_type_decl;
+            let alias_and_type = format!(
+                "{}{} = {}",
+                d.nt_name.txt(options, false),
+                render_slot_left(&d.comments0, options),
+                d.nt_type.txt(options, false),
+            );
+            let value = with_trailing(alias_and_type, &d.comments1);
+            format!(
+                "{delim}{}{}{}",
+                d.nt_type_keyword,
+                render_slot_or_space(&d.comments, options),
+                value,
             )
         }
-        Declaration::PercentGrammarUnderscoreTypeLiteralString(grammar_type) => {
-            let (comments_before_token, comments) = format_comments_before_token(
-                comments,
-                &grammar_type.percent_grammar_underscore_type,
-                &comment_opts_left(context.policy()),
-            );
-            let context = context_for_declaration(context, &comments_before_token);
-            let delim = declaration_delimiter(&context);
-            let (str, comments) = grammar_type.literal_string.txt(context.policy(), comments);
-            (
-                format!(
-                    "{}{}{} {}",
-                    comments_before_token, delim, grammar_type.percent_grammar_underscore_type, str
-                ),
-                comments,
+        Declaration::TTypeDecl(w) => {
+            let d = &w.t_type_decl;
+            let value = with_trailing(d.t_type.txt(options, false), &d.comments0);
+            format!(
+                "{delim}{}{}{}",
+                d.t_type_keyword,
+                render_slot_or_space(&d.comments, options),
+                value,
             )
         }
-        Declaration::PercentNtUnderscoreTypeNtNameEquNtType(nt_type) => {
-            let (comments_before_token, comments) = format_comments_before_token(
-                comments,
-                &nt_type.percent_nt_underscore_type,
-                &comment_opts_left_force_remove(context.policy()),
-            );
-            let context = context_for_declaration(context, &comments_before_token);
-            let delim = declaration_delimiter(&context);
-            let (prod_name, comments) = nt_type.nt_name.txt(context.policy(), comments);
-            let (orig_type_name, comments) = nt_type.nt_type.txt(context.policy(), comments);
-            let (following_comment, comments) = format_trailing_comment(
-                comments,
-                nt_type.nt_type.get_last_token(),
-                &comment_opts_left_force_remove(context.policy()),
-            );
-            (
-                format!(
-                    "{}{}{} {} {} {}{}",
-                    comments_before_token,
-                    delim,
-                    nt_type.percent_nt_underscore_type,
-                    prod_name,
-                    nt_type.equ,
-                    orig_type_name,
-                    following_comment,
-                ),
-                comments,
+        Declaration::GrammarTypeDecl(w) => {
+            let d = &w.grammar_type_decl;
+            let value = with_trailing(d.literal_string.txt(options, false), &d.comments0);
+            format!(
+                "{delim}{}{}{}",
+                d.grammar_type_keyword,
+                render_slot_or_space(&d.comments, options),
+                value,
             )
         }
-        Declaration::PercentTUnderscoreTypeTType(t_type) => {
-            let (comments_before_token, comments) = format_comments_before_token(
-                comments,
-                &t_type.percent_t_underscore_type,
-                &comment_opts_left_force_remove(context.policy()),
-            );
-            let context = context_for_declaration(context, &comments_before_token);
-            let delim = declaration_delimiter(&context);
-            let (user_type_name, comments) = t_type.t_type.txt(context.policy(), comments);
-            let (following_comment, comments) = format_trailing_comment(
-                comments,
-                t_type.t_type.get_last_token(),
-                &comment_opts_left_force_remove(context.policy()),
-            );
-            (
-                format!(
-                    "{}{}{} {}{}",
-                    comments_before_token,
-                    delim,
-                    t_type.percent_t_underscore_type,
-                    user_type_name,
-                    following_comment,
-                ),
-                comments,
-            )
+        Declaration::ScannerDirectives(w) => {
+            format!("{delim}{}", format_scanner_directive(&w.scanner_directives, options))
         }
+    }
+}
+
+impl Fmt for Declaration {
+    fn txt(&self, options: &FmtOptions, prev_ends_nl: bool) -> String {
+        format_declaration(self, options, prev_ends_nl)
     }
 }

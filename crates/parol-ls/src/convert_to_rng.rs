@@ -4,8 +4,10 @@ use crate::rng::Rng;
 impl From<&ASTControl> for Rng {
     fn from(val: &ASTControl) -> Self {
         match val {
-            ASTControl::CutOperator(cut) => Self::from(&cut.cut_operator),
-            ASTControl::UserTypeDeclaration(ut) => Self::from(&ut.user_type_declaration),
+            ASTControl::CutOperator(cut_operator) => Self::from(&cut_operator.cut_operator),
+            ASTControl::UserTypeDeclaration(user_type_declaration) => {
+                Self::from(&user_type_declaration.user_type_declaration)
+            }
             ASTControl::MemberNameASTControlOpt(member_with_user_type_opt) => {
                 let member =
                     Self::from(&member_with_user_type_opt.member_name.identifier.identifier);
@@ -32,15 +34,23 @@ impl From<&AlternationList> for Rng {
     }
 }
 
-impl From<&Alternations> for Rng {
-    fn from(val: &Alternations) -> Self {
-        Self::from(&val.alternation).extend(Self::from_slice(&val.alternations_list))
+impl From<&AlternationPart> for Rng {
+    fn from(val: &AlternationPart) -> Self {
+        Self::from(&val.alternation_separator.alternation_separator).extend(Self::from(
+            &val.alternation,
+        ))
     }
 }
 
 impl From<&AlternationsList> for Rng {
     fn from(val: &AlternationsList) -> Self {
-        Self::from(&val.or).extend(Self::from(&val.alternation))
+        Self::from(&val.alternation_part)
+    }
+}
+
+impl From<&Alternations> for Rng {
+    fn from(val: &Alternations) -> Self {
+        Self::from(&val.alternation).extend(Self::from_slice(&val.alternations_list))
     }
 }
 
@@ -53,28 +63,38 @@ impl From<&CutOperator> for Rng {
 impl From<&Declaration> for Rng {
     fn from(val: &Declaration) -> Self {
         match val {
-            Declaration::PercentTitleString(title) => {
-                Self::from(&title.percent_title).extend(Self::from(&title.string))
+            Declaration::TitleDecl(title_decl) => {
+                Self::from(&title_decl.title_decl.title_keyword.title_keyword).extend(
+                    Self::from(&title_decl.title_decl.string),
+                )
             }
-            Declaration::PercentCommentString(comment) => {
-                Self::from(&comment.percent_comment).extend(Self::from(&comment.string))
+            Declaration::CommentDecl(comment_decl) => {
+                Self::from(&comment_decl.comment_decl.comment_keyword.comment_keyword).extend(
+                    Self::from(&comment_decl.comment_decl.string),
+                )
             }
-            Declaration::PercentUserUnderscoreTypeIdentifierEquUserTypeName(user_type) => {
-                Self::from(&user_type.percent_user_underscore_type)
-                    .extend(Self::from(&user_type.user_type_name))
+            Declaration::UserTypeDecl(user_type_decl) => {
+                Self::from(&user_type_decl.user_type_decl.user_type_keyword.user_type_keyword)
+                    .extend(Self::from(&user_type_decl.user_type_decl.user_type_name))
             }
-            Declaration::PercentTUnderscoreTypeTType(t_type) => {
-                Self::from(&t_type.percent_t_underscore_type)
-                    .extend(Self::from(&t_type.t_type.identifier))
+            Declaration::TTypeDecl(t_type_decl) => {
+                Self::from(&t_type_decl.t_type_decl.t_type_keyword.t_type_keyword).extend(
+                    Self::from(&t_type_decl.t_type_decl.t_type),
+                )
             }
-            Declaration::ScannerDirectives(scanner) => Self::from(&scanner.scanner_directives),
-            Declaration::PercentGrammarUnderscoreTypeLiteralString(grammar_type) => {
-                Self::from(&grammar_type.percent_grammar_underscore_type)
-                    .extend(Self::from(&grammar_type.literal_string))
+            Declaration::ScannerDirectives(scanner_directives) => {
+                Self::from(&scanner_directives.scanner_directives)
             }
-            Declaration::PercentNtUnderscoreTypeNtNameEquNtType(nt_type) => {
-                Self::from(&nt_type.percent_nt_underscore_type).extend(Self::from(&nt_type.nt_type))
+            Declaration::GrammarTypeDecl(grammar_type_decl) => {
+                Self::from(
+                    &grammar_type_decl.grammar_type_decl.grammar_type_keyword.grammar_type_keyword,
+                )
+                .extend(Self::from(&grammar_type_decl.grammar_type_decl.literal_string))
             }
+            Declaration::NtTypeDecl(nt_type_decl) => Self::from(
+                &nt_type_decl.nt_type_decl.nt_type_keyword.nt_type_keyword,
+            )
+            .extend(Self::from(&nt_type_decl.nt_type_decl.nt_type)),
         }
     }
 }
@@ -117,25 +137,25 @@ impl From<&DoubleColon> for Rng {
 impl From<&Factor> for Rng {
     fn from(val: &Factor) -> Self {
         match val {
-            Factor::Group(grp) => Self::from(&grp.group),
-            Factor::Repeat(rpt) => Self::from(&rpt.repeat),
-            Factor::Optional(opt) => Self::from(&opt.optional),
-            Factor::Symbol(sym) => Self::from(&sym.symbol),
+            Factor::Group(group) => Self::from(&group.group),
+            Factor::Repeat(repeat) => Self::from(&repeat.repeat),
+            Factor::Optional(optional) => Self::from(&optional.optional),
+            Factor::Symbol(symbol) => Self::from(&symbol.symbol),
         }
     }
 }
 
 impl From<&GrammarDefinition> for Rng {
     fn from(val: &GrammarDefinition) -> Self {
-        Self::from(&val.percent_percent)
-            .extend(Self::from(&val.production))
-            .extend(Self::from_slice(&val.grammar_definition_list))
+        Self::from(&val.section_separator).extend(Self::from_slice(
+            &val.grammar_definition_list,
+        ))
     }
 }
 
 impl From<&GrammarDefinitionList> for Rng {
     fn from(val: &GrammarDefinitionList) -> Self {
-        Self::from(&val.production)
+        Self::from(&val.grammar_element.production)
     }
 }
 
@@ -198,21 +218,22 @@ impl From<&ProductionLHS> for Rng {
 
 impl From<&Prolog> for Rng {
     fn from(val: &Prolog) -> Self {
-        Self::from(&val.start_declaration)
-            .extend(Self::from_slice(&val.prolog_list))
-            .extend(Self::from_slice(&val.prolog_list0))
+        Self::from(&val.start_declaration).extend(Self::from_slice(&val.prolog_list))
     }
 }
 
 impl From<&PrologList> for Rng {
     fn from(val: &PrologList) -> Self {
-        Self::from(&val.declaration)
+        Self::from(&val.prolog_element)
     }
 }
 
-impl From<&PrologList0> for Rng {
-    fn from(val: &PrologList0) -> Self {
-        Self::from(&val.scanner_state)
+impl From<&PrologElement> for Rng {
+    fn from(val: &PrologElement) -> Self {
+        match val {
+            PrologElement::Declaration(declaration) => Self::from(&declaration.declaration),
+            PrologElement::ScannerState(scanner_state) => Self::from(&scanner_state.scanner_state),
+        }
     }
 }
 
@@ -225,28 +246,41 @@ impl From<&Repeat> for Rng {
 impl From<&ScannerDirectives> for Rng {
     fn from(val: &ScannerDirectives) -> Self {
         match val {
-            ScannerDirectives::PercentLineUnderscoreCommentTokenLiteral(lc) => {
-                Self::from(&lc.percent_line_underscore_comment)
-                    .extend(Self::from(&lc.token_literal))
+            ScannerDirectives::LineCommentDecl(line_comment_decl) => {
+                Self::from(
+                    &line_comment_decl.line_comment_decl.line_comment_keyword.line_comment_keyword,
+                )
+                .extend(Self::from(&line_comment_decl.line_comment_decl.token_literal))
             }
-            ScannerDirectives::PercentBlockUnderscoreCommentTokenLiteralTokenLiteral(bc) => {
-                Self::from(&bc.percent_block_underscore_comment)
-                    .extend(Self::from(&bc.token_literal0))
+            ScannerDirectives::BlockCommentDecl(block_comment_decl) => Self::from(
+                &block_comment_decl.block_comment_decl.block_comment_keyword.block_comment_keyword,
+            )
+            .extend(Self::from(
+                &block_comment_decl.block_comment_decl.token_literal0,
+            )),
+            ScannerDirectives::AutoNewlineOffDecl(auto_newline_off_decl) => {
+                Self::from(
+                    &auto_newline_off_decl.auto_newline_off_decl.auto_newline_off_keyword
+                        .auto_newline_off_keyword,
+                )
             }
-            ScannerDirectives::PercentAutoUnderscoreNewlineUnderscoreOff(auto_nl) => {
-                Self::from(&auto_nl.percent_auto_underscore_newline_underscore_off)
+            ScannerDirectives::AutoWsOffDecl(auto_ws_decl) => Self::from(
+                &auto_ws_decl.auto_ws_off_decl.auto_ws_off_keyword.auto_ws_off_keyword,
+            ),
+            ScannerDirectives::SkipDecl(skip_decl) => {
+                Self::from(&skip_decl.skip_decl.skip_keyword.skip_keyword).extend(Self::from(
+                    &skip_decl.skip_decl.identifier_list,
+                ))
             }
-            ScannerDirectives::PercentAutoUnderscoreWsUnderscoreOff(auto_ws) => {
-                Self::from(&auto_ws.percent_auto_underscore_ws_underscore_off)
-            }
-            ScannerDirectives::PercentSkipIdentifierList(skip) => {
-                Self::from(&skip.percent_skip).extend(Self::from(&skip.identifier_list))
-            }
-            ScannerDirectives::PercentOnIdentifierListScannerStateDirectives(trans) => {
-                Self::from(&trans.percent_on).extend(Self::from(&trans.scanner_state_directives))
-            }
-            ScannerDirectives::PercentAllowUnderscoreUnmatched(allow_unmatched) => {
-                Self::from(&allow_unmatched.percent_allow_underscore_unmatched)
+            ScannerDirectives::OnDecl(on_decl) => Self::from(
+                &on_decl.on_decl.on_keyword.on_keyword,
+            )
+            .extend(Self::from(&on_decl.on_decl.scanner_state_directives)),
+            ScannerDirectives::AllowUnmatchedDecl(allow_unmatched_decl) => {
+                Self::from(
+                    &allow_unmatched_decl.allow_unmatched_decl.allow_unmatched_keyword
+                        .allow_unmatched_keyword,
+                )
             }
         }
     }
@@ -255,25 +289,20 @@ impl From<&ScannerDirectives> for Rng {
 impl From<&ScannerStateDirectives> for Rng {
     fn from(val: &ScannerStateDirectives) -> Self {
         match val {
-            ScannerStateDirectives::PercentEnterIdentifier(
-                scanner_state_directives_percent_enter_identifier,
-            ) => Self::from(&scanner_state_directives_percent_enter_identifier.percent_enter)
-                .extend(Self::from(
-                    &scanner_state_directives_percent_enter_identifier
-                        .identifier
-                        .identifier,
-                )),
-            ScannerStateDirectives::PercentPushIdentifier(
-                scanner_state_directives_percent_push_identifier,
-            ) => Self::from(&scanner_state_directives_percent_push_identifier.percent_push).extend(
-                Self::from(
-                    &scanner_state_directives_percent_push_identifier
-                        .identifier
-                        .identifier,
-                ),
-            ),
-            ScannerStateDirectives::PercentPop(scanner_state_directives_percent_pop) => {
-                Self::from(&scanner_state_directives_percent_pop.percent_pop)
+            ScannerStateDirectives::EnterDecl(scanner_state_directives_enter_decl) => {
+                let enter_decl = &scanner_state_directives_enter_decl.enter_decl;
+                Self::from(&enter_decl.enter_keyword.enter_keyword).extend(Self::from(
+                    &enter_decl.identifier.identifier,
+                ))
+            }
+            ScannerStateDirectives::PushDecl(scanner_state_directives_push_decl) => {
+                let push_decl = &scanner_state_directives_push_decl.push_decl;
+                Self::from(&push_decl.push_keyword.push_keyword).extend(Self::from(
+                    &push_decl.identifier.identifier,
+                ))
+            }
+            ScannerStateDirectives::PopDecl(scanner_state_directives_pop_decl) => {
+                Self::from(&scanner_state_directives_pop_decl.pop_decl.pop_keyword.pop_keyword)
             }
         }
     }
@@ -281,13 +310,15 @@ impl From<&ScannerStateDirectives> for Rng {
 
 impl From<&ScannerState> for Rng {
     fn from(val: &ScannerState) -> Self {
-        Self::from(&val.percent_scanner).extend(Self::from(&val.r_brace))
+        Self::from(&val.scanner_state_keyword.scanner_state_keyword).extend(Self::from(
+            &val.r_brace,
+        ))
     }
 }
 
 impl From<&ScannerStateList> for Rng {
     fn from(val: &ScannerStateList) -> Self {
-        Self::from(&val.scanner_directives)
+        Self::from(&val.scanner_state_element)
     }
 }
 
@@ -310,7 +341,9 @@ impl From<&SimpleTokenOpt> for Rng {
 
 impl From<&StartDeclaration> for Rng {
     fn from(val: &StartDeclaration) -> Self {
-        Self::from(&val.percent_start).extend(Self::from(&val.identifier.identifier))
+        Self::from(&val.start_keyword.start_keyword).extend(Self::from(
+            &val.identifier.identifier,
+        ))
     }
 }
 
@@ -339,10 +372,14 @@ impl From<&String> for Rng {
 
 impl From<&Symbol> for Rng {
     fn from(val: &Symbol) -> Self {
-        match val {
-            Symbol::NonTerminal(nt) => Self::from(&nt.non_terminal.identifier.identifier),
-            Symbol::SimpleToken(to) => Self::from(&to.simple_token),
-            Symbol::TokenWithStates(ts) => Self::from(&ts.token_with_states),
+        match &val.symbol_kind {
+            SymbolKind::NonTerminal(non_terminal) => {
+                Self::from(&non_terminal.non_terminal.identifier.identifier)
+            }
+            SymbolKind::SimpleToken(simple_token) => Self::from(&simple_token.simple_token),
+            SymbolKind::TokenWithStates(token_with_states) => {
+                Self::from(&token_with_states.token_with_states)
+            }
         }
     }
 }
@@ -365,16 +402,18 @@ impl From<&TokenExpressionOpt> for Rng {
 impl From<&TokenLiteral> for Rng {
     fn from(val: &TokenLiteral) -> Self {
         match val {
-            TokenLiteral::String(s) => Self::from(&s.string.string),
-            TokenLiteral::LiteralString(l) => Self::from(&l.literal_string.literal_string),
-            TokenLiteral::Regex(r) => Self::from(&r.regex.regex),
+            TokenLiteral::String(string) => Self::from(&string.string.string),
+            TokenLiteral::LiteralString(literal_string) => {
+                Self::from(&literal_string.literal_string.literal_string)
+            }
+            TokenLiteral::Regex(regex) => Self::from(&regex.regex.regex),
         }
     }
 }
 
 impl From<&TokenWithStates> for Rng {
     fn from(val: &TokenWithStates) -> Self {
-        let rng = Self::from(&val.l_t);
+        let rng = Self::from(&val.l_angle);
         val.token_with_states_opt.as_ref().map_or(
             rng.extend(Self::from(&val.token_expression)),
             |token_with_states| rng.extend(Self::from(token_with_states)),
@@ -406,5 +445,91 @@ impl From<&UserTypeName> for Rng {
 impl From<&UserTypeNameList> for Rng {
     fn from(val: &UserTypeNameList) -> Self {
         Self::from(&val.double_colon.double_colon).extend(Self::from(&val.identifier.identifier))
+    }
+}
+
+// Punctuation and keyword wrappers each hold a single OwnedToken.
+
+impl From<&SectionSeparator> for Rng {
+    fn from(val: &SectionSeparator) -> Self {
+        Self::from(&val.section_separator)
+    }
+}
+
+impl From<&LParen> for Rng {
+    fn from(val: &LParen) -> Self {
+        Self::from(&val.l_paren)
+    }
+}
+
+impl From<&RParen> for Rng {
+    fn from(val: &RParen) -> Self {
+        Self::from(&val.r_paren)
+    }
+}
+
+impl From<&LBracket> for Rng {
+    fn from(val: &LBracket) -> Self {
+        Self::from(&val.l_bracket)
+    }
+}
+
+impl From<&RBracket> for Rng {
+    fn from(val: &RBracket) -> Self {
+        Self::from(&val.r_bracket)
+    }
+}
+
+impl From<&LBrace> for Rng {
+    fn from(val: &LBrace) -> Self {
+        Self::from(&val.l_brace)
+    }
+}
+
+impl From<&RBrace> for Rng {
+    fn from(val: &RBrace) -> Self {
+        Self::from(&val.r_brace)
+    }
+}
+
+impl From<&Semicolon> for Rng {
+    fn from(val: &Semicolon) -> Self {
+        Self::from(&val.semicolon)
+    }
+}
+
+impl From<&Colon> for Rng {
+    fn from(val: &Colon) -> Self {
+        Self::from(&val.colon)
+    }
+}
+
+impl From<&Comma> for Rng {
+    fn from(val: &Comma) -> Self {
+        Self::from(&val.comma)
+    }
+}
+
+impl From<&Assign> for Rng {
+    fn from(val: &Assign) -> Self {
+        Self::from(&val.assign)
+    }
+}
+
+impl From<&ScannerStateElement> for Rng {
+    fn from(val: &ScannerStateElement) -> Self {
+        Self::from(&val.scanner_directives)
+    }
+}
+
+impl From<&LAngle> for Rng {
+    fn from(val: &LAngle) -> Self {
+        Self::from(&val.l_angle)
+    }
+}
+
+impl From<&RAngle> for Rng {
+    fn from(val: &RAngle) -> Self {
+        Self::from(&val.r_angle)
     }
 }

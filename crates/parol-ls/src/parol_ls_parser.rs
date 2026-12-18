@@ -16,54 +16,56 @@ use std::path::Path;
 use crate::parol_ls_grammar::ParolLsGrammar;
 use crate::parol_ls_grammar_trait::ParolLsGrammarAuto;
 
-pub const TERMINAL_NAMES: &[&str; 47] = &[
+pub const TERMINAL_NAMES: &[&str; 49] = &[
     /*  0 */ "EndOfInput",
     /*  1 */ "Newline",
     /*  2 */ "Whitespace",
     /*  3 */ "LineComment",
     /*  4 */ "BlockComment",
-    /*  5 */ "PercentStart",
-    /*  6 */ "PercentTitle",
-    /*  7 */ "PercentComment",
-    /*  8 */ "PercentUserUnderscoreType",
-    /*  9 */ "Equ",
-    /* 10 */ "PercentNtUnderscoreType",
-    /* 11 */ "PercentTUnderscoreType",
-    /* 12 */ "PercentGrammarUnderscoreType",
-    /* 13 */ "PercentLineUnderscoreComment",
-    /* 14 */ "PercentBlockUnderscoreComment",
-    /* 15 */ "PercentAutoUnderscoreNewlineUnderscoreOff",
-    /* 16 */ "PercentAutoUnderscoreWsUnderscoreOff",
-    /* 17 */ "PercentSkip",
-    /* 18 */ "PercentOn",
-    /* 19 */ "PercentAllowUnderscoreUnmatched",
-    /* 20 */ "PercentEnter",
-    /* 21 */ "PercentPush",
-    /* 22 */ "PercentPop",
-    /* 23 */ "PercentPercent",
-    /* 24 */ "DoubleColon",
-    /* 25 */ "Colon",
-    /* 26 */ "Semicolon",
-    /* 27 */ "Or",
-    /* 28 */ "LT",
-    /* 29 */ "GT",
-    /* 30 */ "LParen",
-    /* 31 */ "RParen",
-    /* 32 */ "LBracket",
-    /* 33 */ "RBracket",
-    /* 34 */ "LBrace",
-    /* 35 */ "RBrace",
-    /* 36 */ "Identifier",
-    /* 37 */ "String",
-    /* 38 */ "LiteralString",
-    /* 39 */ "PercentScanner",
+    /*  5 */ "StartKeyword",
+    /*  6 */ "ScannerStateKeyword",
+    /*  7 */ "TitleKeyword",
+    /*  8 */ "UserTypeKeyword",
+    /*  9 */ "NtTypeKeyword",
+    /* 10 */ "TTypeKeyword",
+    /* 11 */ "GrammarTypeKeyword",
+    /* 12 */ "LineCommentKeyword",
+    /* 13 */ "AutoNewlineOffKeyword",
+    /* 14 */ "AutoWsOffKeyword",
+    /* 15 */ "BlockCommentKeyword",
+    /* 16 */ "SkipKeyword",
+    /* 17 */ "OnKeyword",
+    /* 18 */ "EnterKeyword",
+    /* 19 */ "PushKeyword",
+    /* 20 */ "PopKeyword",
+    /* 21 */ "AllowUnmatchedKeyword",
+    /* 22 */ "CommentKeyword",
+    /* 23 */ "Identifier",
+    /* 24 */ "String",
+    /* 25 */ "LiteralString",
+    /* 26 */ "PositiveLookahead",
+    /* 27 */ "NegativeLookahead",
+    /* 28 */ "AtOperator",
+    /* 29 */ "CutOperator",
+    /* 30 */ "LAngle",
+    /* 31 */ "RAngle",
+    /* 32 */ "LParen",
+    /* 33 */ "RParen",
+    /* 34 */ "LBracket",
+    /* 35 */ "RBracket",
+    /* 36 */ "LBrace",
+    /* 37 */ "RBrace",
+    /* 38 */ "SectionSeparator",
+    /* 39 */ "Assign",
     /* 40 */ "Comma",
-    /* 41 */ "At",
-    /* 42 */ "CutOperator",
-    /* 43 */ "Regex",
-    /* 44 */ "PositiveLookahead",
-    /* 45 */ "NegativeLookahead",
-    /* 46 */ "Error",
+    /* 41 */ "Colon",
+    /* 42 */ "Semicolon",
+    /* 43 */ "DoubleColon",
+    /* 44 */ "AlternationSeparator",
+    /* 45 */ "Regex",
+    /* 46 */ "LineComment0",
+    /* 47 */ "BlockComment0",
+    /* 48 */ "Error",
 ];
 
 scanner! {
@@ -71,50 +73,50 @@ scanner! {
         mode INITIAL {
             token r"\r\n|\r|\n" => 1; // "Newline"
             token r"[\s--\r\n]+" => 2; // "Whitespace"
-            token r"//.*(\r\n|\r|\n)?" => 3; // "LineComment"
-            token r"/\*/?([^/]|[^*]/)*\*/" => 4; // "BlockComment"
-            token r"%start" => 5; // "PercentStart"
-            token r"%title" => 6; // "PercentTitle"
-            token r"%comment" => 7; // "PercentComment"
-            token r"%user_type" => 8; // "PercentUserUnderscoreType"
-            token r"=" => 9; // "Equ"
-            token r"%nt_type" => 10; // "PercentNtUnderscoreType"
-            token r"%t_type" => 11; // "PercentTUnderscoreType"
-            token r"%grammar_type" => 12; // "PercentGrammarUnderscoreType"
-            token r"%line_comment" => 13; // "PercentLineUnderscoreComment"
-            token r"%block_comment" => 14; // "PercentBlockUnderscoreComment"
-            token r"%auto_newline_off" => 15; // "PercentAutoUnderscoreNewlineUnderscoreOff"
-            token r"%auto_ws_off" => 16; // "PercentAutoUnderscoreWsUnderscoreOff"
-            token r"%skip" => 17; // "PercentSkip"
-            token r"%on" => 18; // "PercentOn"
-            token r"%allow_unmatched" => 19; // "PercentAllowUnderscoreUnmatched"
-            token r"%enter" => 20; // "PercentEnter"
-            token r"%push" => 21; // "PercentPush"
-            token r"%pop" => 22; // "PercentPop"
-            token r"%%" => 23; // "PercentPercent"
-            token r"::" => 24; // "DoubleColon"
-            token r":" => 25; // "Colon"
-            token r";" => 26; // "Semicolon"
-            token r"\|" => 27; // "Or"
-            token r"<" => 28; // "LT"
-            token r">" => 29; // "GT"
-            token r"\(" => 30; // "LParen"
-            token r"\)" => 31; // "RParen"
-            token r"\[" => 32; // "LBracket"
-            token r"\]" => 33; // "RBracket"
-            token r"\{" => 34; // "LBrace"
-            token r"\}" => 35; // "RBrace"
-            token r"[a-zA-Z_][a-zA-Z0-9_]*" => 36; // "Identifier"
-            token r#""(\\.|[^"])*""# => 37; // "String"
-            token r"'(\\.|[^'])*'" => 38; // "LiteralString"
-            token r"%scanner" => 39; // "PercentScanner"
+            token r"%start" => 5; // "StartKeyword"
+            token r"%scanner" => 6; // "ScannerStateKeyword"
+            token r"%title" => 7; // "TitleKeyword"
+            token r"%user_type" => 8; // "UserTypeKeyword"
+            token r"%nt_type" => 9; // "NtTypeKeyword"
+            token r"%t_type" => 10; // "TTypeKeyword"
+            token r"%grammar_type" => 11; // "GrammarTypeKeyword"
+            token r"%line_comment" => 12; // "LineCommentKeyword"
+            token r"%auto_newline_off" => 13; // "AutoNewlineOffKeyword"
+            token r"%auto_ws_off" => 14; // "AutoWsOffKeyword"
+            token r"%block_comment" => 15; // "BlockCommentKeyword"
+            token r"%skip" => 16; // "SkipKeyword"
+            token r"%on" => 17; // "OnKeyword"
+            token r"%enter" => 18; // "EnterKeyword"
+            token r"%push" => 19; // "PushKeyword"
+            token r"%pop" => 20; // "PopKeyword"
+            token r"%allow_unmatched" => 21; // "AllowUnmatchedKeyword"
+            token r"%comment" => 22; // "CommentKeyword"
+            token r"[a-zA-Z_][a-zA-Z0-9_]*" => 23; // "Identifier"
+            token r#""(\\.|[^"])*""# => 24; // "String"
+            token r"'(\\.|[^'])*'" => 25; // "LiteralString"
+            token r"\?=" => 26; // "PositiveLookahead"
+            token r"\?!" => 27; // "NegativeLookahead"
+            token r"@" => 28; // "AtOperator"
+            token r"\^" => 29; // "CutOperator"
+            token r"<" => 30; // "LAngle"
+            token r">" => 31; // "RAngle"
+            token r"\(" => 32; // "LParen"
+            token r"\)" => 33; // "RParen"
+            token r"\[" => 34; // "LBracket"
+            token r"\]" => 35; // "RBracket"
+            token r"\{" => 36; // "LBrace"
+            token r"\}" => 37; // "RBrace"
+            token r"%%" => 38; // "SectionSeparator"
+            token r"=" => 39; // "Assign"
             token r"," => 40; // "Comma"
-            token r"@" => 41; // "At"
-            token r"\^" => 42; // "CutOperator"
-            token r"/(\\.|[^\/])*/" => 43; // "Regex"
-            token r"\?=" => 44; // "PositiveLookahead"
-            token r"\?!" => 45; // "NegativeLookahead"
-            token r"." => 46; // "Error"
+            token r":" => 41; // "Colon"
+            token r";" => 42; // "Semicolon"
+            token r"::" => 43; // "DoubleColon"
+            token r"\|" => 44; // "AlternationSeparator"
+            token r"/(\\.|[^\/\*])(\\.|[^\/])*/" => 45; // "Regex"
+            token r"\/\/.*(\r\n|\r|\n)?" => 46; // "LineComment0"
+            token r"\/\*\/?([^\/]|[^*]\/)*\*\/" => 47; // "BlockComment0"
+            token r"." => 48; // "Error"
         }
     }
 }
@@ -122,67 +124,125 @@ scanner! {
 const MAX_K: usize = 1;
 pub const SKIP_TOKENS_BY_SCANNER_STATE: &[&[parol_runtime::TerminalIndex]; 1] = &[&[]];
 
-pub const NON_TERMINALS: &[&str; 50] = &[
-    /*  0 */ "ASTControl",
-    /*  1 */ "ASTControlOpt",
-    /*  2 */ "Alternation",
-    /*  3 */ "AlternationList",
-    /*  4 */ "Alternations",
-    /*  5 */ "AlternationsList",
-    /*  6 */ "CutOperator",
-    /*  7 */ "Declaration",
-    /*  8 */ "DoubleColon",
-    /*  9 */ "Factor",
-    /* 10 */ "GrammarDefinition",
-    /* 11 */ "GrammarDefinitionList",
-    /* 12 */ "Group",
-    /* 13 */ "Identifier",
-    /* 14 */ "IdentifierList",
-    /* 15 */ "IdentifierListList",
-    /* 16 */ "LiteralString",
-    /* 17 */ "LookAhead",
-    /* 18 */ "LookAheadGroup",
-    /* 19 */ "MemberName",
-    /* 20 */ "NegativeLookahead",
-    /* 21 */ "NonTerminal",
-    /* 22 */ "NonTerminalOpt",
-    /* 23 */ "Optional",
-    /* 24 */ "ParolLs",
-    /* 25 */ "PositiveLookahead",
-    /* 26 */ "Production",
-    /* 27 */ "ProductionLHS",
-    /* 28 */ "Prolog",
-    /* 29 */ "PrologList",
-    /* 30 */ "PrologList0",
-    /* 31 */ "Regex",
-    /* 32 */ "Repeat",
-    /* 33 */ "ScannerDirectives",
-    /* 34 */ "ScannerState",
-    /* 35 */ "ScannerStateDirectives",
-    /* 36 */ "ScannerStateList",
-    /* 37 */ "SimpleToken",
-    /* 38 */ "SimpleTokenOpt",
-    /* 39 */ "StartDeclaration",
-    /* 40 */ "String",
-    /* 41 */ "Symbol",
-    /* 42 */ "TokenExpression",
-    /* 43 */ "TokenExpressionOpt",
-    /* 44 */ "TokenLiteral",
-    /* 45 */ "TokenWithStates",
-    /* 46 */ "TokenWithStatesOpt",
-    /* 47 */ "UserTypeDeclaration",
-    /* 48 */ "UserTypeName",
-    /* 49 */ "UserTypeNameList",
+pub const NON_TERMINALS: &[&str; 108] = &[
+    /*   0 */ "ASTControl",
+    /*   1 */ "ASTControlOpt",
+    /*   2 */ "AllowUnmatchedDecl",
+    /*   3 */ "AllowUnmatchedKeyword",
+    /*   4 */ "Alternation",
+    /*   5 */ "AlternationList",
+    /*   6 */ "AlternationPart",
+    /*   7 */ "AlternationSeparator",
+    /*   8 */ "Alternations",
+    /*   9 */ "AlternationsList",
+    /*  10 */ "Assign",
+    /*  11 */ "AtOperator",
+    /*  12 */ "AutoNewlineOffDecl",
+    /*  13 */ "AutoNewlineOffKeyword",
+    /*  14 */ "AutoWsOffDecl",
+    /*  15 */ "AutoWsOffKeyword",
+    /*  16 */ "BlockComment",
+    /*  17 */ "BlockCommentDecl",
+    /*  18 */ "BlockCommentKeyword",
+    /*  19 */ "Colon",
+    /*  20 */ "Comma",
+    /*  21 */ "Comment",
+    /*  22 */ "CommentDecl",
+    /*  23 */ "CommentKeyword",
+    /*  24 */ "Comments",
+    /*  25 */ "CommentsList",
+    /*  26 */ "CutOperator",
+    /*  27 */ "Declaration",
+    /*  28 */ "DoubleColon",
+    /*  29 */ "EnterDecl",
+    /*  30 */ "EnterKeyword",
+    /*  31 */ "Factor",
+    /*  32 */ "GrammarDefinition",
+    /*  33 */ "GrammarDefinitionList",
+    /*  34 */ "GrammarElement",
+    /*  35 */ "GrammarTypeDecl",
+    /*  36 */ "GrammarTypeKeyword",
+    /*  37 */ "Group",
+    /*  38 */ "Identifier",
+    /*  39 */ "IdentifierList",
+    /*  40 */ "IdentifierListList",
+    /*  41 */ "LAngle",
+    /*  42 */ "LBrace",
+    /*  43 */ "LBracket",
+    /*  44 */ "LParen",
+    /*  45 */ "LineComment",
+    /*  46 */ "LineCommentDecl",
+    /*  47 */ "LineCommentKeyword",
+    /*  48 */ "LiteralString",
+    /*  49 */ "LookAhead",
+    /*  50 */ "LookAheadGroup",
+    /*  51 */ "MemberName",
+    /*  52 */ "NegativeLookahead",
+    /*  53 */ "NonTerminal",
+    /*  54 */ "NonTerminalOpt",
+    /*  55 */ "NtTypeDecl",
+    /*  56 */ "NtTypeKeyword",
+    /*  57 */ "OnDecl",
+    /*  58 */ "OnKeyword",
+    /*  59 */ "Optional",
+    /*  60 */ "ParolLs",
+    /*  61 */ "PopDecl",
+    /*  62 */ "PopKeyword",
+    /*  63 */ "PositiveLookahead",
+    /*  64 */ "Production",
+    /*  65 */ "ProductionLHS",
+    /*  66 */ "Prolog",
+    /*  67 */ "PrologElement",
+    /*  68 */ "PrologList",
+    /*  69 */ "PushDecl",
+    /*  70 */ "PushKeyword",
+    /*  71 */ "RAngle",
+    /*  72 */ "RBrace",
+    /*  73 */ "RBracket",
+    /*  74 */ "RParen",
+    /*  75 */ "Regex",
+    /*  76 */ "Repeat",
+    /*  77 */ "ScannerDirectives",
+    /*  78 */ "ScannerState",
+    /*  79 */ "ScannerStateDirectives",
+    /*  80 */ "ScannerStateElement",
+    /*  81 */ "ScannerStateKeyword",
+    /*  82 */ "ScannerStateList",
+    /*  83 */ "SectionSeparator",
+    /*  84 */ "Semicolon",
+    /*  85 */ "SimpleToken",
+    /*  86 */ "SimpleTokenOpt",
+    /*  87 */ "SkipDecl",
+    /*  88 */ "SkipKeyword",
+    /*  89 */ "StartDeclaration",
+    /*  90 */ "StartKeyword",
+    /*  91 */ "String",
+    /*  92 */ "Symbol",
+    /*  93 */ "SymbolKind",
+    /*  94 */ "TTypeDecl",
+    /*  95 */ "TTypeKeyword",
+    /*  96 */ "TitleDecl",
+    /*  97 */ "TitleKeyword",
+    /*  98 */ "TokenExpression",
+    /*  99 */ "TokenExpressionOpt",
+    /* 100 */ "TokenLiteral",
+    /* 101 */ "TokenWithStates",
+    /* 102 */ "TokenWithStatesOpt",
+    /* 103 */ "UserTypeDecl",
+    /* 104 */ "UserTypeDeclaration",
+    /* 105 */ "UserTypeKeyword",
+    /* 106 */ "UserTypeName",
+    /* 107 */ "UserTypeNameList",
 ];
 
-pub const LOOKAHEAD_AUTOMATA: &[LookaheadDFA; 50] = &[
+pub const LOOKAHEAD_AUTOMATA: &[LookaheadDFA; 108] = &[
     /* 0 - "ASTControl" */
     LookaheadDFA {
         prod0: -1,
         transitions: &[
-            Trans(0, 25, 3, 72),
-            Trans(0, 41, 2, 71),
-            Trans(0, 42, 1, 70),
+            Trans(0, 28, 2, 87),
+            Trans(0, 29, 1, 86),
+            Trans(0, 41, 3, 88),
         ],
         k: 1,
     },
@@ -190,1068 +250,1944 @@ pub const LOOKAHEAD_AUTOMATA: &[LookaheadDFA; 50] = &[
     LookaheadDFA {
         prod0: -1,
         transitions: &[
-            Trans(0, 25, 1, 73),
-            Trans(0, 26, 2, 74),
-            Trans(0, 27, 2, 74),
-            Trans(0, 28, 2, 74),
-            Trans(0, 30, 2, 74),
-            Trans(0, 31, 2, 74),
-            Trans(0, 32, 2, 74),
-            Trans(0, 33, 2, 74),
-            Trans(0, 34, 2, 74),
-            Trans(0, 35, 2, 74),
-            Trans(0, 36, 2, 74),
-            Trans(0, 37, 2, 74),
-            Trans(0, 38, 2, 74),
-            Trans(0, 43, 2, 74),
+            Trans(0, 23, 2, 90),
+            Trans(0, 24, 2, 90),
+            Trans(0, 25, 2, 90),
+            Trans(0, 30, 2, 90),
+            Trans(0, 32, 2, 90),
+            Trans(0, 33, 2, 90),
+            Trans(0, 34, 2, 90),
+            Trans(0, 35, 2, 90),
+            Trans(0, 36, 2, 90),
+            Trans(0, 37, 2, 90),
+            Trans(0, 41, 1, 89),
+            Trans(0, 42, 2, 90),
+            Trans(0, 44, 2, 90),
+            Trans(0, 45, 2, 90),
+            Trans(0, 46, 2, 90),
+            Trans(0, 47, 2, 90),
         ],
         k: 1,
     },
-    /* 2 - "Alternation" */
+    /* 2 - "AllowUnmatchedDecl" */
     LookaheadDFA {
         prod0: 33,
         transitions: &[],
         k: 0,
     },
-    /* 3 - "AlternationList" */
+    /* 3 - "AllowUnmatchedKeyword" */
+    LookaheadDFA {
+        prod0: 120,
+        transitions: &[],
+        k: 0,
+    },
+    /* 4 - "Alternation" */
+    LookaheadDFA {
+        prod0: 50,
+        transitions: &[],
+        k: 0,
+    },
+    /* 5 - "AlternationList" */
     LookaheadDFA {
         prod0: -1,
         transitions: &[
-            Trans(0, 26, 2, 35),
-            Trans(0, 27, 2, 35),
-            Trans(0, 28, 1, 34),
-            Trans(0, 30, 1, 34),
-            Trans(0, 31, 2, 35),
-            Trans(0, 32, 1, 34),
-            Trans(0, 33, 2, 35),
-            Trans(0, 34, 1, 34),
-            Trans(0, 35, 2, 35),
-            Trans(0, 36, 1, 34),
-            Trans(0, 37, 1, 34),
-            Trans(0, 38, 1, 34),
-            Trans(0, 43, 1, 34),
+            Trans(0, 23, 1, 51),
+            Trans(0, 24, 1, 51),
+            Trans(0, 25, 1, 51),
+            Trans(0, 30, 1, 51),
+            Trans(0, 32, 1, 51),
+            Trans(0, 33, 2, 52),
+            Trans(0, 34, 1, 51),
+            Trans(0, 35, 2, 52),
+            Trans(0, 36, 1, 51),
+            Trans(0, 37, 2, 52),
+            Trans(0, 42, 2, 52),
+            Trans(0, 44, 2, 52),
+            Trans(0, 45, 1, 51),
         ],
         k: 1,
     },
-    /* 4 - "Alternations" */
-    LookaheadDFA {
-        prod0: 30,
-        transitions: &[],
-        k: 0,
-    },
-    /* 5 - "AlternationsList" */
-    LookaheadDFA {
-        prod0: -1,
-        transitions: &[
-            Trans(0, 26, 2, 32),
-            Trans(0, 27, 1, 31),
-            Trans(0, 31, 2, 32),
-            Trans(0, 33, 2, 32),
-            Trans(0, 35, 2, 32),
-        ],
-        k: 1,
-    },
-    /* 6 - "CutOperator" */
-    LookaheadDFA {
-        prod0: 76,
-        transitions: &[],
-        k: 0,
-    },
-    /* 7 - "Declaration" */
-    LookaheadDFA {
-        prod0: -1,
-        transitions: &[
-            Trans(0, 6, 1, 7),
-            Trans(0, 7, 2, 8),
-            Trans(0, 8, 3, 9),
-            Trans(0, 10, 4, 10),
-            Trans(0, 11, 5, 11),
-            Trans(0, 12, 6, 12),
-            Trans(0, 13, 7, 13),
-            Trans(0, 14, 7, 13),
-            Trans(0, 15, 7, 13),
-            Trans(0, 16, 7, 13),
-            Trans(0, 17, 7, 13),
-            Trans(0, 18, 7, 13),
-            Trans(0, 19, 7, 13),
-        ],
-        k: 1,
-    },
-    /* 8 - "DoubleColon" */
-    LookaheadDFA {
-        prod0: 27,
-        transitions: &[],
-        k: 0,
-    },
-    /* 9 - "Factor" */
-    LookaheadDFA {
-        prod0: -1,
-        transitions: &[
-            Trans(0, 28, 4, 39),
-            Trans(0, 30, 1, 36),
-            Trans(0, 32, 3, 38),
-            Trans(0, 34, 2, 37),
-            Trans(0, 36, 4, 39),
-            Trans(0, 37, 4, 39),
-            Trans(0, 38, 4, 39),
-            Trans(0, 43, 4, 39),
-        ],
-        k: 1,
-    },
-    /* 10 - "GrammarDefinition" */
-    LookaheadDFA {
-        prod0: 24,
-        transitions: &[],
-        k: 0,
-    },
-    /* 11 - "GrammarDefinitionList" */
-    LookaheadDFA {
-        prod0: -1,
-        transitions: &[Trans(0, 0, 2, 26), Trans(0, 36, 1, 25)],
-        k: 1,
-    },
-    /* 12 - "Group" */
-    LookaheadDFA {
-        prod0: 55,
-        transitions: &[],
-        k: 0,
-    },
-    /* 13 - "Identifier" */
-    LookaheadDFA {
-        prod0: 61,
-        transitions: &[],
-        k: 0,
-    },
-    /* 14 - "IdentifierList" */
-    LookaheadDFA {
-        prod0: 67,
-        transitions: &[],
-        k: 0,
-    },
-    /* 15 - "IdentifierListList" */
-    LookaheadDFA {
-        prod0: -1,
-        transitions: &[
-            Trans(0, 6, 2, 69),
-            Trans(0, 7, 2, 69),
-            Trans(0, 8, 2, 69),
-            Trans(0, 10, 2, 69),
-            Trans(0, 11, 2, 69),
-            Trans(0, 12, 2, 69),
-            Trans(0, 13, 2, 69),
-            Trans(0, 14, 2, 69),
-            Trans(0, 15, 2, 69),
-            Trans(0, 16, 2, 69),
-            Trans(0, 17, 2, 69),
-            Trans(0, 18, 2, 69),
-            Trans(0, 19, 2, 69),
-            Trans(0, 20, 2, 69),
-            Trans(0, 21, 2, 69),
-            Trans(0, 22, 2, 69),
-            Trans(0, 23, 2, 69),
-            Trans(0, 29, 2, 69),
-            Trans(0, 35, 2, 69),
-            Trans(0, 39, 2, 69),
-            Trans(0, 40, 1, 68),
-        ],
-        k: 1,
-    },
-    /* 16 - "LiteralString" */
-    LookaheadDFA {
-        prod0: 63,
-        transitions: &[],
-        k: 0,
-    },
-    /* 17 - "LookAhead" */
-    LookaheadDFA {
-        prod0: 82,
-        transitions: &[],
-        k: 0,
-    },
-    /* 18 - "LookAheadGroup" */
-    LookaheadDFA {
-        prod0: -1,
-        transitions: &[Trans(0, 44, 1, 83), Trans(0, 45, 2, 84)],
-        k: 1,
-    },
-    /* 19 - "MemberName" */
-    LookaheadDFA {
-        prod0: 75,
-        transitions: &[],
-        k: 0,
-    },
-    /* 20 - "NegativeLookahead" */
-    LookaheadDFA {
-        prod0: 86,
-        transitions: &[],
-        k: 0,
-    },
-    /* 21 - "NonTerminal" */
-    LookaheadDFA {
-        prod0: 58,
-        transitions: &[],
-        k: 0,
-    },
-    /* 22 - "NonTerminalOpt" */
-    LookaheadDFA {
-        prod0: -1,
-        transitions: &[
-            Trans(0, 25, 1, 59),
-            Trans(0, 26, 2, 60),
-            Trans(0, 27, 2, 60),
-            Trans(0, 28, 2, 60),
-            Trans(0, 30, 2, 60),
-            Trans(0, 31, 2, 60),
-            Trans(0, 32, 2, 60),
-            Trans(0, 33, 2, 60),
-            Trans(0, 34, 2, 60),
-            Trans(0, 35, 2, 60),
-            Trans(0, 36, 2, 60),
-            Trans(0, 37, 2, 60),
-            Trans(0, 38, 2, 60),
-            Trans(0, 41, 1, 59),
-            Trans(0, 42, 1, 59),
-            Trans(0, 43, 2, 60),
-        ],
-        k: 1,
-    },
-    /* 23 - "Optional" */
-    LookaheadDFA {
-        prod0: 56,
-        transitions: &[],
-        k: 0,
-    },
-    /* 24 - "ParolLs" */
-    LookaheadDFA {
-        prod0: 0,
-        transitions: &[],
-        k: 0,
-    },
-    /* 25 - "PositiveLookahead" */
-    LookaheadDFA {
-        prod0: 85,
-        transitions: &[],
-        k: 0,
-    },
-    /* 26 - "Production" */
-    LookaheadDFA {
-        prod0: 29,
-        transitions: &[],
-        k: 0,
-    },
-    /* 27 - "ProductionLHS" */
-    LookaheadDFA {
-        prod0: 28,
-        transitions: &[],
-        k: 0,
-    },
-    /* 28 - "Prolog" */
-    LookaheadDFA {
-        prod0: 1,
-        transitions: &[],
-        k: 0,
-    },
-    /* 29 - "PrologList" */
-    LookaheadDFA {
-        prod0: -1,
-        transitions: &[
-            Trans(0, 6, 1, 4),
-            Trans(0, 7, 1, 4),
-            Trans(0, 8, 1, 4),
-            Trans(0, 10, 1, 4),
-            Trans(0, 11, 1, 4),
-            Trans(0, 12, 1, 4),
-            Trans(0, 13, 1, 4),
-            Trans(0, 14, 1, 4),
-            Trans(0, 15, 1, 4),
-            Trans(0, 16, 1, 4),
-            Trans(0, 17, 1, 4),
-            Trans(0, 18, 1, 4),
-            Trans(0, 19, 1, 4),
-            Trans(0, 23, 2, 5),
-            Trans(0, 39, 2, 5),
-        ],
-        k: 1,
-    },
-    /* 30 - "PrologList0" */
-    LookaheadDFA {
-        prod0: -1,
-        transitions: &[Trans(0, 23, 2, 3), Trans(0, 39, 1, 2)],
-        k: 1,
-    },
-    /* 31 - "Regex" */
-    LookaheadDFA {
-        prod0: 81,
-        transitions: &[],
-        k: 0,
-    },
-    /* 32 - "Repeat" */
-    LookaheadDFA {
-        prod0: 57,
-        transitions: &[],
-        k: 0,
-    },
-    /* 33 - "ScannerDirectives" */
-    LookaheadDFA {
-        prod0: -1,
-        transitions: &[
-            Trans(0, 13, 1, 14),
-            Trans(0, 14, 2, 15),
-            Trans(0, 15, 3, 16),
-            Trans(0, 16, 4, 17),
-            Trans(0, 17, 5, 18),
-            Trans(0, 18, 6, 19),
-            Trans(0, 19, 7, 20),
-        ],
-        k: 1,
-    },
-    /* 34 - "ScannerState" */
-    LookaheadDFA {
-        prod0: 64,
-        transitions: &[],
-        k: 0,
-    },
-    /* 35 - "ScannerStateDirectives" */
-    LookaheadDFA {
-        prod0: -1,
-        transitions: &[
-            Trans(0, 20, 1, 21),
-            Trans(0, 21, 2, 22),
-            Trans(0, 22, 3, 23),
-        ],
-        k: 1,
-    },
-    /* 36 - "ScannerStateList" */
-    LookaheadDFA {
-        prod0: -1,
-        transitions: &[
-            Trans(0, 13, 1, 65),
-            Trans(0, 14, 1, 65),
-            Trans(0, 15, 1, 65),
-            Trans(0, 16, 1, 65),
-            Trans(0, 17, 1, 65),
-            Trans(0, 18, 1, 65),
-            Trans(0, 19, 1, 65),
-            Trans(0, 35, 2, 66),
-        ],
-        k: 1,
-    },
-    /* 37 - "SimpleToken" */
+    /* 6 - "AlternationPart" */
     LookaheadDFA {
         prod0: 49,
         transitions: &[],
         k: 0,
     },
-    /* 38 - "SimpleTokenOpt" */
+    /* 7 - "AlternationSeparator" */
     LookaheadDFA {
-        prod0: -1,
-        transitions: &[
-            Trans(0, 25, 1, 50),
-            Trans(0, 26, 2, 51),
-            Trans(0, 27, 2, 51),
-            Trans(0, 28, 2, 51),
-            Trans(0, 30, 2, 51),
-            Trans(0, 31, 2, 51),
-            Trans(0, 32, 2, 51),
-            Trans(0, 33, 2, 51),
-            Trans(0, 34, 2, 51),
-            Trans(0, 35, 2, 51),
-            Trans(0, 36, 2, 51),
-            Trans(0, 37, 2, 51),
-            Trans(0, 38, 2, 51),
-            Trans(0, 41, 1, 50),
-            Trans(0, 42, 1, 50),
-            Trans(0, 43, 2, 51),
-        ],
-        k: 1,
-    },
-    /* 39 - "StartDeclaration" */
-    LookaheadDFA {
-        prod0: 6,
+        prod0: 143,
         transitions: &[],
         k: 0,
     },
-    /* 40 - "String" */
-    LookaheadDFA {
-        prod0: 62,
-        transitions: &[],
-        k: 0,
-    },
-    /* 41 - "Symbol" */
-    LookaheadDFA {
-        prod0: -1,
-        transitions: &[
-            Trans(0, 28, 3, 42),
-            Trans(0, 36, 1, 40),
-            Trans(0, 37, 2, 41),
-            Trans(0, 38, 2, 41),
-            Trans(0, 43, 2, 41),
-        ],
-        k: 1,
-    },
-    /* 42 - "TokenExpression" */
+    /* 8 - "Alternations" */
     LookaheadDFA {
         prod0: 46,
         transitions: &[],
         k: 0,
     },
-    /* 43 - "TokenExpressionOpt" */
+    /* 9 - "AlternationsList" */
     LookaheadDFA {
         prod0: -1,
         transitions: &[
-            Trans(0, 25, 2, 48),
-            Trans(0, 26, 2, 48),
-            Trans(0, 27, 2, 48),
-            Trans(0, 28, 2, 48),
-            Trans(0, 30, 2, 48),
-            Trans(0, 31, 2, 48),
-            Trans(0, 32, 2, 48),
             Trans(0, 33, 2, 48),
-            Trans(0, 34, 2, 48),
             Trans(0, 35, 2, 48),
-            Trans(0, 36, 2, 48),
             Trans(0, 37, 2, 48),
-            Trans(0, 38, 2, 48),
-            Trans(0, 41, 2, 48),
             Trans(0, 42, 2, 48),
-            Trans(0, 43, 2, 48),
             Trans(0, 44, 1, 47),
-            Trans(0, 45, 1, 47),
         ],
         k: 1,
     },
-    /* 44 - "TokenLiteral" */
+    /* 10 - "Assign" */
     LookaheadDFA {
-        prod0: -1,
-        transitions: &[
-            Trans(0, 37, 1, 43),
-            Trans(0, 38, 2, 44),
-            Trans(0, 43, 3, 45),
-        ],
-        k: 1,
-    },
-    /* 45 - "TokenWithStates" */
-    LookaheadDFA {
-        prod0: 52,
+        prod0: 138,
         transitions: &[],
         k: 0,
     },
-    /* 46 - "TokenWithStatesOpt" */
+    /* 11 - "AtOperator" */
+    LookaheadDFA {
+        prod0: 127,
+        transitions: &[],
+        k: 0,
+    },
+    /* 12 - "AutoNewlineOffDecl" */
+    LookaheadDFA {
+        prod0: 29,
+        transitions: &[],
+        k: 0,
+    },
+    /* 13 - "AutoNewlineOffKeyword" */
+    LookaheadDFA {
+        prod0: 112,
+        transitions: &[],
+        k: 0,
+    },
+    /* 14 - "AutoWsOffDecl" */
+    LookaheadDFA {
+        prod0: 30,
+        transitions: &[],
+        k: 0,
+    },
+    /* 15 - "AutoWsOffKeyword" */
+    LookaheadDFA {
+        prod0: 113,
+        transitions: &[],
+        k: 0,
+    },
+    /* 16 - "BlockComment" */
+    LookaheadDFA {
+        prod0: 146,
+        transitions: &[],
+        k: 0,
+    },
+    /* 17 - "BlockCommentDecl" */
+    LookaheadDFA {
+        prod0: 28,
+        transitions: &[],
+        k: 0,
+    },
+    /* 18 - "BlockCommentKeyword" */
+    LookaheadDFA {
+        prod0: 114,
+        transitions: &[],
+        k: 0,
+    },
+    /* 19 - "Colon" */
+    LookaheadDFA {
+        prod0: 140,
+        transitions: &[],
+        k: 0,
+    },
+    /* 20 - "Comma" */
+    LookaheadDFA {
+        prod0: 139,
+        transitions: &[],
+        k: 0,
+    },
+    /* 21 - "Comment" */
+    LookaheadDFA {
+        prod0: -1,
+        transitions: &[Trans(0, 46, 1, 102), Trans(0, 47, 2, 103)],
+        k: 1,
+    },
+    /* 22 - "CommentDecl" */
+    LookaheadDFA {
+        prod0: 15,
+        transitions: &[],
+        k: 0,
+    },
+    /* 23 - "CommentKeyword" */
+    LookaheadDFA {
+        prod0: 121,
+        transitions: &[],
+        k: 0,
+    },
+    /* 24 - "Comments" */
+    LookaheadDFA {
+        prod0: 99,
+        transitions: &[],
+        k: 0,
+    },
+    /* 25 - "CommentsList" */
     LookaheadDFA {
         prod0: -1,
         transitions: &[
-            Trans(0, 25, 1, 53),
-            Trans(0, 26, 2, 54),
-            Trans(0, 27, 2, 54),
-            Trans(0, 28, 2, 54),
-            Trans(0, 30, 2, 54),
-            Trans(0, 31, 2, 54),
-            Trans(0, 32, 2, 54),
-            Trans(0, 33, 2, 54),
-            Trans(0, 34, 2, 54),
-            Trans(0, 35, 2, 54),
+            Trans(0, 0, 2, 101),
+            Trans(0, 5, 2, 101),
+            Trans(0, 6, 2, 101),
+            Trans(0, 7, 2, 101),
+            Trans(0, 8, 2, 101),
+            Trans(0, 9, 2, 101),
+            Trans(0, 10, 2, 101),
+            Trans(0, 11, 2, 101),
+            Trans(0, 12, 2, 101),
+            Trans(0, 13, 2, 101),
+            Trans(0, 14, 2, 101),
+            Trans(0, 15, 2, 101),
+            Trans(0, 16, 2, 101),
+            Trans(0, 17, 2, 101),
+            Trans(0, 18, 2, 101),
+            Trans(0, 19, 2, 101),
+            Trans(0, 20, 2, 101),
+            Trans(0, 21, 2, 101),
+            Trans(0, 22, 2, 101),
+            Trans(0, 23, 2, 101),
+            Trans(0, 24, 2, 101),
+            Trans(0, 25, 2, 101),
+            Trans(0, 30, 2, 101),
+            Trans(0, 31, 2, 101),
+            Trans(0, 32, 2, 101),
+            Trans(0, 33, 2, 101),
+            Trans(0, 34, 2, 101),
+            Trans(0, 35, 2, 101),
+            Trans(0, 36, 2, 101),
+            Trans(0, 37, 2, 101),
+            Trans(0, 38, 2, 101),
+            Trans(0, 39, 2, 101),
+            Trans(0, 41, 2, 101),
+            Trans(0, 42, 2, 101),
+            Trans(0, 44, 2, 101),
+            Trans(0, 45, 2, 101),
+            Trans(0, 46, 1, 100),
+            Trans(0, 47, 1, 100),
+        ],
+        k: 1,
+    },
+    /* 26 - "CutOperator" */
+    LookaheadDFA {
+        prod0: 128,
+        transitions: &[],
+        k: 0,
+    },
+    /* 27 - "Declaration" */
+    LookaheadDFA {
+        prod0: -1,
+        transitions: &[
+            Trans(0, 7, 1, 7),
+            Trans(0, 8, 3, 9),
+            Trans(0, 9, 4, 10),
+            Trans(0, 10, 5, 11),
+            Trans(0, 11, 6, 12),
+            Trans(0, 12, 7, 13),
+            Trans(0, 13, 7, 13),
+            Trans(0, 14, 7, 13),
+            Trans(0, 15, 7, 13),
+            Trans(0, 16, 7, 13),
+            Trans(0, 17, 7, 13),
+            Trans(0, 21, 7, 13),
+            Trans(0, 22, 2, 8),
+        ],
+        k: 1,
+    },
+    /* 28 - "DoubleColon" */
+    LookaheadDFA {
+        prod0: 142,
+        transitions: &[],
+        k: 0,
+    },
+    /* 29 - "EnterDecl" */
+    LookaheadDFA {
+        prod0: 37,
+        transitions: &[],
+        k: 0,
+    },
+    /* 30 - "EnterKeyword" */
+    LookaheadDFA {
+        prod0: 117,
+        transitions: &[],
+        k: 0,
+    },
+    /* 31 - "Factor" */
+    LookaheadDFA {
+        prod0: -1,
+        transitions: &[
+            Trans(0, 23, 4, 56),
+            Trans(0, 24, 4, 56),
+            Trans(0, 25, 4, 56),
+            Trans(0, 30, 4, 56),
+            Trans(0, 32, 1, 53),
+            Trans(0, 34, 3, 55),
             Trans(0, 36, 2, 54),
-            Trans(0, 37, 2, 54),
-            Trans(0, 38, 2, 54),
-            Trans(0, 41, 1, 53),
-            Trans(0, 42, 1, 53),
-            Trans(0, 43, 2, 54),
+            Trans(0, 45, 4, 56),
         ],
         k: 1,
     },
-    /* 47 - "UserTypeDeclaration" */
+    /* 32 - "GrammarDefinition" */
     LookaheadDFA {
-        prod0: 77,
+        prod0: 40,
         transitions: &[],
         k: 0,
     },
-    /* 48 - "UserTypeName" */
+    /* 33 - "GrammarDefinitionList" */
     LookaheadDFA {
-        prod0: 78,
+        prod0: -1,
+        transitions: &[Trans(0, 0, 2, 42), Trans(0, 23, 1, 41)],
+        k: 1,
+    },
+    /* 34 - "GrammarElement" */
+    LookaheadDFA {
+        prod0: 43,
         transitions: &[],
         k: 0,
     },
-    /* 49 - "UserTypeNameList" */
+    /* 35 - "GrammarTypeDecl" */
+    LookaheadDFA {
+        prod0: 19,
+        transitions: &[],
+        k: 0,
+    },
+    /* 36 - "GrammarTypeKeyword" */
+    LookaheadDFA {
+        prod0: 110,
+        transitions: &[],
+        k: 0,
+    },
+    /* 37 - "Group" */
+    LookaheadDFA {
+        prod0: 73,
+        transitions: &[],
+        k: 0,
+    },
+    /* 38 - "Identifier" */
+    LookaheadDFA {
+        prod0: 122,
+        transitions: &[],
+        k: 0,
+    },
+    /* 39 - "IdentifierList" */
+    LookaheadDFA {
+        prod0: 83,
+        transitions: &[],
+        k: 0,
+    },
+    /* 40 - "IdentifierListList" */
     LookaheadDFA {
         prod0: -1,
         transitions: &[
-            Trans(0, 6, 2, 80),
-            Trans(0, 7, 2, 80),
-            Trans(0, 8, 2, 80),
-            Trans(0, 10, 2, 80),
-            Trans(0, 11, 2, 80),
-            Trans(0, 12, 2, 80),
-            Trans(0, 13, 2, 80),
-            Trans(0, 14, 2, 80),
-            Trans(0, 15, 2, 80),
-            Trans(0, 16, 2, 80),
-            Trans(0, 17, 2, 80),
-            Trans(0, 18, 2, 80),
-            Trans(0, 19, 2, 80),
-            Trans(0, 23, 2, 80),
-            Trans(0, 24, 1, 79),
-            Trans(0, 26, 2, 80),
-            Trans(0, 27, 2, 80),
-            Trans(0, 28, 2, 80),
-            Trans(0, 30, 2, 80),
-            Trans(0, 31, 2, 80),
-            Trans(0, 32, 2, 80),
-            Trans(0, 33, 2, 80),
-            Trans(0, 34, 2, 80),
-            Trans(0, 35, 2, 80),
-            Trans(0, 36, 2, 80),
-            Trans(0, 37, 2, 80),
-            Trans(0, 38, 2, 80),
-            Trans(0, 39, 2, 80),
-            Trans(0, 43, 2, 80),
+            Trans(0, 6, 2, 85),
+            Trans(0, 7, 2, 85),
+            Trans(0, 8, 2, 85),
+            Trans(0, 9, 2, 85),
+            Trans(0, 10, 2, 85),
+            Trans(0, 11, 2, 85),
+            Trans(0, 12, 2, 85),
+            Trans(0, 13, 2, 85),
+            Trans(0, 14, 2, 85),
+            Trans(0, 15, 2, 85),
+            Trans(0, 16, 2, 85),
+            Trans(0, 17, 2, 85),
+            Trans(0, 18, 2, 85),
+            Trans(0, 19, 2, 85),
+            Trans(0, 20, 2, 85),
+            Trans(0, 21, 2, 85),
+            Trans(0, 22, 2, 85),
+            Trans(0, 31, 2, 85),
+            Trans(0, 37, 2, 85),
+            Trans(0, 38, 2, 85),
+            Trans(0, 40, 1, 84),
+            Trans(0, 46, 2, 85),
+            Trans(0, 47, 2, 85),
+        ],
+        k: 1,
+    },
+    /* 41 - "LAngle" */
+    LookaheadDFA {
+        prod0: 129,
+        transitions: &[],
+        k: 0,
+    },
+    /* 42 - "LBrace" */
+    LookaheadDFA {
+        prod0: 135,
+        transitions: &[],
+        k: 0,
+    },
+    /* 43 - "LBracket" */
+    LookaheadDFA {
+        prod0: 133,
+        transitions: &[],
+        k: 0,
+    },
+    /* 44 - "LParen" */
+    LookaheadDFA {
+        prod0: 131,
+        transitions: &[],
+        k: 0,
+    },
+    /* 45 - "LineComment" */
+    LookaheadDFA {
+        prod0: 145,
+        transitions: &[],
+        k: 0,
+    },
+    /* 46 - "LineCommentDecl" */
+    LookaheadDFA {
+        prod0: 27,
+        transitions: &[],
+        k: 0,
+    },
+    /* 47 - "LineCommentKeyword" */
+    LookaheadDFA {
+        prod0: 111,
+        transitions: &[],
+        k: 0,
+    },
+    /* 48 - "LiteralString" */
+    LookaheadDFA {
+        prod0: 124,
+        transitions: &[],
+        k: 0,
+    },
+    /* 49 - "LookAhead" */
+    LookaheadDFA {
+        prod0: 96,
+        transitions: &[],
+        k: 0,
+    },
+    /* 50 - "LookAheadGroup" */
+    LookaheadDFA {
+        prod0: -1,
+        transitions: &[Trans(0, 26, 1, 97), Trans(0, 27, 2, 98)],
+        k: 1,
+    },
+    /* 51 - "MemberName" */
+    LookaheadDFA {
+        prod0: 91,
+        transitions: &[],
+        k: 0,
+    },
+    /* 52 - "NegativeLookahead" */
+    LookaheadDFA {
+        prod0: 126,
+        transitions: &[],
+        k: 0,
+    },
+    /* 53 - "NonTerminal" */
+    LookaheadDFA {
+        prod0: 76,
+        transitions: &[],
+        k: 0,
+    },
+    /* 54 - "NonTerminalOpt" */
+    LookaheadDFA {
+        prod0: -1,
+        transitions: &[
+            Trans(0, 23, 2, 78),
+            Trans(0, 24, 2, 78),
+            Trans(0, 25, 2, 78),
+            Trans(0, 28, 1, 77),
+            Trans(0, 29, 1, 77),
+            Trans(0, 30, 2, 78),
+            Trans(0, 32, 2, 78),
+            Trans(0, 33, 2, 78),
+            Trans(0, 34, 2, 78),
+            Trans(0, 35, 2, 78),
+            Trans(0, 36, 2, 78),
+            Trans(0, 37, 2, 78),
+            Trans(0, 41, 1, 77),
+            Trans(0, 42, 2, 78),
+            Trans(0, 44, 2, 78),
+            Trans(0, 45, 2, 78),
+            Trans(0, 46, 2, 78),
+            Trans(0, 47, 2, 78),
+        ],
+        k: 1,
+    },
+    /* 55 - "NtTypeDecl" */
+    LookaheadDFA {
+        prod0: 17,
+        transitions: &[],
+        k: 0,
+    },
+    /* 56 - "NtTypeKeyword" */
+    LookaheadDFA {
+        prod0: 108,
+        transitions: &[],
+        k: 0,
+    },
+    /* 57 - "OnDecl" */
+    LookaheadDFA {
+        prod0: 32,
+        transitions: &[],
+        k: 0,
+    },
+    /* 58 - "OnKeyword" */
+    LookaheadDFA {
+        prod0: 116,
+        transitions: &[],
+        k: 0,
+    },
+    /* 59 - "Optional" */
+    LookaheadDFA {
+        prod0: 74,
+        transitions: &[],
+        k: 0,
+    },
+    /* 60 - "ParolLs" */
+    LookaheadDFA {
+        prod0: 0,
+        transitions: &[],
+        k: 0,
+    },
+    /* 61 - "PopDecl" */
+    LookaheadDFA {
+        prod0: 39,
+        transitions: &[],
+        k: 0,
+    },
+    /* 62 - "PopKeyword" */
+    LookaheadDFA {
+        prod0: 119,
+        transitions: &[],
+        k: 0,
+    },
+    /* 63 - "PositiveLookahead" */
+    LookaheadDFA {
+        prod0: 125,
+        transitions: &[],
+        k: 0,
+    },
+    /* 64 - "Production" */
+    LookaheadDFA {
+        prod0: 45,
+        transitions: &[],
+        k: 0,
+    },
+    /* 65 - "ProductionLHS" */
+    LookaheadDFA {
+        prod0: 44,
+        transitions: &[],
+        k: 0,
+    },
+    /* 66 - "Prolog" */
+    LookaheadDFA {
+        prod0: 1,
+        transitions: &[],
+        k: 0,
+    },
+    /* 67 - "PrologElement" */
+    LookaheadDFA {
+        prod0: -1,
+        transitions: &[
+            Trans(0, 6, 2, 6),
+            Trans(0, 7, 1, 5),
+            Trans(0, 8, 1, 5),
+            Trans(0, 9, 1, 5),
+            Trans(0, 10, 1, 5),
+            Trans(0, 11, 1, 5),
+            Trans(0, 12, 1, 5),
+            Trans(0, 13, 1, 5),
+            Trans(0, 14, 1, 5),
+            Trans(0, 15, 1, 5),
+            Trans(0, 16, 1, 5),
+            Trans(0, 17, 1, 5),
+            Trans(0, 21, 1, 5),
+            Trans(0, 22, 1, 5),
+        ],
+        k: 1,
+    },
+    /* 68 - "PrologList" */
+    LookaheadDFA {
+        prod0: -1,
+        transitions: &[
+            Trans(0, 6, 1, 2),
+            Trans(0, 7, 1, 2),
+            Trans(0, 8, 1, 2),
+            Trans(0, 9, 1, 2),
+            Trans(0, 10, 1, 2),
+            Trans(0, 11, 1, 2),
+            Trans(0, 12, 1, 2),
+            Trans(0, 13, 1, 2),
+            Trans(0, 14, 1, 2),
+            Trans(0, 15, 1, 2),
+            Trans(0, 16, 1, 2),
+            Trans(0, 17, 1, 2),
+            Trans(0, 21, 1, 2),
+            Trans(0, 22, 1, 2),
+            Trans(0, 38, 2, 3),
+        ],
+        k: 1,
+    },
+    /* 69 - "PushDecl" */
+    LookaheadDFA {
+        prod0: 38,
+        transitions: &[],
+        k: 0,
+    },
+    /* 70 - "PushKeyword" */
+    LookaheadDFA {
+        prod0: 118,
+        transitions: &[],
+        k: 0,
+    },
+    /* 71 - "RAngle" */
+    LookaheadDFA {
+        prod0: 130,
+        transitions: &[],
+        k: 0,
+    },
+    /* 72 - "RBrace" */
+    LookaheadDFA {
+        prod0: 136,
+        transitions: &[],
+        k: 0,
+    },
+    /* 73 - "RBracket" */
+    LookaheadDFA {
+        prod0: 134,
+        transitions: &[],
+        k: 0,
+    },
+    /* 74 - "RParen" */
+    LookaheadDFA {
+        prod0: 132,
+        transitions: &[],
+        k: 0,
+    },
+    /* 75 - "Regex" */
+    LookaheadDFA {
+        prod0: 144,
+        transitions: &[],
+        k: 0,
+    },
+    /* 76 - "Repeat" */
+    LookaheadDFA {
+        prod0: 75,
+        transitions: &[],
+        k: 0,
+    },
+    /* 77 - "ScannerDirectives" */
+    LookaheadDFA {
+        prod0: -1,
+        transitions: &[
+            Trans(0, 12, 1, 20),
+            Trans(0, 13, 3, 22),
+            Trans(0, 14, 4, 23),
+            Trans(0, 15, 2, 21),
+            Trans(0, 16, 5, 24),
+            Trans(0, 17, 6, 25),
+            Trans(0, 21, 7, 26),
+        ],
+        k: 1,
+    },
+    /* 78 - "ScannerState" */
+    LookaheadDFA {
+        prod0: 79,
+        transitions: &[],
+        k: 0,
+    },
+    /* 79 - "ScannerStateDirectives" */
+    LookaheadDFA {
+        prod0: -1,
+        transitions: &[
+            Trans(0, 18, 1, 34),
+            Trans(0, 19, 2, 35),
+            Trans(0, 20, 3, 36),
+        ],
+        k: 1,
+    },
+    /* 80 - "ScannerStateElement" */
+    LookaheadDFA {
+        prod0: 82,
+        transitions: &[],
+        k: 0,
+    },
+    /* 81 - "ScannerStateKeyword" */
+    LookaheadDFA {
+        prod0: 105,
+        transitions: &[],
+        k: 0,
+    },
+    /* 82 - "ScannerStateList" */
+    LookaheadDFA {
+        prod0: -1,
+        transitions: &[
+            Trans(0, 12, 1, 80),
+            Trans(0, 13, 1, 80),
+            Trans(0, 14, 1, 80),
+            Trans(0, 15, 1, 80),
+            Trans(0, 16, 1, 80),
+            Trans(0, 17, 1, 80),
+            Trans(0, 21, 1, 80),
+            Trans(0, 37, 2, 81),
+        ],
+        k: 1,
+    },
+    /* 83 - "SectionSeparator" */
+    LookaheadDFA {
+        prod0: 137,
+        transitions: &[],
+        k: 0,
+    },
+    /* 84 - "Semicolon" */
+    LookaheadDFA {
+        prod0: 141,
+        transitions: &[],
+        k: 0,
+    },
+    /* 85 - "SimpleToken" */
+    LookaheadDFA {
+        prod0: 67,
+        transitions: &[],
+        k: 0,
+    },
+    /* 86 - "SimpleTokenOpt" */
+    LookaheadDFA {
+        prod0: -1,
+        transitions: &[
+            Trans(0, 23, 2, 69),
+            Trans(0, 24, 2, 69),
+            Trans(0, 25, 2, 69),
+            Trans(0, 28, 1, 68),
+            Trans(0, 29, 1, 68),
+            Trans(0, 30, 2, 69),
+            Trans(0, 32, 2, 69),
+            Trans(0, 33, 2, 69),
+            Trans(0, 34, 2, 69),
+            Trans(0, 35, 2, 69),
+            Trans(0, 36, 2, 69),
+            Trans(0, 37, 2, 69),
+            Trans(0, 41, 1, 68),
+            Trans(0, 42, 2, 69),
+            Trans(0, 44, 2, 69),
+            Trans(0, 45, 2, 69),
+            Trans(0, 46, 2, 69),
+            Trans(0, 47, 2, 69),
+        ],
+        k: 1,
+    },
+    /* 87 - "SkipDecl" */
+    LookaheadDFA {
+        prod0: 31,
+        transitions: &[],
+        k: 0,
+    },
+    /* 88 - "SkipKeyword" */
+    LookaheadDFA {
+        prod0: 115,
+        transitions: &[],
+        k: 0,
+    },
+    /* 89 - "StartDeclaration" */
+    LookaheadDFA {
+        prod0: 4,
+        transitions: &[],
+        k: 0,
+    },
+    /* 90 - "StartKeyword" */
+    LookaheadDFA {
+        prod0: 104,
+        transitions: &[],
+        k: 0,
+    },
+    /* 91 - "String" */
+    LookaheadDFA {
+        prod0: 123,
+        transitions: &[],
+        k: 0,
+    },
+    /* 92 - "Symbol" */
+    LookaheadDFA {
+        prod0: 57,
+        transitions: &[],
+        k: 0,
+    },
+    /* 93 - "SymbolKind" */
+    LookaheadDFA {
+        prod0: -1,
+        transitions: &[
+            Trans(0, 23, 1, 58),
+            Trans(0, 24, 2, 59),
+            Trans(0, 25, 2, 59),
+            Trans(0, 30, 3, 60),
+            Trans(0, 45, 2, 59),
+        ],
+        k: 1,
+    },
+    /* 94 - "TTypeDecl" */
+    LookaheadDFA {
+        prod0: 18,
+        transitions: &[],
+        k: 0,
+    },
+    /* 95 - "TTypeKeyword" */
+    LookaheadDFA {
+        prod0: 109,
+        transitions: &[],
+        k: 0,
+    },
+    /* 96 - "TitleDecl" */
+    LookaheadDFA {
+        prod0: 14,
+        transitions: &[],
+        k: 0,
+    },
+    /* 97 - "TitleKeyword" */
+    LookaheadDFA {
+        prod0: 106,
+        transitions: &[],
+        k: 0,
+    },
+    /* 98 - "TokenExpression" */
+    LookaheadDFA {
+        prod0: 64,
+        transitions: &[],
+        k: 0,
+    },
+    /* 99 - "TokenExpressionOpt" */
+    LookaheadDFA {
+        prod0: -1,
+        transitions: &[
+            Trans(0, 23, 2, 66),
+            Trans(0, 24, 2, 66),
+            Trans(0, 25, 2, 66),
+            Trans(0, 26, 1, 65),
+            Trans(0, 27, 1, 65),
+            Trans(0, 28, 2, 66),
+            Trans(0, 29, 2, 66),
+            Trans(0, 30, 2, 66),
+            Trans(0, 32, 2, 66),
+            Trans(0, 33, 2, 66),
+            Trans(0, 34, 2, 66),
+            Trans(0, 35, 2, 66),
+            Trans(0, 36, 2, 66),
+            Trans(0, 37, 2, 66),
+            Trans(0, 41, 2, 66),
+            Trans(0, 42, 2, 66),
+            Trans(0, 44, 2, 66),
+            Trans(0, 45, 2, 66),
+            Trans(0, 46, 2, 66),
+            Trans(0, 47, 2, 66),
+        ],
+        k: 1,
+    },
+    /* 100 - "TokenLiteral" */
+    LookaheadDFA {
+        prod0: -1,
+        transitions: &[
+            Trans(0, 24, 1, 61),
+            Trans(0, 25, 2, 62),
+            Trans(0, 45, 3, 63),
+        ],
+        k: 1,
+    },
+    /* 101 - "TokenWithStates" */
+    LookaheadDFA {
+        prod0: 70,
+        transitions: &[],
+        k: 0,
+    },
+    /* 102 - "TokenWithStatesOpt" */
+    LookaheadDFA {
+        prod0: -1,
+        transitions: &[
+            Trans(0, 23, 2, 72),
+            Trans(0, 24, 2, 72),
+            Trans(0, 25, 2, 72),
+            Trans(0, 28, 1, 71),
+            Trans(0, 29, 1, 71),
+            Trans(0, 30, 2, 72),
+            Trans(0, 32, 2, 72),
+            Trans(0, 33, 2, 72),
+            Trans(0, 34, 2, 72),
+            Trans(0, 35, 2, 72),
+            Trans(0, 36, 2, 72),
+            Trans(0, 37, 2, 72),
+            Trans(0, 41, 1, 71),
+            Trans(0, 42, 2, 72),
+            Trans(0, 44, 2, 72),
+            Trans(0, 45, 2, 72),
+            Trans(0, 46, 2, 72),
+            Trans(0, 47, 2, 72),
+        ],
+        k: 1,
+    },
+    /* 103 - "UserTypeDecl" */
+    LookaheadDFA {
+        prod0: 16,
+        transitions: &[],
+        k: 0,
+    },
+    /* 104 - "UserTypeDeclaration" */
+    LookaheadDFA {
+        prod0: 92,
+        transitions: &[],
+        k: 0,
+    },
+    /* 105 - "UserTypeKeyword" */
+    LookaheadDFA {
+        prod0: 107,
+        transitions: &[],
+        k: 0,
+    },
+    /* 106 - "UserTypeName" */
+    LookaheadDFA {
+        prod0: 93,
+        transitions: &[],
+        k: 0,
+    },
+    /* 107 - "UserTypeNameList" */
+    LookaheadDFA {
+        prod0: -1,
+        transitions: &[
+            Trans(0, 6, 2, 95),
+            Trans(0, 7, 2, 95),
+            Trans(0, 8, 2, 95),
+            Trans(0, 9, 2, 95),
+            Trans(0, 10, 2, 95),
+            Trans(0, 11, 2, 95),
+            Trans(0, 12, 2, 95),
+            Trans(0, 13, 2, 95),
+            Trans(0, 14, 2, 95),
+            Trans(0, 15, 2, 95),
+            Trans(0, 16, 2, 95),
+            Trans(0, 17, 2, 95),
+            Trans(0, 21, 2, 95),
+            Trans(0, 22, 2, 95),
+            Trans(0, 23, 2, 95),
+            Trans(0, 24, 2, 95),
+            Trans(0, 25, 2, 95),
+            Trans(0, 30, 2, 95),
+            Trans(0, 32, 2, 95),
+            Trans(0, 33, 2, 95),
+            Trans(0, 34, 2, 95),
+            Trans(0, 35, 2, 95),
+            Trans(0, 36, 2, 95),
+            Trans(0, 37, 2, 95),
+            Trans(0, 38, 2, 95),
+            Trans(0, 42, 2, 95),
+            Trans(0, 43, 1, 94),
+            Trans(0, 44, 2, 95),
+            Trans(0, 45, 2, 95),
+            Trans(0, 46, 2, 95),
+            Trans(0, 47, 2, 95),
         ],
         k: 1,
     },
 ];
 
-pub const PRODUCTIONS: &[Production; 87] = &[
-    // 0 - ParolLs: Prolog GrammarDefinition;
+pub const PRODUCTIONS: &[Production; 147] = &[
+    // 0 - ParolLs: Comments Prolog GrammarDefinition;
     Production {
-        lhs: 24,
-        production: &[ParseType::N(10), ParseType::N(28)],
+        lhs: 60,
+        production: &[ParseType::N(32), ParseType::N(66), ParseType::N(24)],
         is_push_production: false,
     },
-    // 1 - Prolog: StartDeclaration PrologList /* Vec */ PrologList0 /* Vec */;
+    // 1 - Prolog: StartDeclaration PrologList /* Vec */;
     Production {
-        lhs: 28,
-        production: &[ParseType::N(30), ParseType::N(29), ParseType::N(39)],
+        lhs: 66,
+        production: &[ParseType::N(68), ParseType::N(89)],
         is_push_production: false,
     },
-    // 2 - PrologList0: ScannerState PrologList0;
+    // 2 - PrologList: PrologElement PrologList;
     Production {
-        lhs: 30,
-        production: &[ParseType::N(30), ParseType::N(34)],
+        lhs: 68,
+        production: &[ParseType::N(68), ParseType::N(67)],
         is_push_production: true,
     },
-    // 3 - PrologList0: ;
+    // 3 - PrologList: ;
     Production {
-        lhs: 30,
+        lhs: 68,
         production: &[],
         is_push_production: false,
     },
-    // 4 - PrologList: Declaration PrologList;
+    // 4 - StartDeclaration: StartKeyword Comments Identifier Comments;
     Production {
-        lhs: 29,
-        production: &[ParseType::N(29), ParseType::N(7)],
-        is_push_production: true,
-    },
-    // 5 - PrologList: ;
-    Production {
-        lhs: 29,
-        production: &[],
-        is_push_production: false,
-    },
-    // 6 - StartDeclaration: "%start" Identifier;
-    Production {
-        lhs: 39,
-        production: &[ParseType::N(13), ParseType::T(5)],
-        is_push_production: false,
-    },
-    // 7 - Declaration: "%title" String;
-    Production {
-        lhs: 7,
-        production: &[ParseType::N(40), ParseType::T(6)],
-        is_push_production: false,
-    },
-    // 8 - Declaration: "%comment" String;
-    Production {
-        lhs: 7,
-        production: &[ParseType::N(40), ParseType::T(7)],
-        is_push_production: false,
-    },
-    // 9 - Declaration: "%user_type" Identifier "=" UserTypeName;
-    Production {
-        lhs: 7,
+        lhs: 89,
         production: &[
-            ParseType::N(48),
-            ParseType::T(9),
-            ParseType::N(13),
-            ParseType::T(8),
+            ParseType::N(24),
+            ParseType::N(38),
+            ParseType::N(24),
+            ParseType::N(90),
         ],
         is_push_production: false,
     },
-    // 10 - Declaration: "%nt_type" Identifier@nt_name "=" UserTypeName@nt_type;
+    // 5 - PrologElement: Declaration;
     Production {
-        lhs: 7,
-        production: &[
-            ParseType::N(48),
-            ParseType::T(9),
-            ParseType::N(13),
-            ParseType::T(10),
-        ],
+        lhs: 67,
+        production: &[ParseType::N(27)],
         is_push_production: false,
     },
-    // 11 - Declaration: "%t_type" UserTypeName@t_type;
+    // 6 - PrologElement: ScannerState;
     Production {
-        lhs: 7,
-        production: &[ParseType::N(48), ParseType::T(11)],
+        lhs: 67,
+        production: &[ParseType::N(78)],
         is_push_production: false,
     },
-    // 12 - Declaration: '%grammar_type' LiteralString;
+    // 7 - Declaration: TitleDecl;
     Production {
-        lhs: 7,
-        production: &[ParseType::N(16), ParseType::T(12)],
+        lhs: 27,
+        production: &[ParseType::N(96)],
+        is_push_production: false,
+    },
+    // 8 - Declaration: CommentDecl;
+    Production {
+        lhs: 27,
+        production: &[ParseType::N(22)],
+        is_push_production: false,
+    },
+    // 9 - Declaration: UserTypeDecl;
+    Production {
+        lhs: 27,
+        production: &[ParseType::N(103)],
+        is_push_production: false,
+    },
+    // 10 - Declaration: NtTypeDecl;
+    Production {
+        lhs: 27,
+        production: &[ParseType::N(55)],
+        is_push_production: false,
+    },
+    // 11 - Declaration: TTypeDecl;
+    Production {
+        lhs: 27,
+        production: &[ParseType::N(94)],
+        is_push_production: false,
+    },
+    // 12 - Declaration: GrammarTypeDecl;
+    Production {
+        lhs: 27,
+        production: &[ParseType::N(35)],
         is_push_production: false,
     },
     // 13 - Declaration: ScannerDirectives;
     Production {
-        lhs: 7,
-        production: &[ParseType::N(33)],
-        is_push_production: false,
-    },
-    // 14 - ScannerDirectives: "%line_comment" TokenLiteral;
-    Production {
-        lhs: 33,
-        production: &[ParseType::N(44), ParseType::T(13)],
-        is_push_production: false,
-    },
-    // 15 - ScannerDirectives: "%block_comment" TokenLiteral TokenLiteral;
-    Production {
-        lhs: 33,
-        production: &[ParseType::N(44), ParseType::N(44), ParseType::T(14)],
-        is_push_production: false,
-    },
-    // 16 - ScannerDirectives: "%auto_newline_off";
-    Production {
-        lhs: 33,
-        production: &[ParseType::T(15)],
-        is_push_production: false,
-    },
-    // 17 - ScannerDirectives: "%auto_ws_off";
-    Production {
-        lhs: 33,
-        production: &[ParseType::T(16)],
-        is_push_production: false,
-    },
-    // 18 - ScannerDirectives: '%skip' IdentifierList;
-    Production {
-        lhs: 33,
-        production: &[ParseType::N(14), ParseType::T(17)],
-        is_push_production: false,
-    },
-    // 19 - ScannerDirectives: '%on' IdentifierList ScannerStateDirectives;
-    Production {
-        lhs: 33,
-        production: &[ParseType::N(35), ParseType::N(14), ParseType::T(18)],
-        is_push_production: false,
-    },
-    // 20 - ScannerDirectives: "%allow_unmatched";
-    Production {
-        lhs: 33,
-        production: &[ParseType::T(19)],
-        is_push_production: false,
-    },
-    // 21 - ScannerStateDirectives: '%enter' Identifier;
-    Production {
-        lhs: 35,
-        production: &[ParseType::N(13), ParseType::T(20)],
-        is_push_production: false,
-    },
-    // 22 - ScannerStateDirectives: '%push' Identifier;
-    Production {
-        lhs: 35,
-        production: &[ParseType::N(13), ParseType::T(21)],
-        is_push_production: false,
-    },
-    // 23 - ScannerStateDirectives: '%pop';
-    Production {
-        lhs: 35,
-        production: &[ParseType::T(22)],
-        is_push_production: false,
-    },
-    // 24 - GrammarDefinition: "%%" Production GrammarDefinitionList /* Vec */;
-    Production {
-        lhs: 10,
-        production: &[ParseType::N(11), ParseType::N(26), ParseType::T(23)],
-        is_push_production: false,
-    },
-    // 25 - GrammarDefinitionList: Production GrammarDefinitionList;
-    Production {
-        lhs: 11,
-        production: &[ParseType::N(11), ParseType::N(26)],
-        is_push_production: true,
-    },
-    // 26 - GrammarDefinitionList: ;
-    Production {
-        lhs: 11,
-        production: &[],
-        is_push_production: false,
-    },
-    // 27 - DoubleColon: "::";
-    Production {
-        lhs: 8,
-        production: &[ParseType::T(24)],
-        is_push_production: false,
-    },
-    // 28 - ProductionLHS: Identifier ":";
-    Production {
         lhs: 27,
-        production: &[ParseType::T(25), ParseType::N(13)],
+        production: &[ParseType::N(77)],
         is_push_production: false,
     },
-    // 29 - Production: ProductionLHS Alternations ";";
+    // 14 - TitleDecl: TitleKeyword Comments String Comments;
     Production {
-        lhs: 26,
-        production: &[ParseType::T(26), ParseType::N(4), ParseType::N(27)],
+        lhs: 96,
+        production: &[
+            ParseType::N(24),
+            ParseType::N(91),
+            ParseType::N(24),
+            ParseType::N(97),
+        ],
         is_push_production: false,
     },
-    // 30 - Alternations: Alternation AlternationsList /* Vec */;
+    // 15 - CommentDecl: CommentKeyword Comments String Comments;
     Production {
-        lhs: 4,
-        production: &[ParseType::N(5), ParseType::N(2)],
+        lhs: 22,
+        production: &[
+            ParseType::N(24),
+            ParseType::N(91),
+            ParseType::N(24),
+            ParseType::N(23),
+        ],
         is_push_production: false,
     },
-    // 31 - AlternationsList: '|' Alternation AlternationsList;
+    // 16 - UserTypeDecl: UserTypeKeyword Comments Identifier Comments Assign UserTypeName Comments;
     Production {
-        lhs: 5,
-        production: &[ParseType::N(5), ParseType::N(2), ParseType::T(27)],
-        is_push_production: true,
-    },
-    // 32 - AlternationsList: ;
-    Production {
-        lhs: 5,
-        production: &[],
+        lhs: 103,
+        production: &[
+            ParseType::N(24),
+            ParseType::N(106),
+            ParseType::N(10),
+            ParseType::N(24),
+            ParseType::N(38),
+            ParseType::N(24),
+            ParseType::N(105),
+        ],
         is_push_production: false,
     },
-    // 33 - Alternation: AlternationList /* Vec */;
+    // 17 - NtTypeDecl: NtTypeKeyword Comments Identifier@nt_name Comments Assign UserTypeName@nt_type Comments;
     Production {
-        lhs: 2,
-        production: &[ParseType::N(3)],
+        lhs: 55,
+        production: &[
+            ParseType::N(24),
+            ParseType::N(106),
+            ParseType::N(10),
+            ParseType::N(24),
+            ParseType::N(38),
+            ParseType::N(24),
+            ParseType::N(56),
+        ],
         is_push_production: false,
     },
-    // 34 - AlternationList: Factor AlternationList;
+    // 18 - TTypeDecl: TTypeKeyword Comments UserTypeName@t_type Comments;
     Production {
-        lhs: 3,
-        production: &[ParseType::N(3), ParseType::N(9)],
-        is_push_production: true,
-    },
-    // 35 - AlternationList: ;
-    Production {
-        lhs: 3,
-        production: &[],
+        lhs: 94,
+        production: &[
+            ParseType::N(24),
+            ParseType::N(106),
+            ParseType::N(24),
+            ParseType::N(95),
+        ],
         is_push_production: false,
     },
-    // 36 - Factor: Group;
+    // 19 - GrammarTypeDecl: GrammarTypeKeyword Comments LiteralString Comments;
     Production {
-        lhs: 9,
-        production: &[ParseType::N(12)],
+        lhs: 35,
+        production: &[
+            ParseType::N(24),
+            ParseType::N(48),
+            ParseType::N(24),
+            ParseType::N(36),
+        ],
         is_push_production: false,
     },
-    // 37 - Factor: Repeat;
+    // 20 - ScannerDirectives: LineCommentDecl;
     Production {
-        lhs: 9,
-        production: &[ParseType::N(32)],
+        lhs: 77,
+        production: &[ParseType::N(46)],
         is_push_production: false,
     },
-    // 38 - Factor: Optional;
+    // 21 - ScannerDirectives: BlockCommentDecl;
     Production {
-        lhs: 9,
-        production: &[ParseType::N(23)],
-        is_push_production: false,
-    },
-    // 39 - Factor: Symbol;
-    Production {
-        lhs: 9,
-        production: &[ParseType::N(41)],
-        is_push_production: false,
-    },
-    // 40 - Symbol: NonTerminal;
-    Production {
-        lhs: 41,
-        production: &[ParseType::N(21)],
-        is_push_production: false,
-    },
-    // 41 - Symbol: SimpleToken;
-    Production {
-        lhs: 41,
-        production: &[ParseType::N(37)],
-        is_push_production: false,
-    },
-    // 42 - Symbol: TokenWithStates;
-    Production {
-        lhs: 41,
-        production: &[ParseType::N(45)],
-        is_push_production: false,
-    },
-    // 43 - TokenLiteral: String;
-    Production {
-        lhs: 44,
-        production: &[ParseType::N(40)],
-        is_push_production: false,
-    },
-    // 44 - TokenLiteral: LiteralString;
-    Production {
-        lhs: 44,
-        production: &[ParseType::N(16)],
-        is_push_production: false,
-    },
-    // 45 - TokenLiteral: Regex;
-    Production {
-        lhs: 44,
-        production: &[ParseType::N(31)],
-        is_push_production: false,
-    },
-    // 46 - TokenExpression: TokenLiteral TokenExpressionOpt /* Option */;
-    Production {
-        lhs: 42,
-        production: &[ParseType::N(43), ParseType::N(44)],
-        is_push_production: false,
-    },
-    // 47 - TokenExpressionOpt: LookAhead;
-    Production {
-        lhs: 43,
+        lhs: 77,
         production: &[ParseType::N(17)],
         is_push_production: false,
     },
-    // 48 - TokenExpressionOpt: ;
+    // 22 - ScannerDirectives: AutoNewlineOffDecl;
     Production {
-        lhs: 43,
-        production: &[],
+        lhs: 77,
+        production: &[ParseType::N(12)],
         is_push_production: false,
     },
-    // 49 - SimpleToken: TokenExpression SimpleTokenOpt /* Option */;
+    // 23 - ScannerDirectives: AutoWsOffDecl;
     Production {
-        lhs: 37,
-        production: &[ParseType::N(38), ParseType::N(42)],
+        lhs: 77,
+        production: &[ParseType::N(14)],
         is_push_production: false,
     },
-    // 50 - SimpleTokenOpt: ASTControl;
+    // 24 - ScannerDirectives: SkipDecl;
     Production {
-        lhs: 38,
-        production: &[ParseType::N(0)],
+        lhs: 77,
+        production: &[ParseType::N(87)],
         is_push_production: false,
     },
-    // 51 - SimpleTokenOpt: ;
+    // 25 - ScannerDirectives: OnDecl;
     Production {
-        lhs: 38,
-        production: &[],
+        lhs: 77,
+        production: &[ParseType::N(57)],
         is_push_production: false,
     },
-    // 52 - TokenWithStates: "<" IdentifierList ">" TokenExpression TokenWithStatesOpt /* Option */;
+    // 26 - ScannerDirectives: AllowUnmatchedDecl;
     Production {
-        lhs: 45,
+        lhs: 77,
+        production: &[ParseType::N(2)],
+        is_push_production: false,
+    },
+    // 27 - LineCommentDecl: LineCommentKeyword Comments TokenLiteral Comments;
+    Production {
+        lhs: 46,
         production: &[
-            ParseType::N(46),
-            ParseType::N(42),
-            ParseType::T(29),
-            ParseType::N(14),
-            ParseType::T(28),
+            ParseType::N(24),
+            ParseType::N(100),
+            ParseType::N(24),
+            ParseType::N(47),
         ],
         is_push_production: false,
     },
-    // 53 - TokenWithStatesOpt: ASTControl;
-    Production {
-        lhs: 46,
-        production: &[ParseType::N(0)],
-        is_push_production: false,
-    },
-    // 54 - TokenWithStatesOpt: ;
-    Production {
-        lhs: 46,
-        production: &[],
-        is_push_production: false,
-    },
-    // 55 - Group: '(' Alternations ')';
-    Production {
-        lhs: 12,
-        production: &[ParseType::T(31), ParseType::N(4), ParseType::T(30)],
-        is_push_production: false,
-    },
-    // 56 - Optional: '[' Alternations ']';
-    Production {
-        lhs: 23,
-        production: &[ParseType::T(33), ParseType::N(4), ParseType::T(32)],
-        is_push_production: false,
-    },
-    // 57 - Repeat: '{' Alternations '}';
-    Production {
-        lhs: 32,
-        production: &[ParseType::T(35), ParseType::N(4), ParseType::T(34)],
-        is_push_production: false,
-    },
-    // 58 - NonTerminal: Identifier NonTerminalOpt /* Option */;
-    Production {
-        lhs: 21,
-        production: &[ParseType::N(22), ParseType::N(13)],
-        is_push_production: false,
-    },
-    // 59 - NonTerminalOpt: ASTControl;
-    Production {
-        lhs: 22,
-        production: &[ParseType::N(0)],
-        is_push_production: false,
-    },
-    // 60 - NonTerminalOpt: ;
-    Production {
-        lhs: 22,
-        production: &[],
-        is_push_production: false,
-    },
-    // 61 - Identifier: /[a-zA-Z_][a-zA-Z0-9_]*/;
-    Production {
-        lhs: 13,
-        production: &[ParseType::T(36)],
-        is_push_production: false,
-    },
-    // 62 - String: /"(\\.|[^"])*"/;
-    Production {
-        lhs: 40,
-        production: &[ParseType::T(37)],
-        is_push_production: false,
-    },
-    // 63 - LiteralString: /'(\\.|[^'])*'/;
-    Production {
-        lhs: 16,
-        production: &[ParseType::T(38)],
-        is_push_production: false,
-    },
-    // 64 - ScannerState: "%scanner" Identifier '{' ScannerStateList /* Vec */ '}';
-    Production {
-        lhs: 34,
-        production: &[
-            ParseType::T(35),
-            ParseType::N(36),
-            ParseType::T(34),
-            ParseType::N(13),
-            ParseType::T(39),
-        ],
-        is_push_production: false,
-    },
-    // 65 - ScannerStateList: ScannerDirectives ScannerStateList;
-    Production {
-        lhs: 36,
-        production: &[ParseType::N(36), ParseType::N(33)],
-        is_push_production: true,
-    },
-    // 66 - ScannerStateList: ;
-    Production {
-        lhs: 36,
-        production: &[],
-        is_push_production: false,
-    },
-    // 67 - IdentifierList: Identifier IdentifierListList /* Vec */;
-    Production {
-        lhs: 14,
-        production: &[ParseType::N(15), ParseType::N(13)],
-        is_push_production: false,
-    },
-    // 68 - IdentifierListList: "," Identifier IdentifierListList;
-    Production {
-        lhs: 15,
-        production: &[ParseType::N(15), ParseType::N(13), ParseType::T(40)],
-        is_push_production: true,
-    },
-    // 69 - IdentifierListList: ;
-    Production {
-        lhs: 15,
-        production: &[],
-        is_push_production: false,
-    },
-    // 70 - ASTControl: CutOperator;
-    Production {
-        lhs: 0,
-        production: &[ParseType::N(6)],
-        is_push_production: false,
-    },
-    // 71 - ASTControl: MemberName ASTControlOpt /* Option */;
-    Production {
-        lhs: 0,
-        production: &[ParseType::N(1), ParseType::N(19)],
-        is_push_production: false,
-    },
-    // 72 - ASTControl: UserTypeDeclaration;
-    Production {
-        lhs: 0,
-        production: &[ParseType::N(47)],
-        is_push_production: false,
-    },
-    // 73 - ASTControlOpt: UserTypeDeclaration;
-    Production {
-        lhs: 1,
-        production: &[ParseType::N(47)],
-        is_push_production: false,
-    },
-    // 74 - ASTControlOpt: ;
-    Production {
-        lhs: 1,
-        production: &[],
-        is_push_production: false,
-    },
-    // 75 - MemberName: '@'^ /* Clipped */ Identifier;
-    Production {
-        lhs: 19,
-        production: &[ParseType::N(13), ParseType::T(41)],
-        is_push_production: false,
-    },
-    // 76 - CutOperator: '^';
-    Production {
-        lhs: 6,
-        production: &[ParseType::T(42)],
-        is_push_production: false,
-    },
-    // 77 - UserTypeDeclaration: ":" UserTypeName;
-    Production {
-        lhs: 47,
-        production: &[ParseType::N(48), ParseType::T(25)],
-        is_push_production: false,
-    },
-    // 78 - UserTypeName: Identifier UserTypeNameList /* Vec */;
-    Production {
-        lhs: 48,
-        production: &[ParseType::N(49), ParseType::N(13)],
-        is_push_production: false,
-    },
-    // 79 - UserTypeNameList: DoubleColon Identifier UserTypeNameList;
-    Production {
-        lhs: 49,
-        production: &[ParseType::N(49), ParseType::N(13), ParseType::N(8)],
-        is_push_production: true,
-    },
-    // 80 - UserTypeNameList: ;
-    Production {
-        lhs: 49,
-        production: &[],
-        is_push_production: false,
-    },
-    // 81 - Regex: "/(\\.|[^\/])*/";
-    Production {
-        lhs: 31,
-        production: &[ParseType::T(43)],
-        is_push_production: false,
-    },
-    // 82 - LookAhead: LookAheadGroup TokenLiteral;
+    // 28 - BlockCommentDecl: BlockCommentKeyword Comments TokenLiteral Comments TokenLiteral Comments;
     Production {
         lhs: 17,
-        production: &[ParseType::N(44), ParseType::N(18)],
+        production: &[
+            ParseType::N(24),
+            ParseType::N(100),
+            ParseType::N(24),
+            ParseType::N(100),
+            ParseType::N(24),
+            ParseType::N(18),
+        ],
         is_push_production: false,
     },
-    // 83 - LookAheadGroup: PositiveLookahead;
+    // 29 - AutoNewlineOffDecl: AutoNewlineOffKeyword Comments;
     Production {
-        lhs: 18,
+        lhs: 12,
+        production: &[ParseType::N(24), ParseType::N(13)],
+        is_push_production: false,
+    },
+    // 30 - AutoWsOffDecl: AutoWsOffKeyword Comments;
+    Production {
+        lhs: 14,
+        production: &[ParseType::N(24), ParseType::N(15)],
+        is_push_production: false,
+    },
+    // 31 - SkipDecl: SkipKeyword Comments IdentifierList Comments;
+    Production {
+        lhs: 87,
+        production: &[
+            ParseType::N(24),
+            ParseType::N(39),
+            ParseType::N(24),
+            ParseType::N(88),
+        ],
+        is_push_production: false,
+    },
+    // 32 - OnDecl: OnKeyword Comments IdentifierList Comments ScannerStateDirectives;
+    Production {
+        lhs: 57,
+        production: &[
+            ParseType::N(79),
+            ParseType::N(24),
+            ParseType::N(39),
+            ParseType::N(24),
+            ParseType::N(58),
+        ],
+        is_push_production: false,
+    },
+    // 33 - AllowUnmatchedDecl: AllowUnmatchedKeyword Comments;
+    Production {
+        lhs: 2,
+        production: &[ParseType::N(24), ParseType::N(3)],
+        is_push_production: false,
+    },
+    // 34 - ScannerStateDirectives: EnterDecl;
+    Production {
+        lhs: 79,
+        production: &[ParseType::N(29)],
+        is_push_production: false,
+    },
+    // 35 - ScannerStateDirectives: PushDecl;
+    Production {
+        lhs: 79,
+        production: &[ParseType::N(69)],
+        is_push_production: false,
+    },
+    // 36 - ScannerStateDirectives: PopDecl;
+    Production {
+        lhs: 79,
+        production: &[ParseType::N(61)],
+        is_push_production: false,
+    },
+    // 37 - EnterDecl: EnterKeyword Comments Identifier Comments;
+    Production {
+        lhs: 29,
+        production: &[
+            ParseType::N(24),
+            ParseType::N(38),
+            ParseType::N(24),
+            ParseType::N(30),
+        ],
+        is_push_production: false,
+    },
+    // 38 - PushDecl: PushKeyword Comments Identifier Comments;
+    Production {
+        lhs: 69,
+        production: &[
+            ParseType::N(24),
+            ParseType::N(38),
+            ParseType::N(24),
+            ParseType::N(70),
+        ],
+        is_push_production: false,
+    },
+    // 39 - PopDecl: PopKeyword Comments;
+    Production {
+        lhs: 61,
+        production: &[ParseType::N(24), ParseType::N(62)],
+        is_push_production: false,
+    },
+    // 40 - GrammarDefinition: SectionSeparator Comments GrammarDefinitionList /* Vec */;
+    Production {
+        lhs: 32,
+        production: &[ParseType::N(33), ParseType::N(24), ParseType::N(83)],
+        is_push_production: false,
+    },
+    // 41 - GrammarDefinitionList: GrammarElement GrammarDefinitionList;
+    Production {
+        lhs: 33,
+        production: &[ParseType::N(33), ParseType::N(34)],
+        is_push_production: true,
+    },
+    // 42 - GrammarDefinitionList: ;
+    Production {
+        lhs: 33,
+        production: &[],
+        is_push_production: false,
+    },
+    // 43 - GrammarElement: Production;
+    Production {
+        lhs: 34,
+        production: &[ParseType::N(64)],
+        is_push_production: false,
+    },
+    // 44 - ProductionLHS: Identifier Comments Colon Comments;
+    Production {
+        lhs: 65,
+        production: &[
+            ParseType::N(24),
+            ParseType::N(19),
+            ParseType::N(24),
+            ParseType::N(38),
+        ],
+        is_push_production: false,
+    },
+    // 45 - Production: ProductionLHS Alternations Semicolon Comments;
+    Production {
+        lhs: 64,
+        production: &[
+            ParseType::N(24),
+            ParseType::N(84),
+            ParseType::N(8),
+            ParseType::N(65),
+        ],
+        is_push_production: false,
+    },
+    // 46 - Alternations: Alternation AlternationsList /* Vec */;
+    Production {
+        lhs: 8,
+        production: &[ParseType::N(9), ParseType::N(4)],
+        is_push_production: false,
+    },
+    // 47 - AlternationsList: AlternationPart AlternationsList;
+    Production {
+        lhs: 9,
+        production: &[ParseType::N(9), ParseType::N(6)],
+        is_push_production: true,
+    },
+    // 48 - AlternationsList: ;
+    Production {
+        lhs: 9,
+        production: &[],
+        is_push_production: false,
+    },
+    // 49 - AlternationPart: AlternationSeparator Comments Alternation;
+    Production {
+        lhs: 6,
+        production: &[ParseType::N(4), ParseType::N(24), ParseType::N(7)],
+        is_push_production: false,
+    },
+    // 50 - Alternation: AlternationList /* Vec */;
+    Production {
+        lhs: 4,
+        production: &[ParseType::N(5)],
+        is_push_production: false,
+    },
+    // 51 - AlternationList: Factor Comments AlternationList;
+    Production {
+        lhs: 5,
+        production: &[ParseType::N(5), ParseType::N(24), ParseType::N(31)],
+        is_push_production: true,
+    },
+    // 52 - AlternationList: ;
+    Production {
+        lhs: 5,
+        production: &[],
+        is_push_production: false,
+    },
+    // 53 - Factor: Group;
+    Production {
+        lhs: 31,
+        production: &[ParseType::N(37)],
+        is_push_production: false,
+    },
+    // 54 - Factor: Repeat;
+    Production {
+        lhs: 31,
+        production: &[ParseType::N(76)],
+        is_push_production: false,
+    },
+    // 55 - Factor: Optional;
+    Production {
+        lhs: 31,
+        production: &[ParseType::N(59)],
+        is_push_production: false,
+    },
+    // 56 - Factor: Symbol;
+    Production {
+        lhs: 31,
+        production: &[ParseType::N(92)],
+        is_push_production: false,
+    },
+    // 57 - Symbol: SymbolKind;
+    Production {
+        lhs: 92,
+        production: &[ParseType::N(93)],
+        is_push_production: false,
+    },
+    // 58 - SymbolKind: NonTerminal;
+    Production {
+        lhs: 93,
+        production: &[ParseType::N(53)],
+        is_push_production: false,
+    },
+    // 59 - SymbolKind: SimpleToken;
+    Production {
+        lhs: 93,
+        production: &[ParseType::N(85)],
+        is_push_production: false,
+    },
+    // 60 - SymbolKind: TokenWithStates;
+    Production {
+        lhs: 93,
+        production: &[ParseType::N(101)],
+        is_push_production: false,
+    },
+    // 61 - TokenLiteral: String;
+    Production {
+        lhs: 100,
+        production: &[ParseType::N(91)],
+        is_push_production: false,
+    },
+    // 62 - TokenLiteral: LiteralString;
+    Production {
+        lhs: 100,
+        production: &[ParseType::N(48)],
+        is_push_production: false,
+    },
+    // 63 - TokenLiteral: Regex;
+    Production {
+        lhs: 100,
+        production: &[ParseType::N(75)],
+        is_push_production: false,
+    },
+    // 64 - TokenExpression: TokenLiteral TokenExpressionOpt /* Option */;
+    Production {
+        lhs: 98,
+        production: &[ParseType::N(99), ParseType::N(100)],
+        is_push_production: false,
+    },
+    // 65 - TokenExpressionOpt: LookAhead;
+    Production {
+        lhs: 99,
+        production: &[ParseType::N(49)],
+        is_push_production: false,
+    },
+    // 66 - TokenExpressionOpt: ;
+    Production {
+        lhs: 99,
+        production: &[],
+        is_push_production: false,
+    },
+    // 67 - SimpleToken: TokenExpression SimpleTokenOpt /* Option */;
+    Production {
+        lhs: 85,
+        production: &[ParseType::N(86), ParseType::N(98)],
+        is_push_production: false,
+    },
+    // 68 - SimpleTokenOpt: ASTControl;
+    Production {
+        lhs: 86,
+        production: &[ParseType::N(0)],
+        is_push_production: false,
+    },
+    // 69 - SimpleTokenOpt: ;
+    Production {
+        lhs: 86,
+        production: &[],
+        is_push_production: false,
+    },
+    // 70 - TokenWithStates: LAngle Comments IdentifierList Comments RAngle TokenExpression TokenWithStatesOpt /* Option */;
+    Production {
+        lhs: 101,
+        production: &[
+            ParseType::N(102),
+            ParseType::N(98),
+            ParseType::N(71),
+            ParseType::N(24),
+            ParseType::N(39),
+            ParseType::N(24),
+            ParseType::N(41),
+        ],
+        is_push_production: false,
+    },
+    // 71 - TokenWithStatesOpt: ASTControl;
+    Production {
+        lhs: 102,
+        production: &[ParseType::N(0)],
+        is_push_production: false,
+    },
+    // 72 - TokenWithStatesOpt: ;
+    Production {
+        lhs: 102,
+        production: &[],
+        is_push_production: false,
+    },
+    // 73 - Group: LParen Comments Alternations RParen;
+    Production {
+        lhs: 37,
+        production: &[
+            ParseType::N(74),
+            ParseType::N(8),
+            ParseType::N(24),
+            ParseType::N(44),
+        ],
+        is_push_production: false,
+    },
+    // 74 - Optional: LBracket Comments Alternations RBracket;
+    Production {
+        lhs: 59,
+        production: &[
+            ParseType::N(73),
+            ParseType::N(8),
+            ParseType::N(24),
+            ParseType::N(43),
+        ],
+        is_push_production: false,
+    },
+    // 75 - Repeat: LBrace Comments Alternations RBrace;
+    Production {
+        lhs: 76,
+        production: &[
+            ParseType::N(72),
+            ParseType::N(8),
+            ParseType::N(24),
+            ParseType::N(42),
+        ],
+        is_push_production: false,
+    },
+    // 76 - NonTerminal: Identifier NonTerminalOpt /* Option */;
+    Production {
+        lhs: 53,
+        production: &[ParseType::N(54), ParseType::N(38)],
+        is_push_production: false,
+    },
+    // 77 - NonTerminalOpt: ASTControl;
+    Production {
+        lhs: 54,
+        production: &[ParseType::N(0)],
+        is_push_production: false,
+    },
+    // 78 - NonTerminalOpt: ;
+    Production {
+        lhs: 54,
+        production: &[],
+        is_push_production: false,
+    },
+    // 79 - ScannerState: ScannerStateKeyword Comments Identifier Comments LBrace Comments ScannerStateList /* Vec */ RBrace Comments;
+    Production {
+        lhs: 78,
+        production: &[
+            ParseType::N(24),
+            ParseType::N(72),
+            ParseType::N(82),
+            ParseType::N(24),
+            ParseType::N(42),
+            ParseType::N(24),
+            ParseType::N(38),
+            ParseType::N(24),
+            ParseType::N(81),
+        ],
+        is_push_production: false,
+    },
+    // 80 - ScannerStateList: ScannerStateElement ScannerStateList;
+    Production {
+        lhs: 82,
+        production: &[ParseType::N(82), ParseType::N(80)],
+        is_push_production: true,
+    },
+    // 81 - ScannerStateList: ;
+    Production {
+        lhs: 82,
+        production: &[],
+        is_push_production: false,
+    },
+    // 82 - ScannerStateElement: ScannerDirectives;
+    Production {
+        lhs: 80,
+        production: &[ParseType::N(77)],
+        is_push_production: false,
+    },
+    // 83 - IdentifierList: Identifier IdentifierListList /* Vec */;
+    Production {
+        lhs: 39,
+        production: &[ParseType::N(40), ParseType::N(38)],
+        is_push_production: false,
+    },
+    // 84 - IdentifierListList: Comma Comments Identifier IdentifierListList;
+    Production {
+        lhs: 40,
+        production: &[
+            ParseType::N(40),
+            ParseType::N(38),
+            ParseType::N(24),
+            ParseType::N(20),
+        ],
+        is_push_production: true,
+    },
+    // 85 - IdentifierListList: ;
+    Production {
+        lhs: 40,
+        production: &[],
+        is_push_production: false,
+    },
+    // 86 - ASTControl: CutOperator;
+    Production {
+        lhs: 0,
+        production: &[ParseType::N(26)],
+        is_push_production: false,
+    },
+    // 87 - ASTControl: MemberName ASTControlOpt /* Option */;
+    Production {
+        lhs: 0,
+        production: &[ParseType::N(1), ParseType::N(51)],
+        is_push_production: false,
+    },
+    // 88 - ASTControl: UserTypeDeclaration;
+    Production {
+        lhs: 0,
+        production: &[ParseType::N(104)],
+        is_push_production: false,
+    },
+    // 89 - ASTControlOpt: UserTypeDeclaration;
+    Production {
+        lhs: 1,
+        production: &[ParseType::N(104)],
+        is_push_production: false,
+    },
+    // 90 - ASTControlOpt: ;
+    Production {
+        lhs: 1,
+        production: &[],
+        is_push_production: false,
+    },
+    // 91 - MemberName: AtOperator^ /* Clipped */ Identifier;
+    Production {
+        lhs: 51,
+        production: &[ParseType::N(38), ParseType::N(11)],
+        is_push_production: false,
+    },
+    // 92 - UserTypeDeclaration: Colon UserTypeName;
+    Production {
+        lhs: 104,
+        production: &[ParseType::N(106), ParseType::N(19)],
+        is_push_production: false,
+    },
+    // 93 - UserTypeName: Identifier UserTypeNameList /* Vec */;
+    Production {
+        lhs: 106,
+        production: &[ParseType::N(107), ParseType::N(38)],
+        is_push_production: false,
+    },
+    // 94 - UserTypeNameList: DoubleColon Identifier UserTypeNameList;
+    Production {
+        lhs: 107,
+        production: &[ParseType::N(107), ParseType::N(38), ParseType::N(28)],
+        is_push_production: true,
+    },
+    // 95 - UserTypeNameList: ;
+    Production {
+        lhs: 107,
+        production: &[],
+        is_push_production: false,
+    },
+    // 96 - LookAhead: LookAheadGroup TokenLiteral;
+    Production {
+        lhs: 49,
+        production: &[ParseType::N(100), ParseType::N(50)],
+        is_push_production: false,
+    },
+    // 97 - LookAheadGroup: PositiveLookahead;
+    Production {
+        lhs: 50,
+        production: &[ParseType::N(63)],
+        is_push_production: false,
+    },
+    // 98 - LookAheadGroup: NegativeLookahead;
+    Production {
+        lhs: 50,
+        production: &[ParseType::N(52)],
+        is_push_production: false,
+    },
+    // 99 - Comments: CommentsList /* Vec */;
+    Production {
+        lhs: 24,
         production: &[ParseType::N(25)],
         is_push_production: false,
     },
-    // 84 - LookAheadGroup: NegativeLookahead;
-    Production {
-        lhs: 18,
-        production: &[ParseType::N(20)],
-        is_push_production: false,
-    },
-    // 85 - PositiveLookahead: '?=';
+    // 100 - CommentsList: Comment CommentsList;
     Production {
         lhs: 25,
+        production: &[ParseType::N(25), ParseType::N(21)],
+        is_push_production: true,
+    },
+    // 101 - CommentsList: ;
+    Production {
+        lhs: 25,
+        production: &[],
+        is_push_production: false,
+    },
+    // 102 - Comment: LineComment;
+    Production {
+        lhs: 21,
+        production: &[ParseType::N(45)],
+        is_push_production: false,
+    },
+    // 103 - Comment: BlockComment;
+    Production {
+        lhs: 21,
+        production: &[ParseType::N(16)],
+        is_push_production: false,
+    },
+    // 104 - StartKeyword: "%start";
+    Production {
+        lhs: 90,
+        production: &[ParseType::T(5)],
+        is_push_production: false,
+    },
+    // 105 - ScannerStateKeyword: "%scanner";
+    Production {
+        lhs: 81,
+        production: &[ParseType::T(6)],
+        is_push_production: false,
+    },
+    // 106 - TitleKeyword: "%title";
+    Production {
+        lhs: 97,
+        production: &[ParseType::T(7)],
+        is_push_production: false,
+    },
+    // 107 - UserTypeKeyword: "%user_type";
+    Production {
+        lhs: 105,
+        production: &[ParseType::T(8)],
+        is_push_production: false,
+    },
+    // 108 - NtTypeKeyword: "%nt_type";
+    Production {
+        lhs: 56,
+        production: &[ParseType::T(9)],
+        is_push_production: false,
+    },
+    // 109 - TTypeKeyword: "%t_type";
+    Production {
+        lhs: 95,
+        production: &[ParseType::T(10)],
+        is_push_production: false,
+    },
+    // 110 - GrammarTypeKeyword: "%grammar_type";
+    Production {
+        lhs: 36,
+        production: &[ParseType::T(11)],
+        is_push_production: false,
+    },
+    // 111 - LineCommentKeyword: "%line_comment";
+    Production {
+        lhs: 47,
+        production: &[ParseType::T(12)],
+        is_push_production: false,
+    },
+    // 112 - AutoNewlineOffKeyword: "%auto_newline_off";
+    Production {
+        lhs: 13,
+        production: &[ParseType::T(13)],
+        is_push_production: false,
+    },
+    // 113 - AutoWsOffKeyword: "%auto_ws_off";
+    Production {
+        lhs: 15,
+        production: &[ParseType::T(14)],
+        is_push_production: false,
+    },
+    // 114 - BlockCommentKeyword: "%block_comment";
+    Production {
+        lhs: 18,
+        production: &[ParseType::T(15)],
+        is_push_production: false,
+    },
+    // 115 - SkipKeyword: "%skip";
+    Production {
+        lhs: 88,
+        production: &[ParseType::T(16)],
+        is_push_production: false,
+    },
+    // 116 - OnKeyword: "%on";
+    Production {
+        lhs: 58,
+        production: &[ParseType::T(17)],
+        is_push_production: false,
+    },
+    // 117 - EnterKeyword: "%enter";
+    Production {
+        lhs: 30,
+        production: &[ParseType::T(18)],
+        is_push_production: false,
+    },
+    // 118 - PushKeyword: "%push";
+    Production {
+        lhs: 70,
+        production: &[ParseType::T(19)],
+        is_push_production: false,
+    },
+    // 119 - PopKeyword: "%pop";
+    Production {
+        lhs: 62,
+        production: &[ParseType::T(20)],
+        is_push_production: false,
+    },
+    // 120 - AllowUnmatchedKeyword: "%allow_unmatched";
+    Production {
+        lhs: 3,
+        production: &[ParseType::T(21)],
+        is_push_production: false,
+    },
+    // 121 - CommentKeyword: "%comment";
+    Production {
+        lhs: 23,
+        production: &[ParseType::T(22)],
+        is_push_production: false,
+    },
+    // 122 - Identifier: /[a-zA-Z_][a-zA-Z0-9_]*/;
+    Production {
+        lhs: 38,
+        production: &[ParseType::T(23)],
+        is_push_production: false,
+    },
+    // 123 - String: /"(\\.|[^"])*"/;
+    Production {
+        lhs: 91,
+        production: &[ParseType::T(24)],
+        is_push_production: false,
+    },
+    // 124 - LiteralString: /'(\\.|[^'])*'/;
+    Production {
+        lhs: 48,
+        production: &[ParseType::T(25)],
+        is_push_production: false,
+    },
+    // 125 - PositiveLookahead: '?=';
+    Production {
+        lhs: 63,
+        production: &[ParseType::T(26)],
+        is_push_production: false,
+    },
+    // 126 - NegativeLookahead: '?!';
+    Production {
+        lhs: 52,
+        production: &[ParseType::T(27)],
+        is_push_production: false,
+    },
+    // 127 - AtOperator: '@';
+    Production {
+        lhs: 11,
+        production: &[ParseType::T(28)],
+        is_push_production: false,
+    },
+    // 128 - CutOperator: '^';
+    Production {
+        lhs: 26,
+        production: &[ParseType::T(29)],
+        is_push_production: false,
+    },
+    // 129 - LAngle: '<';
+    Production {
+        lhs: 41,
+        production: &[ParseType::T(30)],
+        is_push_production: false,
+    },
+    // 130 - RAngle: '>';
+    Production {
+        lhs: 71,
+        production: &[ParseType::T(31)],
+        is_push_production: false,
+    },
+    // 131 - LParen: '(';
+    Production {
+        lhs: 44,
+        production: &[ParseType::T(32)],
+        is_push_production: false,
+    },
+    // 132 - RParen: ')';
+    Production {
+        lhs: 74,
+        production: &[ParseType::T(33)],
+        is_push_production: false,
+    },
+    // 133 - LBracket: '[';
+    Production {
+        lhs: 43,
+        production: &[ParseType::T(34)],
+        is_push_production: false,
+    },
+    // 134 - RBracket: ']';
+    Production {
+        lhs: 73,
+        production: &[ParseType::T(35)],
+        is_push_production: false,
+    },
+    // 135 - LBrace: '{';
+    Production {
+        lhs: 42,
+        production: &[ParseType::T(36)],
+        is_push_production: false,
+    },
+    // 136 - RBrace: '}';
+    Production {
+        lhs: 72,
+        production: &[ParseType::T(37)],
+        is_push_production: false,
+    },
+    // 137 - SectionSeparator: "%%";
+    Production {
+        lhs: 83,
+        production: &[ParseType::T(38)],
+        is_push_production: false,
+    },
+    // 138 - Assign: "=";
+    Production {
+        lhs: 10,
+        production: &[ParseType::T(39)],
+        is_push_production: false,
+    },
+    // 139 - Comma: ",";
+    Production {
+        lhs: 20,
+        production: &[ParseType::T(40)],
+        is_push_production: false,
+    },
+    // 140 - Colon: ":";
+    Production {
+        lhs: 19,
+        production: &[ParseType::T(41)],
+        is_push_production: false,
+    },
+    // 141 - Semicolon: ";";
+    Production {
+        lhs: 84,
+        production: &[ParseType::T(42)],
+        is_push_production: false,
+    },
+    // 142 - DoubleColon: "::";
+    Production {
+        lhs: 28,
+        production: &[ParseType::T(43)],
+        is_push_production: false,
+    },
+    // 143 - AlternationSeparator: '|';
+    Production {
+        lhs: 7,
         production: &[ParseType::T(44)],
         is_push_production: false,
     },
-    // 86 - NegativeLookahead: '?!';
+    // 144 - Regex: "/(\\.|[^\/\*])(\\.|[^\/])*/";
     Production {
-        lhs: 20,
+        lhs: 75,
         production: &[ParseType::T(45)],
+        is_push_production: false,
+    },
+    // 145 - LineComment: /\/\/.*(\r\n|\r|\n)?/;
+    Production {
+        lhs: 45,
+        production: &[ParseType::T(46)],
+        is_push_production: false,
+    },
+    // 146 - BlockComment: /\/\*\/?([^\/]|[^*]\/)*\*\//;
+    Production {
+        lhs: 16,
+        production: &[ParseType::T(47)],
         is_push_production: false,
     },
 ];
@@ -1284,7 +2220,7 @@ where
 {
     use parol_ls_grammar_scanner::ParolLsGrammarScanner;
     let mut llk_parser = LLKParser::new(
-        24,
+        60,
         LOOKAHEAD_AUTOMATA,
         PRODUCTIONS,
         TERMINAL_NAMES,

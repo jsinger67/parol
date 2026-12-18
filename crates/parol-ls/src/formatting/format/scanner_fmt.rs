@@ -1,253 +1,122 @@
-use super::super::comments::Comments;
-use super::super::{
-    context::{FormatterContext, context_for_scanner_directive, scanner_directive_indent},
-    indent::Indent,
-};
-use super::helpers::{
-    comment_opts_left, comment_opts_left_force_remove, format_comments_before_token,
-    format_trailing_comment,
-};
-use super::last_token::LastToken;
+use crate::parol_ls_grammar_trait::{Comments, ScannerDirectives, ScannerStateDirectives};
+
+use super::super::fmt_options::FmtOptions;
+use super::helpers::{render_slot_left, render_slot_or_space};
 use super::traits::Fmt;
-use crate::parol_ls_grammar_trait::{ScannerDirectives, ScannerStateDirectives};
 
-pub(super) fn format_scanner_directives_with_context(
+/// Formats a single scanner directive (a prolog-level `%line_comment` etc. or
+/// a scanner state body entry) without surrounding line layout — the caller
+/// provides separators and indentation. Slots follow the formatter-wide
+/// policy: keyword→value slots use [`render_slot_or_space`] (empty slot =>
+/// the old single separator space), trailing slots after values use
+/// [`render_slot_left`] so a same-line comment keeps its separating space
+/// (golden: `%auto_newline_off // LC8`).
+pub(super) fn format_scanner_directive(
     scanner_directives: &ScannerDirectives,
-    context: &FormatterContext<'_>,
-    comments: Comments,
-) -> (String, Comments) {
-    let base_indent = Indent::make_indent(context.policy().nesting_depth);
+    options: &FmtOptions,
+) -> String {
     match scanner_directives {
-        ScannerDirectives::PercentLineUnderscoreCommentTokenLiteral(l) => {
-            let (comments_before_token, comments) = format_comments_before_token(
-                comments,
-                &l.percent_line_underscore_comment,
-                &comment_opts_left(context.policy()),
-            );
-            let context = context_for_scanner_directive(context, &comments_before_token);
-            let indent = scanner_directive_indent(&base_indent, &context);
-            let (comment_str, comments) = l.token_literal.txt(context.policy(), comments);
-            let (following_comment, comments) = format_trailing_comment(
-                comments,
-                l.token_literal.get_last_token(),
-                &comment_opts_left_force_remove(context.policy()),
-            );
-            (
-                format!(
-                    "{}{}{} {}{}",
-                    comments_before_token,
-                    indent,
-                    l.percent_line_underscore_comment,
-                    comment_str,
-                    following_comment,
-                ),
-                comments,
+        ScannerDirectives::LineCommentDecl(w) => {
+            let d = &w.line_comment_decl;
+            format!(
+                "{}{}{}",
+                d.line_comment_keyword,
+                render_slot_or_space(&d.comments, options),
+                with_trailing(d.token_literal.txt(options, false), &d.comments0, options),
             )
         }
-        ScannerDirectives::PercentAllowUnderscoreUnmatched(a) => {
-            let (comments_before_token, comments) = format_comments_before_token(
-                comments,
-                &a.percent_allow_underscore_unmatched,
-                &comment_opts_left(context.policy()),
-            );
-            let context = context_for_scanner_directive(context, &comments_before_token);
-            let indent = scanner_directive_indent(&base_indent, &context);
-            let (following_comment, comments) = format_trailing_comment(
-                comments,
-                &a.percent_allow_underscore_unmatched,
-                &comment_opts_left_force_remove(context.policy()),
-            );
-            (
-                format!(
-                    "{}{}{}{}",
-                    comments_before_token,
-                    indent,
-                    a.percent_allow_underscore_unmatched,
-                    following_comment
+        ScannerDirectives::BlockCommentDecl(w) => {
+            let d = &w.block_comment_decl;
+            format!(
+                "{}{}{}{}",
+                d.block_comment_keyword,
+                render_slot_or_space(&d.comments, options),
+                d.token_literal.txt(options, false),
+                with_trailing(
+                    format!(
+                        "{}{}",
+                        render_slot_or_space(&d.comments0, options),
+                        d.token_literal0.txt(options, false),
+                    ),
+                    &d.comments1,
+                    options,
                 ),
-                comments,
             )
         }
-        ScannerDirectives::PercentBlockUnderscoreCommentTokenLiteralTokenLiteral(b) => {
-            let (comments_before_token, comments) = format_comments_before_token(
-                comments,
-                &b.percent_block_underscore_comment,
-                &comment_opts_left(context.policy()),
-            );
-            let (str1, comments) = b.token_literal.txt(context.policy(), comments);
-            let (str2, comments) = b.token_literal0.txt(context.policy(), comments);
-            let context = context_for_scanner_directive(context, &comments_before_token);
-            let indent = scanner_directive_indent(&base_indent, &context);
-            let (following_comment, comments) = format_trailing_comment(
-                comments,
-                b.token_literal0.get_last_token(),
-                &comment_opts_left_force_remove(context.policy()),
-            );
-            (
-                format!(
-                    "{}{}{} {} {}{}",
-                    comments_before_token,
-                    indent,
-                    b.percent_block_underscore_comment,
-                    str1,
-                    str2,
-                    following_comment,
-                ),
-                comments,
+        ScannerDirectives::AutoNewlineOffDecl(w) => {
+            let d = &w.auto_newline_off_decl;
+            format!(
+                "{}{}",
+                d.auto_newline_off_keyword,
+                render_slot_left(&d.comments, options),
             )
         }
-
-        ScannerDirectives::PercentAutoUnderscoreNewlineUnderscoreOff(n) => {
-            let (comments_before_token, comments) = format_comments_before_token(
-                comments,
-                &n.percent_auto_underscore_newline_underscore_off,
-                &comment_opts_left(context.policy()),
-            );
-            let context = context_for_scanner_directive(context, &comments_before_token);
-            let indent = scanner_directive_indent(&base_indent, &context);
-            let (following_comment, comments) = format_trailing_comment(
-                comments,
-                &n.percent_auto_underscore_newline_underscore_off,
-                &comment_opts_left_force_remove(context.policy()),
-            );
-            (
-                format!(
-                    "{}{}{}{}",
-                    comments_before_token,
-                    indent,
-                    n.percent_auto_underscore_newline_underscore_off,
-                    following_comment
-                ),
-                comments,
+        ScannerDirectives::AutoWsOffDecl(w) => {
+            let d = &w.auto_ws_off_decl;
+            format!(
+                "{}{}",
+                d.auto_ws_off_keyword,
+                render_slot_left(&d.comments, options),
             )
         }
-
-        ScannerDirectives::PercentAutoUnderscoreWsUnderscoreOff(w) => {
-            let (comments_before_token, comments) = format_comments_before_token(
-                comments,
-                &w.percent_auto_underscore_ws_underscore_off,
-                &comment_opts_left(context.policy()),
-            );
-            let context = context_for_scanner_directive(context, &comments_before_token);
-            let indent = scanner_directive_indent(&base_indent, &context);
-            let (following_comment, comments) = format_trailing_comment(
-                comments,
-                &w.percent_auto_underscore_ws_underscore_off,
-                &comment_opts_left_force_remove(context.policy()),
-            );
-            (
-                format!(
-                    "{}{}{}{}",
-                    comments_before_token,
-                    indent,
-                    w.percent_auto_underscore_ws_underscore_off,
-                    following_comment
-                ),
-                comments,
+        ScannerDirectives::SkipDecl(w) => {
+            let d = &w.skip_decl;
+            format!(
+                "{}{}{}",
+                d.skip_keyword,
+                render_slot_or_space(&d.comments, options),
+                with_trailing(d.identifier_list.txt(options, false), &d.comments0, options),
             )
         }
-        ScannerDirectives::PercentSkipIdentifierList(skip) => {
-            let (comments_before_token, comments) = format_comments_before_token(
-                comments,
-                &skip.percent_skip,
-                &comment_opts_left(context.policy()),
-            );
-            let context = context_for_scanner_directive(context, &comments_before_token);
-            let indent = scanner_directive_indent(&base_indent, &context);
-            let (following_comment, comments) = format_trailing_comment(
-                comments,
-                skip.get_last_token(),
-                &comment_opts_left_force_remove(context.policy()),
-            );
-            let ident_list = skip
-                .identifier_list
-                .identifier_list_list
-                .iter()
-                .fold(
-                    vec![
-                        skip.identifier_list
-                            .identifier
-                            .identifier
-                            .text()
-                            .to_string(),
-                    ],
-                    |mut acc, i| {
-                        acc.push(i.identifier.identifier.text().to_string());
-                        acc
-                    },
-                )
-                .join(", ");
-            (
-                format!(
-                    "{}{}{} {}{}",
-                    comments_before_token, indent, skip.percent_skip, ident_list, following_comment,
-                ),
-                comments,
-            )
-        }
-        ScannerDirectives::PercentOnIdentifierListScannerStateDirectives(trans) => {
-            let (comments_before_token, comments) = format_comments_before_token(
-                comments,
-                &trans.percent_on,
-                &comment_opts_left(context.policy()),
-            );
-            let context = context_for_scanner_directive(context, &comments_before_token);
-            let indent = scanner_directive_indent(&base_indent, &context);
-            let (following_comment, comments) = format_trailing_comment(
-                comments,
-                trans.get_last_token(),
-                &comment_opts_left_force_remove(context.policy()),
-            );
-            let ident_list = trans
-                .identifier_list
-                .identifier_list_list
-                .iter()
-                .fold(
-                    vec![
-                        trans
-                            .identifier_list
-                            .identifier
-                            .identifier
-                            .text()
-                            .to_string(),
-                    ],
-                    |mut acc, i| {
-                        acc.push(i.identifier.identifier.text().to_string());
-                        acc
-                    },
-                )
-                .join(", ");
-            let (text, comments) = match &trans.scanner_state_directives {
-                ScannerStateDirectives::PercentEnterIdentifier(
-                    scanner_state_directives_percent_enter_identifier,
-                ) => {
-                    let (ident, comments) = scanner_state_directives_percent_enter_identifier
-                        .identifier
-                        .txt(context.policy(), comments);
-                    (format!("%enter {ident}",), comments)
+        ScannerDirectives::OnDecl(w) => {
+            let d = &w.on_decl;
+            let state_directive = match &d.scanner_state_directives {
+                ScannerStateDirectives::EnterDecl(w2) => {
+                    let e = &w2.enter_decl;
+                    format!(
+                        "{}{}{}",
+                        e.enter_keyword,
+                        render_slot_or_space(&e.comments, options),
+                        with_trailing(e.identifier.txt(options, false), &e.comments0, options),
+                    )
                 }
-                ScannerStateDirectives::PercentPushIdentifier(
-                    scanner_state_directives_percent_push_identifier,
-                ) => {
-                    let (ident, comments) = scanner_state_directives_percent_push_identifier
-                        .identifier
-                        .txt(context.policy(), comments);
-                    (format!("%push {ident}",), comments)
+                ScannerStateDirectives::PushDecl(w2) => {
+                    let p = &w2.push_decl;
+                    format!(
+                        "{}{}{}",
+                        p.push_keyword,
+                        render_slot_or_space(&p.comments, options),
+                        with_trailing(p.identifier.txt(options, false), &p.comments0, options),
+                    )
                 }
-                ScannerStateDirectives::PercentPop(_) => ("%pop".to_string(), comments),
+                ScannerStateDirectives::PopDecl(w2) => {
+                    let pop = &w2.pop_decl;
+                    format!(
+                        "{}{}",
+                        pop.pop_keyword,
+                        render_slot_left(&pop.comments, options),
+                    )
+                }
             };
-            (
-                format!(
-                    "{}{}{} {} {}{}",
-                    comments_before_token,
-                    indent,
-                    trans.percent_on,
-                    ident_list,
-                    text,
-                    following_comment
-                ),
-                comments,
+            let mut out = d.on_keyword.to_string();
+            out.push_str(&render_slot_or_space(&d.comments, options));
+            out.push_str(&d.identifier_list.txt(options, false));
+            out.push_str(&render_slot_or_space(&d.comments0, options));
+            out.push_str(&state_directive);
+            out
+        }
+        ScannerDirectives::AllowUnmatchedDecl(w) => {
+            let d = &w.allow_unmatched_decl;
+            format!(
+                "{}{}",
+                d.allow_unmatched_keyword,
+                render_slot_left(&d.comments, options),
             )
         }
     }
+}
+
+/// Appends a trailing comment slot to `text` (left-padded, empty => "").
+fn with_trailing(text: String, node: &Comments, options: &FmtOptions) -> String {
+    format!("{text}{}", render_slot_left(node, options))
 }

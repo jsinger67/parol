@@ -34,8 +34,43 @@ pub trait ParolLsGrammarTrait {
         Ok(())
     }
 
+    /// Semantic action for non-terminal 'PrologElement'
+    fn prolog_element(&mut self, _arg: &PrologElement) -> Result<()> {
+        Ok(())
+    }
+
     /// Semantic action for non-terminal 'Declaration'
     fn declaration(&mut self, _arg: &Declaration) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'TitleDecl'
+    fn title_decl(&mut self, _arg: &TitleDecl) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'CommentDecl'
+    fn comment_decl(&mut self, _arg: &CommentDecl) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'UserTypeDecl'
+    fn user_type_decl(&mut self, _arg: &UserTypeDecl) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'NtTypeDecl'
+    fn nt_type_decl(&mut self, _arg: &NtTypeDecl) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'TTypeDecl'
+    fn t_type_decl(&mut self, _arg: &TTypeDecl) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'GrammarTypeDecl'
+    fn grammar_type_decl(&mut self, _arg: &GrammarTypeDecl) -> Result<()> {
         Ok(())
     }
 
@@ -44,8 +79,58 @@ pub trait ParolLsGrammarTrait {
         Ok(())
     }
 
+    /// Semantic action for non-terminal 'LineCommentDecl'
+    fn line_comment_decl(&mut self, _arg: &LineCommentDecl) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'BlockCommentDecl'
+    fn block_comment_decl(&mut self, _arg: &BlockCommentDecl) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'AutoNewlineOffDecl'
+    fn auto_newline_off_decl(&mut self, _arg: &AutoNewlineOffDecl) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'AutoWsOffDecl'
+    fn auto_ws_off_decl(&mut self, _arg: &AutoWsOffDecl) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'SkipDecl'
+    fn skip_decl(&mut self, _arg: &SkipDecl) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'OnDecl'
+    fn on_decl(&mut self, _arg: &OnDecl) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'AllowUnmatchedDecl'
+    fn allow_unmatched_decl(&mut self, _arg: &AllowUnmatchedDecl) -> Result<()> {
+        Ok(())
+    }
+
     /// Semantic action for non-terminal 'ScannerStateDirectives'
     fn scanner_state_directives(&mut self, _arg: &ScannerStateDirectives) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'EnterDecl'
+    fn enter_decl(&mut self, _arg: &EnterDecl) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'PushDecl'
+    fn push_decl(&mut self, _arg: &PushDecl) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'PopDecl'
+    fn pop_decl(&mut self, _arg: &PopDecl) -> Result<()> {
         Ok(())
     }
 
@@ -54,8 +139,8 @@ pub trait ParolLsGrammarTrait {
         Ok(())
     }
 
-    /// Semantic action for non-terminal 'DoubleColon'
-    fn double_colon(&mut self, _arg: &DoubleColon) -> Result<()> {
+    /// Semantic action for non-terminal 'GrammarElement'
+    fn grammar_element(&mut self, _arg: &GrammarElement) -> Result<()> {
         Ok(())
     }
 
@@ -74,6 +159,11 @@ pub trait ParolLsGrammarTrait {
         Ok(())
     }
 
+    /// Semantic action for non-terminal 'AlternationPart'
+    fn alternation_part(&mut self, _arg: &AlternationPart) -> Result<()> {
+        Ok(())
+    }
+
     /// Semantic action for non-terminal 'Alternation'
     fn alternation(&mut self, _arg: &Alternation) -> Result<()> {
         Ok(())
@@ -86,6 +176,11 @@ pub trait ParolLsGrammarTrait {
 
     /// Semantic action for non-terminal 'Symbol'
     fn symbol(&mut self, _arg: &Symbol) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'SymbolKind'
+    fn symbol_kind(&mut self, _arg: &SymbolKind) -> Result<()> {
         Ok(())
     }
 
@@ -129,23 +224,13 @@ pub trait ParolLsGrammarTrait {
         Ok(())
     }
 
-    /// Semantic action for non-terminal 'Identifier'
-    fn identifier(&mut self, _arg: &Identifier) -> Result<()> {
-        Ok(())
-    }
-
-    /// Semantic action for non-terminal 'String'
-    fn string(&mut self, _arg: &String) -> Result<()> {
-        Ok(())
-    }
-
-    /// Semantic action for non-terminal 'LiteralString'
-    fn literal_string(&mut self, _arg: &LiteralString) -> Result<()> {
-        Ok(())
-    }
-
     /// Semantic action for non-terminal 'ScannerState'
     fn scanner_state(&mut self, _arg: &ScannerState) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'ScannerStateElement'
+    fn scanner_state_element(&mut self, _arg: &ScannerStateElement) -> Result<()> {
         Ok(())
     }
 
@@ -164,11 +249,6 @@ pub trait ParolLsGrammarTrait {
         Ok(())
     }
 
-    /// Semantic action for non-terminal 'CutOperator'
-    fn cut_operator(&mut self, _arg: &CutOperator) -> Result<()> {
-        Ok(())
-    }
-
     /// Semantic action for non-terminal 'UserTypeDeclaration'
     fn user_type_declaration(&mut self, _arg: &UserTypeDeclaration) -> Result<()> {
         Ok(())
@@ -179,13 +259,123 @@ pub trait ParolLsGrammarTrait {
         Ok(())
     }
 
-    /// Semantic action for non-terminal 'Regex'
-    fn regex(&mut self, _arg: &Regex) -> Result<()> {
+    /// Semantic action for non-terminal 'LookAhead'
+    fn look_ahead(&mut self, _arg: &LookAhead) -> Result<()> {
         Ok(())
     }
 
-    /// Semantic action for non-terminal 'LookAhead'
-    fn look_ahead(&mut self, _arg: &LookAhead) -> Result<()> {
+    /// Semantic action for non-terminal 'Comments'
+    fn comments(&mut self, _arg: &Comments) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'Comment'
+    fn comment(&mut self, _arg: &Comment) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'StartKeyword'
+    fn start_keyword(&mut self, _arg: &StartKeyword) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'ScannerStateKeyword'
+    fn scanner_state_keyword(&mut self, _arg: &ScannerStateKeyword) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'TitleKeyword'
+    fn title_keyword(&mut self, _arg: &TitleKeyword) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'UserTypeKeyword'
+    fn user_type_keyword(&mut self, _arg: &UserTypeKeyword) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'NtTypeKeyword'
+    fn nt_type_keyword(&mut self, _arg: &NtTypeKeyword) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'TTypeKeyword'
+    fn t_type_keyword(&mut self, _arg: &TTypeKeyword) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'GrammarTypeKeyword'
+    fn grammar_type_keyword(&mut self, _arg: &GrammarTypeKeyword) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'LineCommentKeyword'
+    fn line_comment_keyword(&mut self, _arg: &LineCommentKeyword) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'AutoNewlineOffKeyword'
+    fn auto_newline_off_keyword(&mut self, _arg: &AutoNewlineOffKeyword) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'AutoWsOffKeyword'
+    fn auto_ws_off_keyword(&mut self, _arg: &AutoWsOffKeyword) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'BlockCommentKeyword'
+    fn block_comment_keyword(&mut self, _arg: &BlockCommentKeyword) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'SkipKeyword'
+    fn skip_keyword(&mut self, _arg: &SkipKeyword) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'OnKeyword'
+    fn on_keyword(&mut self, _arg: &OnKeyword) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'EnterKeyword'
+    fn enter_keyword(&mut self, _arg: &EnterKeyword) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'PushKeyword'
+    fn push_keyword(&mut self, _arg: &PushKeyword) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'PopKeyword'
+    fn pop_keyword(&mut self, _arg: &PopKeyword) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'AllowUnmatchedKeyword'
+    fn allow_unmatched_keyword(&mut self, _arg: &AllowUnmatchedKeyword) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'CommentKeyword'
+    fn comment_keyword(&mut self, _arg: &CommentKeyword) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'Identifier'
+    fn identifier(&mut self, _arg: &Identifier) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'String'
+    fn string(&mut self, _arg: &String) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'LiteralString'
+    fn literal_string(&mut self, _arg: &LiteralString) -> Result<()> {
         Ok(())
     }
 
@@ -196,6 +386,106 @@ pub trait ParolLsGrammarTrait {
 
     /// Semantic action for non-terminal 'NegativeLookahead'
     fn negative_lookahead(&mut self, _arg: &NegativeLookahead) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'AtOperator'
+    fn at_operator(&mut self, _arg: &AtOperator) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'CutOperator'
+    fn cut_operator(&mut self, _arg: &CutOperator) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'LAngle'
+    fn l_angle(&mut self, _arg: &LAngle) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'RAngle'
+    fn r_angle(&mut self, _arg: &RAngle) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'LParen'
+    fn l_paren(&mut self, _arg: &LParen) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'RParen'
+    fn r_paren(&mut self, _arg: &RParen) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'LBracket'
+    fn l_bracket(&mut self, _arg: &LBracket) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'RBracket'
+    fn r_bracket(&mut self, _arg: &RBracket) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'LBrace'
+    fn l_brace(&mut self, _arg: &LBrace) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'RBrace'
+    fn r_brace(&mut self, _arg: &RBrace) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'SectionSeparator'
+    fn section_separator(&mut self, _arg: &SectionSeparator) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'Assign'
+    fn assign(&mut self, _arg: &Assign) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'Comma'
+    fn comma(&mut self, _arg: &Comma) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'Colon'
+    fn colon(&mut self, _arg: &Colon) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'Semicolon'
+    fn semicolon(&mut self, _arg: &Semicolon) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'DoubleColon'
+    fn double_colon(&mut self, _arg: &DoubleColon) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'AlternationSeparator'
+    fn alternation_separator(&mut self, _arg: &AlternationSeparator) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'Regex'
+    fn regex(&mut self, _arg: &Regex) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'LineComment'
+    fn line_comment(&mut self, _arg: &LineComment) -> Result<()> {
+        Ok(())
+    }
+
+    /// Semantic action for non-terminal 'BlockComment'
+    fn block_comment(&mut self, _arg: &BlockComment) -> Result<()> {
         Ok(())
     }
 
@@ -210,79 +500,91 @@ pub trait ParolLsGrammarTrait {
 //
 
 ///
-/// Type derived for production 7
+/// Type derived for production 5
 ///
-/// `Declaration: "%title" String;`
+/// `PrologElement: Declaration;`
 ///
 #[allow(dead_code)]
 #[derive(Debug, Clone)]
-pub struct DeclarationPercentTitleString {
-    pub percent_title: crate::parol_ls_grammar::OwnedToken, /* %title */
-    pub string: String,
+pub struct PrologElementDeclaration {
+    pub declaration: Declaration,
+}
+
+///
+/// Type derived for production 6
+///
+/// `PrologElement: ScannerState;`
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct PrologElementScannerState {
+    pub scanner_state: ScannerState,
+}
+
+///
+/// Type derived for production 7
+///
+/// `Declaration: TitleDecl;`
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct DeclarationTitleDecl {
+    pub title_decl: TitleDecl,
 }
 
 ///
 /// Type derived for production 8
 ///
-/// `Declaration: "%comment" String;`
+/// `Declaration: CommentDecl;`
 ///
 #[allow(dead_code)]
 #[derive(Debug, Clone)]
-pub struct DeclarationPercentCommentString {
-    pub percent_comment: crate::parol_ls_grammar::OwnedToken, /* %comment */
-    pub string: String,
+pub struct DeclarationCommentDecl {
+    pub comment_decl: CommentDecl,
 }
 
 ///
 /// Type derived for production 9
 ///
-/// `Declaration: "%user_type" Identifier "=" UserTypeName;`
+/// `Declaration: UserTypeDecl;`
 ///
 #[allow(dead_code)]
 #[derive(Debug, Clone)]
-pub struct DeclarationPercentUserUnderscoreTypeIdentifierEquUserTypeName {
-    pub percent_user_underscore_type: crate::parol_ls_grammar::OwnedToken, /* %user_type */
-    pub identifier: Identifier,
-    pub equ: crate::parol_ls_grammar::OwnedToken, /* = */
-    pub user_type_name: UserTypeName,
+pub struct DeclarationUserTypeDecl {
+    pub user_type_decl: UserTypeDecl,
 }
 
 ///
 /// Type derived for production 10
 ///
-/// `Declaration: "%nt_type" Identifier@nt_name "=" UserTypeName@nt_type;`
+/// `Declaration: NtTypeDecl;`
 ///
 #[allow(dead_code)]
 #[derive(Debug, Clone)]
-pub struct DeclarationPercentNtUnderscoreTypeNtNameEquNtType {
-    pub percent_nt_underscore_type: crate::parol_ls_grammar::OwnedToken, /* %nt_type */
-    pub nt_name: Identifier,
-    pub equ: crate::parol_ls_grammar::OwnedToken, /* = */
-    pub nt_type: UserTypeName,
+pub struct DeclarationNtTypeDecl {
+    pub nt_type_decl: NtTypeDecl,
 }
 
 ///
 /// Type derived for production 11
 ///
-/// `Declaration: "%t_type" UserTypeName@t_type;`
+/// `Declaration: TTypeDecl;`
 ///
 #[allow(dead_code)]
 #[derive(Debug, Clone)]
-pub struct DeclarationPercentTUnderscoreTypeTType {
-    pub percent_t_underscore_type: crate::parol_ls_grammar::OwnedToken, /* %t_type */
-    pub t_type: UserTypeName,
+pub struct DeclarationTTypeDecl {
+    pub t_type_decl: TTypeDecl,
 }
 
 ///
 /// Type derived for production 12
 ///
-/// `Declaration: '%grammar_type' LiteralString;`
+/// `Declaration: GrammarTypeDecl;`
 ///
 #[allow(dead_code)]
 #[derive(Debug, Clone)]
-pub struct DeclarationPercentGrammarUnderscoreTypeLiteralString {
-    pub percent_grammar_underscore_type: crate::parol_ls_grammar::OwnedToken, /* %grammar_type */
-    pub literal_string: LiteralString,
+pub struct DeclarationGrammarTypeDecl {
+    pub grammar_type_decl: GrammarTypeDecl,
 }
 
 ///
@@ -297,125 +599,117 @@ pub struct DeclarationScannerDirectives {
 }
 
 ///
-/// Type derived for production 14
-///
-/// `ScannerDirectives: "%line_comment" TokenLiteral;`
-///
-#[allow(dead_code)]
-#[derive(Debug, Clone)]
-pub struct ScannerDirectivesPercentLineUnderscoreCommentTokenLiteral {
-    pub percent_line_underscore_comment: crate::parol_ls_grammar::OwnedToken, /* %line_comment */
-    pub token_literal: TokenLiteral,
-}
-
-///
-/// Type derived for production 15
-///
-/// `ScannerDirectives: "%block_comment" TokenLiteral TokenLiteral;`
-///
-#[allow(dead_code)]
-#[derive(Debug, Clone)]
-pub struct ScannerDirectivesPercentBlockUnderscoreCommentTokenLiteralTokenLiteral {
-    pub percent_block_underscore_comment: crate::parol_ls_grammar::OwnedToken, /* %block_comment */
-    pub token_literal: TokenLiteral,
-    pub token_literal0: TokenLiteral,
-}
-
-///
-/// Type derived for production 16
-///
-/// `ScannerDirectives: "%auto_newline_off";`
-///
-#[allow(dead_code)]
-#[derive(Debug, Clone)]
-pub struct ScannerDirectivesPercentAutoUnderscoreNewlineUnderscoreOff {
-    pub percent_auto_underscore_newline_underscore_off: crate::parol_ls_grammar::OwnedToken, /* %auto_newline_off */
-}
-
-///
-/// Type derived for production 17
-///
-/// `ScannerDirectives: "%auto_ws_off";`
-///
-#[allow(dead_code)]
-#[derive(Debug, Clone)]
-pub struct ScannerDirectivesPercentAutoUnderscoreWsUnderscoreOff {
-    pub percent_auto_underscore_ws_underscore_off: crate::parol_ls_grammar::OwnedToken, /* %auto_ws_off */
-}
-
-///
-/// Type derived for production 18
-///
-/// `ScannerDirectives: '%skip' IdentifierList;`
-///
-#[allow(dead_code)]
-#[derive(Debug, Clone)]
-pub struct ScannerDirectivesPercentSkipIdentifierList {
-    pub percent_skip: crate::parol_ls_grammar::OwnedToken, /* %skip */
-    pub identifier_list: IdentifierList,
-}
-
-///
-/// Type derived for production 19
-///
-/// `ScannerDirectives: '%on' IdentifierList ScannerStateDirectives;`
-///
-#[allow(dead_code)]
-#[derive(Debug, Clone)]
-pub struct ScannerDirectivesPercentOnIdentifierListScannerStateDirectives {
-    pub percent_on: crate::parol_ls_grammar::OwnedToken, /* %on */
-    pub identifier_list: IdentifierList,
-    pub scanner_state_directives: ScannerStateDirectives,
-}
-
-///
 /// Type derived for production 20
 ///
-/// `ScannerDirectives: "%allow_unmatched";`
+/// `ScannerDirectives: LineCommentDecl;`
 ///
 #[allow(dead_code)]
 #[derive(Debug, Clone)]
-pub struct ScannerDirectivesPercentAllowUnderscoreUnmatched {
-    pub percent_allow_underscore_unmatched: crate::parol_ls_grammar::OwnedToken, /* %allow_unmatched */
+pub struct ScannerDirectivesLineCommentDecl {
+    pub line_comment_decl: LineCommentDecl,
 }
 
 ///
 /// Type derived for production 21
 ///
-/// `ScannerStateDirectives: '%enter' Identifier;`
+/// `ScannerDirectives: BlockCommentDecl;`
 ///
 #[allow(dead_code)]
 #[derive(Debug, Clone)]
-pub struct ScannerStateDirectivesPercentEnterIdentifier {
-    pub percent_enter: crate::parol_ls_grammar::OwnedToken, /* %enter */
-    pub identifier: Identifier,
+pub struct ScannerDirectivesBlockCommentDecl {
+    pub block_comment_decl: BlockCommentDecl,
 }
 
 ///
 /// Type derived for production 22
 ///
-/// `ScannerStateDirectives: '%push' Identifier;`
+/// `ScannerDirectives: AutoNewlineOffDecl;`
 ///
 #[allow(dead_code)]
 #[derive(Debug, Clone)]
-pub struct ScannerStateDirectivesPercentPushIdentifier {
-    pub percent_push: crate::parol_ls_grammar::OwnedToken, /* %push */
-    pub identifier: Identifier,
+pub struct ScannerDirectivesAutoNewlineOffDecl {
+    pub auto_newline_off_decl: AutoNewlineOffDecl,
 }
 
 ///
 /// Type derived for production 23
 ///
-/// `ScannerStateDirectives: '%pop';`
+/// `ScannerDirectives: AutoWsOffDecl;`
 ///
 #[allow(dead_code)]
 #[derive(Debug, Clone)]
-pub struct ScannerStateDirectivesPercentPop {
-    pub percent_pop: crate::parol_ls_grammar::OwnedToken, /* %pop */
+pub struct ScannerDirectivesAutoWsOffDecl {
+    pub auto_ws_off_decl: AutoWsOffDecl,
+}
+
+///
+/// Type derived for production 24
+///
+/// `ScannerDirectives: SkipDecl;`
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct ScannerDirectivesSkipDecl {
+    pub skip_decl: SkipDecl,
+}
+
+///
+/// Type derived for production 25
+///
+/// `ScannerDirectives: OnDecl;`
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct ScannerDirectivesOnDecl {
+    pub on_decl: OnDecl,
+}
+
+///
+/// Type derived for production 26
+///
+/// `ScannerDirectives: AllowUnmatchedDecl;`
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct ScannerDirectivesAllowUnmatchedDecl {
+    pub allow_unmatched_decl: AllowUnmatchedDecl,
+}
+
+///
+/// Type derived for production 34
+///
+/// `ScannerStateDirectives: EnterDecl;`
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct ScannerStateDirectivesEnterDecl {
+    pub enter_decl: EnterDecl,
+}
+
+///
+/// Type derived for production 35
+///
+/// `ScannerStateDirectives: PushDecl;`
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct ScannerStateDirectivesPushDecl {
+    pub push_decl: PushDecl,
 }
 
 ///
 /// Type derived for production 36
+///
+/// `ScannerStateDirectives: PopDecl;`
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct ScannerStateDirectivesPopDecl {
+    pub pop_decl: PopDecl,
+}
+
+///
+/// Type derived for production 53
 ///
 /// `Factor: Group;`
 ///
@@ -426,7 +720,7 @@ pub struct FactorGroup {
 }
 
 ///
-/// Type derived for production 37
+/// Type derived for production 54
 ///
 /// `Factor: Repeat;`
 ///
@@ -437,7 +731,7 @@ pub struct FactorRepeat {
 }
 
 ///
-/// Type derived for production 38
+/// Type derived for production 55
 ///
 /// `Factor: Optional;`
 ///
@@ -448,7 +742,7 @@ pub struct FactorOptional {
 }
 
 ///
-/// Type derived for production 39
+/// Type derived for production 56
 ///
 /// `Factor: Symbol;`
 ///
@@ -459,40 +753,40 @@ pub struct FactorSymbol {
 }
 
 ///
-/// Type derived for production 40
+/// Type derived for production 58
 ///
-/// `Symbol: NonTerminal;`
+/// `SymbolKind: NonTerminal;`
 ///
 #[allow(dead_code)]
 #[derive(Debug, Clone)]
-pub struct SymbolNonTerminal {
+pub struct SymbolKindNonTerminal {
     pub non_terminal: NonTerminal,
 }
 
 ///
-/// Type derived for production 41
+/// Type derived for production 59
 ///
-/// `Symbol: SimpleToken;`
+/// `SymbolKind: SimpleToken;`
 ///
 #[allow(dead_code)]
 #[derive(Debug, Clone)]
-pub struct SymbolSimpleToken {
+pub struct SymbolKindSimpleToken {
     pub simple_token: SimpleToken,
 }
 
 ///
-/// Type derived for production 42
+/// Type derived for production 60
 ///
-/// `Symbol: TokenWithStates;`
+/// `SymbolKind: TokenWithStates;`
 ///
 #[allow(dead_code)]
 #[derive(Debug, Clone)]
-pub struct SymbolTokenWithStates {
+pub struct SymbolKindTokenWithStates {
     pub token_with_states: TokenWithStates,
 }
 
 ///
-/// Type derived for production 43
+/// Type derived for production 61
 ///
 /// `TokenLiteral: String;`
 ///
@@ -503,7 +797,7 @@ pub struct TokenLiteralString {
 }
 
 ///
-/// Type derived for production 44
+/// Type derived for production 62
 ///
 /// `TokenLiteral: LiteralString;`
 ///
@@ -514,7 +808,7 @@ pub struct TokenLiteralLiteralString {
 }
 
 ///
-/// Type derived for production 45
+/// Type derived for production 63
 ///
 /// `TokenLiteral: Regex;`
 ///
@@ -525,7 +819,7 @@ pub struct TokenLiteralRegex {
 }
 
 ///
-/// Type derived for production 70
+/// Type derived for production 86
 ///
 /// `ASTControl: CutOperator;`
 ///
@@ -536,7 +830,7 @@ pub struct ASTControlCutOperator {
 }
 
 ///
-/// Type derived for production 71
+/// Type derived for production 87
 ///
 /// `ASTControl: MemberName ASTControlOpt /* Option */;`
 ///
@@ -548,7 +842,7 @@ pub struct ASTControlMemberNameASTControlOpt {
 }
 
 ///
-/// Type derived for production 72
+/// Type derived for production 88
 ///
 /// `ASTControl: UserTypeDeclaration;`
 ///
@@ -559,7 +853,7 @@ pub struct ASTControlUserTypeDeclaration {
 }
 
 ///
-/// Type derived for production 83
+/// Type derived for production 97
 ///
 /// `LookAheadGroup: PositiveLookahead;`
 ///
@@ -570,7 +864,7 @@ pub struct LookAheadGroupPositiveLookahead {
 }
 
 ///
-/// Type derived for production 84
+/// Type derived for production 98
 ///
 /// `LookAheadGroup: NegativeLookahead;`
 ///
@@ -578,6 +872,28 @@ pub struct LookAheadGroupPositiveLookahead {
 #[derive(Debug, Clone)]
 pub struct LookAheadGroupNegativeLookahead {
     pub negative_lookahead: NegativeLookahead,
+}
+
+///
+/// Type derived for production 102
+///
+/// `Comment: LineComment;`
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct CommentLineComment {
+    pub line_comment: LineComment,
+}
+
+///
+/// Type derived for production 103
+///
+/// `Comment: BlockComment;`
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct CommentBlockComment {
+    pub block_comment: BlockComment,
 }
 
 // -------------------------------------------------------------------------------------------------
@@ -606,6 +922,25 @@ pub struct ASTControlOpt {
 }
 
 ///
+/// Type derived for non-terminal AllowUnmatchedDecl
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct AllowUnmatchedDecl {
+    pub allow_unmatched_keyword: AllowUnmatchedKeyword,
+    pub comments: Comments,
+}
+
+///
+/// Type derived for non-terminal AllowUnmatchedKeyword
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct AllowUnmatchedKeyword {
+    pub allow_unmatched_keyword: crate::parol_ls_grammar::OwnedToken, /* %allow_unmatched */
+}
+
+///
 /// Type derived for non-terminal Alternation
 ///
 #[allow(dead_code)]
@@ -621,6 +956,27 @@ pub struct Alternation {
 #[derive(Debug, Clone)]
 pub struct AlternationList {
     pub factor: Factor,
+    pub comments: Comments,
+}
+
+///
+/// Type derived for non-terminal AlternationPart
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct AlternationPart {
+    pub alternation_separator: AlternationSeparator,
+    pub comments: Comments,
+    pub alternation: Alternation,
+}
+
+///
+/// Type derived for non-terminal AlternationSeparator
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct AlternationSeparator {
+    pub alternation_separator: crate::parol_ls_grammar::OwnedToken, /* | */
 }
 
 ///
@@ -639,8 +995,162 @@ pub struct Alternations {
 #[allow(dead_code)]
 #[derive(Debug, Clone)]
 pub struct AlternationsList {
-    pub or: crate::parol_ls_grammar::OwnedToken, /* | */
-    pub alternation: Alternation,
+    pub alternation_part: AlternationPart,
+}
+
+///
+/// Type derived for non-terminal Assign
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct Assign {
+    pub assign: crate::parol_ls_grammar::OwnedToken, /* = */
+}
+
+///
+/// Type derived for non-terminal AtOperator
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct AtOperator {
+    pub at_operator: crate::parol_ls_grammar::OwnedToken, /* @ */
+}
+
+///
+/// Type derived for non-terminal AutoNewlineOffDecl
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct AutoNewlineOffDecl {
+    pub auto_newline_off_keyword: AutoNewlineOffKeyword,
+    pub comments: Comments,
+}
+
+///
+/// Type derived for non-terminal AutoNewlineOffKeyword
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct AutoNewlineOffKeyword {
+    pub auto_newline_off_keyword: crate::parol_ls_grammar::OwnedToken, /* %auto_newline_off */
+}
+
+///
+/// Type derived for non-terminal AutoWsOffDecl
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct AutoWsOffDecl {
+    pub auto_ws_off_keyword: AutoWsOffKeyword,
+    pub comments: Comments,
+}
+
+///
+/// Type derived for non-terminal AutoWsOffKeyword
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct AutoWsOffKeyword {
+    pub auto_ws_off_keyword: crate::parol_ls_grammar::OwnedToken, /* %auto_ws_off */
+}
+
+///
+/// Type derived for non-terminal BlockComment
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct BlockComment {
+    pub block_comment: crate::parol_ls_grammar::OwnedToken, /* \/\*\/?([^\/]|[^*]\/)*\*\/ */
+}
+
+///
+/// Type derived for non-terminal BlockCommentDecl
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct BlockCommentDecl {
+    pub block_comment_keyword: BlockCommentKeyword,
+    pub comments: Comments,
+    pub token_literal: TokenLiteral,
+    pub comments0: Comments,
+    pub token_literal0: TokenLiteral,
+    pub comments1: Comments,
+}
+
+///
+/// Type derived for non-terminal BlockCommentKeyword
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct BlockCommentKeyword {
+    pub block_comment_keyword: crate::parol_ls_grammar::OwnedToken, /* %block_comment */
+}
+
+///
+/// Type derived for non-terminal Colon
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct Colon {
+    pub colon: crate::parol_ls_grammar::OwnedToken, /* : */
+}
+
+///
+/// Type derived for non-terminal Comma
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct Comma {
+    pub comma: crate::parol_ls_grammar::OwnedToken, /* , */
+}
+
+///
+/// Type derived for non-terminal Comment
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub enum Comment {
+    LineComment(CommentLineComment),
+    BlockComment(CommentBlockComment),
+}
+
+///
+/// Type derived for non-terminal CommentDecl
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct CommentDecl {
+    pub comment_keyword: CommentKeyword,
+    pub comments: Comments,
+    pub string: String,
+    pub comments0: Comments,
+}
+
+///
+/// Type derived for non-terminal CommentKeyword
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct CommentKeyword {
+    pub comment_keyword: crate::parol_ls_grammar::OwnedToken, /* %comment */
+}
+
+///
+/// Type derived for non-terminal Comments
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct Comments {
+    pub comments_list: Vec<CommentsList>,
+}
+
+///
+/// Type derived for non-terminal CommentsList
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct CommentsList {
+    pub comment: Comment,
 }
 
 ///
@@ -658,14 +1168,12 @@ pub struct CutOperator {
 #[allow(dead_code)]
 #[derive(Debug, Clone)]
 pub enum Declaration {
-    PercentTitleString(DeclarationPercentTitleString),
-    PercentCommentString(DeclarationPercentCommentString),
-    PercentUserUnderscoreTypeIdentifierEquUserTypeName(
-        DeclarationPercentUserUnderscoreTypeIdentifierEquUserTypeName,
-    ),
-    PercentNtUnderscoreTypeNtNameEquNtType(DeclarationPercentNtUnderscoreTypeNtNameEquNtType),
-    PercentTUnderscoreTypeTType(DeclarationPercentTUnderscoreTypeTType),
-    PercentGrammarUnderscoreTypeLiteralString(DeclarationPercentGrammarUnderscoreTypeLiteralString),
+    TitleDecl(DeclarationTitleDecl),
+    CommentDecl(DeclarationCommentDecl),
+    UserTypeDecl(DeclarationUserTypeDecl),
+    NtTypeDecl(DeclarationNtTypeDecl),
+    TTypeDecl(DeclarationTTypeDecl),
+    GrammarTypeDecl(DeclarationGrammarTypeDecl),
     ScannerDirectives(DeclarationScannerDirectives),
 }
 
@@ -676,6 +1184,27 @@ pub enum Declaration {
 #[derive(Debug, Clone)]
 pub struct DoubleColon {
     pub double_colon: crate::parol_ls_grammar::OwnedToken, /* :: */
+}
+
+///
+/// Type derived for non-terminal EnterDecl
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct EnterDecl {
+    pub enter_keyword: EnterKeyword,
+    pub comments: Comments,
+    pub identifier: Identifier,
+    pub comments0: Comments,
+}
+
+///
+/// Type derived for non-terminal EnterKeyword
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct EnterKeyword {
+    pub enter_keyword: crate::parol_ls_grammar::OwnedToken, /* %enter */
 }
 
 ///
@@ -696,8 +1225,8 @@ pub enum Factor {
 #[allow(dead_code)]
 #[derive(Debug, Clone)]
 pub struct GrammarDefinition {
-    pub percent_percent: crate::parol_ls_grammar::OwnedToken, /* %% */
-    pub production: Production,
+    pub section_separator: SectionSeparator,
+    pub comments: Comments,
     pub grammar_definition_list: Vec<GrammarDefinitionList>,
 }
 
@@ -707,7 +1236,37 @@ pub struct GrammarDefinition {
 #[allow(dead_code)]
 #[derive(Debug, Clone)]
 pub struct GrammarDefinitionList {
+    pub grammar_element: GrammarElement,
+}
+
+///
+/// Type derived for non-terminal GrammarElement
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct GrammarElement {
     pub production: Production,
+}
+
+///
+/// Type derived for non-terminal GrammarTypeDecl
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct GrammarTypeDecl {
+    pub grammar_type_keyword: GrammarTypeKeyword,
+    pub comments: Comments,
+    pub literal_string: LiteralString,
+    pub comments0: Comments,
+}
+
+///
+/// Type derived for non-terminal GrammarTypeKeyword
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct GrammarTypeKeyword {
+    pub grammar_type_keyword: crate::parol_ls_grammar::OwnedToken, /* %grammar_type */
 }
 
 ///
@@ -716,9 +1275,10 @@ pub struct GrammarDefinitionList {
 #[allow(dead_code)]
 #[derive(Debug, Clone)]
 pub struct Group {
-    pub l_paren: crate::parol_ls_grammar::OwnedToken, /* ( */
+    pub l_paren: LParen,
+    pub comments: Comments,
     pub alternations: Alternations,
-    pub r_paren: crate::parol_ls_grammar::OwnedToken, /* ) */
+    pub r_paren: RParen,
 }
 
 ///
@@ -746,8 +1306,75 @@ pub struct IdentifierList {
 #[allow(dead_code)]
 #[derive(Debug, Clone)]
 pub struct IdentifierListList {
-    pub comma: crate::parol_ls_grammar::OwnedToken, /* , */
+    pub comma: Comma,
+    pub comments: Comments,
     pub identifier: Identifier,
+}
+
+///
+/// Type derived for non-terminal LAngle
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct LAngle {
+    pub l_angle: crate::parol_ls_grammar::OwnedToken, /* < */
+}
+
+///
+/// Type derived for non-terminal LBrace
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct LBrace {
+    pub l_brace: crate::parol_ls_grammar::OwnedToken, /* { */
+}
+
+///
+/// Type derived for non-terminal LBracket
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct LBracket {
+    pub l_bracket: crate::parol_ls_grammar::OwnedToken, /* [ */
+}
+
+///
+/// Type derived for non-terminal LParen
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct LParen {
+    pub l_paren: crate::parol_ls_grammar::OwnedToken, /* ( */
+}
+
+///
+/// Type derived for non-terminal LineComment
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct LineComment {
+    pub line_comment: crate::parol_ls_grammar::OwnedToken, /* \/\/.*(\r\n|\r|\n)? */
+}
+
+///
+/// Type derived for non-terminal LineCommentDecl
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct LineCommentDecl {
+    pub line_comment_keyword: LineCommentKeyword,
+    pub comments: Comments,
+    pub token_literal: TokenLiteral,
+    pub comments0: Comments,
+}
+
+///
+/// Type derived for non-terminal LineCommentKeyword
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct LineCommentKeyword {
+    pub line_comment_keyword: crate::parol_ls_grammar::OwnedToken, /* %line_comment */
 }
 
 ///
@@ -817,14 +1444,61 @@ pub struct NonTerminalOpt {
 }
 
 ///
+/// Type derived for non-terminal NtTypeDecl
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct NtTypeDecl {
+    pub nt_type_keyword: NtTypeKeyword,
+    pub comments: Comments,
+    pub nt_name: Identifier,
+    pub comments0: Comments,
+    pub assign: Assign,
+    pub nt_type: UserTypeName,
+    pub comments1: Comments,
+}
+
+///
+/// Type derived for non-terminal NtTypeKeyword
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct NtTypeKeyword {
+    pub nt_type_keyword: crate::parol_ls_grammar::OwnedToken, /* %nt_type */
+}
+
+///
+/// Type derived for non-terminal OnDecl
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct OnDecl {
+    pub on_keyword: OnKeyword,
+    pub comments: Comments,
+    pub identifier_list: IdentifierList,
+    pub comments0: Comments,
+    pub scanner_state_directives: ScannerStateDirectives,
+}
+
+///
+/// Type derived for non-terminal OnKeyword
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct OnKeyword {
+    pub on_keyword: crate::parol_ls_grammar::OwnedToken, /* %on */
+}
+
+///
 /// Type derived for non-terminal Optional
 ///
 #[allow(dead_code)]
 #[derive(Debug, Clone)]
 pub struct Optional {
-    pub l_bracket: crate::parol_ls_grammar::OwnedToken, /* [ */
+    pub l_bracket: LBracket,
+    pub comments: Comments,
     pub alternations: Alternations,
-    pub r_bracket: crate::parol_ls_grammar::OwnedToken, /* ] */
+    pub r_bracket: RBracket,
 }
 
 ///
@@ -833,8 +1507,28 @@ pub struct Optional {
 #[allow(dead_code)]
 #[derive(Debug, Clone)]
 pub struct ParolLs {
+    pub comments: Comments,
     pub prolog: Prolog,
     pub grammar_definition: GrammarDefinition,
+}
+
+///
+/// Type derived for non-terminal PopDecl
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct PopDecl {
+    pub pop_keyword: PopKeyword,
+    pub comments: Comments,
+}
+
+///
+/// Type derived for non-terminal PopKeyword
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct PopKeyword {
+    pub pop_keyword: crate::parol_ls_grammar::OwnedToken, /* %pop */
 }
 
 ///
@@ -854,7 +1548,8 @@ pub struct PositiveLookahead {
 pub struct Production {
     pub production_l_h_s: ProductionLHS,
     pub alternations: Alternations,
-    pub semicolon: crate::parol_ls_grammar::OwnedToken, /* ; */
+    pub semicolon: Semicolon,
+    pub comments: Comments,
 }
 
 ///
@@ -864,7 +1559,9 @@ pub struct Production {
 #[derive(Debug, Clone)]
 pub struct ProductionLHS {
     pub identifier: Identifier,
-    pub colon: crate::parol_ls_grammar::OwnedToken, /* : */
+    pub comments: Comments,
+    pub colon: Colon,
+    pub comments0: Comments,
 }
 
 ///
@@ -875,7 +1572,16 @@ pub struct ProductionLHS {
 pub struct Prolog {
     pub start_declaration: StartDeclaration,
     pub prolog_list: Vec<PrologList>,
-    pub prolog_list0: Vec<PrologList0>,
+}
+
+///
+/// Type derived for non-terminal PrologElement
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub enum PrologElement {
+    Declaration(PrologElementDeclaration),
+    ScannerState(PrologElementScannerState),
 }
 
 ///
@@ -884,16 +1590,64 @@ pub struct Prolog {
 #[allow(dead_code)]
 #[derive(Debug, Clone)]
 pub struct PrologList {
-    pub declaration: Declaration,
+    pub prolog_element: PrologElement,
 }
 
 ///
-/// Type derived for non-terminal PrologList0
+/// Type derived for non-terminal PushDecl
 ///
 #[allow(dead_code)]
 #[derive(Debug, Clone)]
-pub struct PrologList0 {
-    pub scanner_state: ScannerState,
+pub struct PushDecl {
+    pub push_keyword: PushKeyword,
+    pub comments: Comments,
+    pub identifier: Identifier,
+    pub comments0: Comments,
+}
+
+///
+/// Type derived for non-terminal PushKeyword
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct PushKeyword {
+    pub push_keyword: crate::parol_ls_grammar::OwnedToken, /* %push */
+}
+
+///
+/// Type derived for non-terminal RAngle
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct RAngle {
+    pub r_angle: crate::parol_ls_grammar::OwnedToken, /* > */
+}
+
+///
+/// Type derived for non-terminal RBrace
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct RBrace {
+    pub r_brace: crate::parol_ls_grammar::OwnedToken, /* } */
+}
+
+///
+/// Type derived for non-terminal RBracket
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct RBracket {
+    pub r_bracket: crate::parol_ls_grammar::OwnedToken, /* ] */
+}
+
+///
+/// Type derived for non-terminal RParen
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct RParen {
+    pub r_paren: crate::parol_ls_grammar::OwnedToken, /* ) */
 }
 
 ///
@@ -902,7 +1656,7 @@ pub struct PrologList0 {
 #[allow(dead_code)]
 #[derive(Debug, Clone)]
 pub struct Regex {
-    pub regex: crate::parol_ls_grammar::OwnedToken, /* /(\\.|[^\/])*\/ */
+    pub regex: crate::parol_ls_grammar::OwnedToken, /* /(\\.|[^\/\*])(\\.|[^\/])*\/ */
 }
 
 ///
@@ -911,9 +1665,10 @@ pub struct Regex {
 #[allow(dead_code)]
 #[derive(Debug, Clone)]
 pub struct Repeat {
-    pub l_brace: crate::parol_ls_grammar::OwnedToken, /* { */
+    pub l_brace: LBrace,
+    pub comments: Comments,
     pub alternations: Alternations,
-    pub r_brace: crate::parol_ls_grammar::OwnedToken, /* } */
+    pub r_brace: RBrace,
 }
 
 ///
@@ -922,21 +1677,13 @@ pub struct Repeat {
 #[allow(dead_code)]
 #[derive(Debug, Clone)]
 pub enum ScannerDirectives {
-    PercentLineUnderscoreCommentTokenLiteral(
-        ScannerDirectivesPercentLineUnderscoreCommentTokenLiteral,
-    ),
-    PercentBlockUnderscoreCommentTokenLiteralTokenLiteral(
-        ScannerDirectivesPercentBlockUnderscoreCommentTokenLiteralTokenLiteral,
-    ),
-    PercentAutoUnderscoreNewlineUnderscoreOff(
-        ScannerDirectivesPercentAutoUnderscoreNewlineUnderscoreOff,
-    ),
-    PercentAutoUnderscoreWsUnderscoreOff(ScannerDirectivesPercentAutoUnderscoreWsUnderscoreOff),
-    PercentSkipIdentifierList(ScannerDirectivesPercentSkipIdentifierList),
-    PercentOnIdentifierListScannerStateDirectives(
-        ScannerDirectivesPercentOnIdentifierListScannerStateDirectives,
-    ),
-    PercentAllowUnderscoreUnmatched(ScannerDirectivesPercentAllowUnderscoreUnmatched),
+    LineCommentDecl(ScannerDirectivesLineCommentDecl),
+    BlockCommentDecl(ScannerDirectivesBlockCommentDecl),
+    AutoNewlineOffDecl(ScannerDirectivesAutoNewlineOffDecl),
+    AutoWsOffDecl(ScannerDirectivesAutoWsOffDecl),
+    SkipDecl(ScannerDirectivesSkipDecl),
+    OnDecl(ScannerDirectivesOnDecl),
+    AllowUnmatchedDecl(ScannerDirectivesAllowUnmatchedDecl),
 }
 
 ///
@@ -945,11 +1692,15 @@ pub enum ScannerDirectives {
 #[allow(dead_code)]
 #[derive(Debug, Clone)]
 pub struct ScannerState {
-    pub percent_scanner: crate::parol_ls_grammar::OwnedToken, /* %scanner */
+    pub scanner_state_keyword: ScannerStateKeyword,
+    pub comments: Comments,
     pub identifier: Identifier,
-    pub l_brace: crate::parol_ls_grammar::OwnedToken, /* { */
+    pub comments0: Comments,
+    pub l_brace: LBrace,
+    pub comments1: Comments,
     pub scanner_state_list: Vec<ScannerStateList>,
-    pub r_brace: crate::parol_ls_grammar::OwnedToken, /* } */
+    pub r_brace: RBrace,
+    pub comments2: Comments,
 }
 
 ///
@@ -958,9 +1709,27 @@ pub struct ScannerState {
 #[allow(dead_code)]
 #[derive(Debug, Clone)]
 pub enum ScannerStateDirectives {
-    PercentEnterIdentifier(ScannerStateDirectivesPercentEnterIdentifier),
-    PercentPushIdentifier(ScannerStateDirectivesPercentPushIdentifier),
-    PercentPop(ScannerStateDirectivesPercentPop),
+    EnterDecl(ScannerStateDirectivesEnterDecl),
+    PushDecl(ScannerStateDirectivesPushDecl),
+    PopDecl(ScannerStateDirectivesPopDecl),
+}
+
+///
+/// Type derived for non-terminal ScannerStateElement
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct ScannerStateElement {
+    pub scanner_directives: ScannerDirectives,
+}
+
+///
+/// Type derived for non-terminal ScannerStateKeyword
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct ScannerStateKeyword {
+    pub scanner_state_keyword: crate::parol_ls_grammar::OwnedToken, /* %scanner */
 }
 
 ///
@@ -969,7 +1738,25 @@ pub enum ScannerStateDirectives {
 #[allow(dead_code)]
 #[derive(Debug, Clone)]
 pub struct ScannerStateList {
-    pub scanner_directives: ScannerDirectives,
+    pub scanner_state_element: ScannerStateElement,
+}
+
+///
+/// Type derived for non-terminal SectionSeparator
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct SectionSeparator {
+    pub section_separator: crate::parol_ls_grammar::OwnedToken, /* %% */
+}
+
+///
+/// Type derived for non-terminal Semicolon
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct Semicolon {
+    pub semicolon: crate::parol_ls_grammar::OwnedToken, /* ; */
 }
 
 ///
@@ -992,13 +1779,45 @@ pub struct SimpleTokenOpt {
 }
 
 ///
+/// Type derived for non-terminal SkipDecl
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct SkipDecl {
+    pub skip_keyword: SkipKeyword,
+    pub comments: Comments,
+    pub identifier_list: IdentifierList,
+    pub comments0: Comments,
+}
+
+///
+/// Type derived for non-terminal SkipKeyword
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct SkipKeyword {
+    pub skip_keyword: crate::parol_ls_grammar::OwnedToken, /* %skip */
+}
+
+///
 /// Type derived for non-terminal StartDeclaration
 ///
 #[allow(dead_code)]
 #[derive(Debug, Clone)]
 pub struct StartDeclaration {
-    pub percent_start: crate::parol_ls_grammar::OwnedToken, /* %start */
+    pub start_keyword: StartKeyword,
+    pub comments: Comments,
     pub identifier: Identifier,
+    pub comments0: Comments,
+}
+
+///
+/// Type derived for non-terminal StartKeyword
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct StartKeyword {
+    pub start_keyword: crate::parol_ls_grammar::OwnedToken, /* %start */
 }
 
 ///
@@ -1015,10 +1834,61 @@ pub struct String {
 ///
 #[allow(dead_code)]
 #[derive(Debug, Clone)]
-pub enum Symbol {
-    NonTerminal(SymbolNonTerminal),
-    SimpleToken(SymbolSimpleToken),
-    TokenWithStates(SymbolTokenWithStates),
+pub struct Symbol {
+    pub symbol_kind: SymbolKind,
+}
+
+///
+/// Type derived for non-terminal SymbolKind
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub enum SymbolKind {
+    NonTerminal(SymbolKindNonTerminal),
+    SimpleToken(SymbolKindSimpleToken),
+    TokenWithStates(SymbolKindTokenWithStates),
+}
+
+///
+/// Type derived for non-terminal TTypeDecl
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct TTypeDecl {
+    pub t_type_keyword: TTypeKeyword,
+    pub comments: Comments,
+    pub t_type: UserTypeName,
+    pub comments0: Comments,
+}
+
+///
+/// Type derived for non-terminal TTypeKeyword
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct TTypeKeyword {
+    pub t_type_keyword: crate::parol_ls_grammar::OwnedToken, /* %t_type */
+}
+
+///
+/// Type derived for non-terminal TitleDecl
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct TitleDecl {
+    pub title_keyword: TitleKeyword,
+    pub comments: Comments,
+    pub string: String,
+    pub comments0: Comments,
+}
+
+///
+/// Type derived for non-terminal TitleKeyword
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct TitleKeyword {
+    pub title_keyword: crate::parol_ls_grammar::OwnedToken, /* %title */
 }
 
 ///
@@ -1057,9 +1927,11 @@ pub enum TokenLiteral {
 #[allow(dead_code)]
 #[derive(Debug, Clone)]
 pub struct TokenWithStates {
-    pub l_t: crate::parol_ls_grammar::OwnedToken, /* < */
+    pub l_angle: LAngle,
+    pub comments: Comments,
     pub identifier_list: IdentifierList,
-    pub g_t: crate::parol_ls_grammar::OwnedToken, /* > */
+    pub comments0: Comments,
+    pub r_angle: RAngle,
     pub token_expression: TokenExpression,
     pub token_with_states_opt: Option<TokenWithStatesOpt>,
 }
@@ -1074,13 +1946,37 @@ pub struct TokenWithStatesOpt {
 }
 
 ///
+/// Type derived for non-terminal UserTypeDecl
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct UserTypeDecl {
+    pub user_type_keyword: UserTypeKeyword,
+    pub comments: Comments,
+    pub identifier: Identifier,
+    pub comments0: Comments,
+    pub assign: Assign,
+    pub user_type_name: UserTypeName,
+    pub comments1: Comments,
+}
+
+///
 /// Type derived for non-terminal UserTypeDeclaration
 ///
 #[allow(dead_code)]
 #[derive(Debug, Clone)]
 pub struct UserTypeDeclaration {
-    pub colon: crate::parol_ls_grammar::OwnedToken, /* : */
+    pub colon: Colon,
     pub user_type_name: UserTypeName,
+}
+
+///
+/// Type derived for non-terminal UserTypeKeyword
+///
+#[allow(dead_code)]
+#[derive(Debug, Clone)]
+pub struct UserTypeKeyword {
+    pub user_type_keyword: crate::parol_ls_grammar::OwnedToken, /* %user_type */
 }
 
 ///
@@ -1113,20 +2009,52 @@ pub struct UserTypeNameList {
 pub enum ASTType {
     ASTControl(ASTControl),
     ASTControlOpt(Option<ASTControlOpt>),
+    AllowUnmatchedDecl(AllowUnmatchedDecl),
+    AllowUnmatchedKeyword(AllowUnmatchedKeyword),
     Alternation(Alternation),
     AlternationList(Vec<AlternationList>),
+    AlternationPart(AlternationPart),
+    AlternationSeparator(AlternationSeparator),
     Alternations(Alternations),
     AlternationsList(Vec<AlternationsList>),
+    Assign(Assign),
+    AtOperator(AtOperator),
+    AutoNewlineOffDecl(AutoNewlineOffDecl),
+    AutoNewlineOffKeyword(AutoNewlineOffKeyword),
+    AutoWsOffDecl(AutoWsOffDecl),
+    AutoWsOffKeyword(AutoWsOffKeyword),
+    BlockComment(BlockComment),
+    BlockCommentDecl(BlockCommentDecl),
+    BlockCommentKeyword(BlockCommentKeyword),
+    Colon(Colon),
+    Comma(Comma),
+    Comment(Comment),
+    CommentDecl(CommentDecl),
+    CommentKeyword(CommentKeyword),
+    Comments(Comments),
+    CommentsList(Vec<CommentsList>),
     CutOperator(CutOperator),
     Declaration(Declaration),
     DoubleColon(DoubleColon),
+    EnterDecl(EnterDecl),
+    EnterKeyword(EnterKeyword),
     Factor(Factor),
     GrammarDefinition(GrammarDefinition),
     GrammarDefinitionList(Vec<GrammarDefinitionList>),
+    GrammarElement(GrammarElement),
+    GrammarTypeDecl(GrammarTypeDecl),
+    GrammarTypeKeyword(GrammarTypeKeyword),
     Group(Group),
     Identifier(Identifier),
     IdentifierList(IdentifierList),
     IdentifierListList(Vec<IdentifierListList>),
+    LAngle(LAngle),
+    LBrace(LBrace),
+    LBracket(LBracket),
+    LParen(LParen),
+    LineComment(LineComment),
+    LineCommentDecl(LineCommentDecl),
+    LineCommentKeyword(LineCommentKeyword),
     LiteralString(LiteralString),
     LookAhead(LookAhead),
     LookAheadGroup(LookAheadGroup),
@@ -1134,31 +2062,57 @@ pub enum ASTType {
     NegativeLookahead(NegativeLookahead),
     NonTerminal(NonTerminal),
     NonTerminalOpt(Option<NonTerminalOpt>),
+    NtTypeDecl(NtTypeDecl),
+    NtTypeKeyword(NtTypeKeyword),
+    OnDecl(OnDecl),
+    OnKeyword(OnKeyword),
     Optional(Optional),
     ParolLs(ParolLs),
+    PopDecl(PopDecl),
+    PopKeyword(PopKeyword),
     PositiveLookahead(PositiveLookahead),
     Production(Production),
     ProductionLHS(ProductionLHS),
     Prolog(Prolog),
+    PrologElement(PrologElement),
     PrologList(Vec<PrologList>),
-    PrologList0(Vec<PrologList0>),
+    PushDecl(PushDecl),
+    PushKeyword(PushKeyword),
+    RAngle(RAngle),
+    RBrace(RBrace),
+    RBracket(RBracket),
+    RParen(RParen),
     Regex(Regex),
     Repeat(Repeat),
     ScannerDirectives(ScannerDirectives),
     ScannerState(ScannerState),
     ScannerStateDirectives(ScannerStateDirectives),
+    ScannerStateElement(ScannerStateElement),
+    ScannerStateKeyword(ScannerStateKeyword),
     ScannerStateList(Vec<ScannerStateList>),
+    SectionSeparator(SectionSeparator),
+    Semicolon(Semicolon),
     SimpleToken(SimpleToken),
     SimpleTokenOpt(Option<SimpleTokenOpt>),
+    SkipDecl(SkipDecl),
+    SkipKeyword(SkipKeyword),
     StartDeclaration(StartDeclaration),
+    StartKeyword(StartKeyword),
     String(String),
     Symbol(Symbol),
+    SymbolKind(SymbolKind),
+    TTypeDecl(TTypeDecl),
+    TTypeKeyword(TTypeKeyword),
+    TitleDecl(TitleDecl),
+    TitleKeyword(TitleKeyword),
     TokenExpression(TokenExpression),
     TokenExpressionOpt(Option<TokenExpressionOpt>),
     TokenLiteral(TokenLiteral),
     TokenWithStates(TokenWithStates),
     TokenWithStatesOpt(Option<TokenWithStatesOpt>),
+    UserTypeDecl(UserTypeDecl),
     UserTypeDeclaration(UserTypeDeclaration),
+    UserTypeKeyword(UserTypeKeyword),
     UserTypeName(UserTypeName),
     UserTypeNameList(Vec<UserTypeNameList>),
 }
@@ -1229,11 +2183,12 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
 
     /// Semantic action for production 0:
     ///
-    /// `ParolLs: Prolog GrammarDefinition;`
+    /// `ParolLs: Comments Prolog GrammarDefinition;`
     ///
     #[parol_runtime::function_name::named]
     fn parol_ls(
         &mut self,
+        _comments: &ParseTreeType<'t>,
         _prolog: &ParseTreeType<'t>,
         _grammar_definition: &ParseTreeType<'t>,
     ) -> Result<()> {
@@ -1241,7 +2196,9 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         trace!("{}", self.trace_item_stack(context));
         let grammar_definition = pop_item!(self, grammar_definition, GrammarDefinition, context);
         let prolog = pop_item!(self, prolog, Prolog, context);
+        let comments = pop_item!(self, comments, Comments, context);
         let parol_ls_built = ParolLs {
+            comments,
             prolog,
             grammar_definition,
         };
@@ -1253,24 +2210,21 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
 
     /// Semantic action for production 1:
     ///
-    /// `Prolog: StartDeclaration PrologList /* Vec */ PrologList0 /* Vec */;`
+    /// `Prolog: StartDeclaration PrologList /* Vec */;`
     ///
     #[parol_runtime::function_name::named]
     fn prolog(
         &mut self,
         _start_declaration: &ParseTreeType<'t>,
         _prolog_list: &ParseTreeType<'t>,
-        _prolog_list0: &ParseTreeType<'t>,
     ) -> Result<()> {
         let context = function_name!();
         trace!("{}", self.trace_item_stack(context));
-        let prolog_list0 = pop_and_reverse_item!(self, prolog_list0, PrologList0, context);
         let prolog_list = pop_and_reverse_item!(self, prolog_list, PrologList, context);
         let start_declaration = pop_item!(self, start_declaration, StartDeclaration, context);
         let prolog_built = Prolog {
             start_declaration,
             prolog_list,
-            prolog_list0,
         };
         // Calling user action here
         self.user_grammar.prolog(&prolog_built)?;
@@ -1280,60 +2234,26 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
 
     /// Semantic action for production 2:
     ///
-    /// `PrologList0 /* Vec<T>::Push */: ScannerState PrologList0;`
-    ///
-    #[parol_runtime::function_name::named]
-    fn prolog_list0_0(
-        &mut self,
-        _scanner_state: &ParseTreeType<'t>,
-        _prolog_list0: &ParseTreeType<'t>,
-    ) -> Result<()> {
-        let context = function_name!();
-        trace!("{}", self.trace_item_stack(context));
-        let mut prolog_list0 = pop_item!(self, prolog_list0, PrologList0, context);
-        let scanner_state = pop_item!(self, scanner_state, ScannerState, context);
-        let prolog_list0_0_built = PrologList0 { scanner_state };
-        // Add an element to the vector
-        prolog_list0.push(prolog_list0_0_built);
-        self.push(ASTType::PrologList0(prolog_list0), context);
-        Ok(())
-    }
-
-    /// Semantic action for production 3:
-    ///
-    /// `PrologList0 /* Vec<T>::New */: ;`
-    ///
-    #[parol_runtime::function_name::named]
-    fn prolog_list0_1(&mut self) -> Result<()> {
-        let context = function_name!();
-        trace!("{}", self.trace_item_stack(context));
-        let prolog_list0_1_built = Vec::new();
-        self.push(ASTType::PrologList0(prolog_list0_1_built), context);
-        Ok(())
-    }
-
-    /// Semantic action for production 4:
-    ///
-    /// `PrologList /* Vec<T>::Push */: Declaration PrologList;`
+    /// `PrologList /* Vec<T>::Push */: PrologElement PrologList;`
     ///
     #[parol_runtime::function_name::named]
     fn prolog_list_0(
         &mut self,
-        _declaration: &ParseTreeType<'t>,
+        _prolog_element: &ParseTreeType<'t>,
         _prolog_list: &ParseTreeType<'t>,
     ) -> Result<()> {
         let context = function_name!();
         trace!("{}", self.trace_item_stack(context));
         let mut prolog_list = pop_item!(self, prolog_list, PrologList, context);
-        let declaration = pop_item!(self, declaration, Declaration, context);
-        let prolog_list_0_built = PrologList { declaration };
+        let prolog_element = pop_item!(self, prolog_element, PrologElement, context);
+        let prolog_list_0_built = PrologList { prolog_element };
         // Add an element to the vector
         prolog_list.push(prolog_list_0_built);
         self.push(ASTType::PrologList(prolog_list), context);
         Ok(())
     }
 
-    /// Semantic action for production 5:
+    /// Semantic action for production 3:
     ///
     /// `PrologList /* Vec<T>::New */: ;`
     ///
@@ -1346,26 +2266,29 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 6:
+    /// Semantic action for production 4:
     ///
-    /// `StartDeclaration: "%start" Identifier;`
+    /// `StartDeclaration: StartKeyword Comments Identifier Comments;`
     ///
     #[parol_runtime::function_name::named]
     fn start_declaration(
         &mut self,
-        percent_start: &ParseTreeType<'t>,
+        _start_keyword: &ParseTreeType<'t>,
+        _comments: &ParseTreeType<'t>,
         _identifier: &ParseTreeType<'t>,
+        _comments0: &ParseTreeType<'t>,
     ) -> Result<()> {
         let context = function_name!();
         trace!("{}", self.trace_item_stack(context));
-        let percent_start = percent_start
-            .token()?
-            .try_into()
-            .map_err(parol_runtime::ParolError::UserError)?;
+        let comments0 = pop_item!(self, comments0, Comments, context);
         let identifier = pop_item!(self, identifier, Identifier, context);
+        let comments = pop_item!(self, comments, Comments, context);
+        let start_keyword = pop_item!(self, start_keyword, StartKeyword, context);
         let start_declaration_built = StartDeclaration {
-            percent_start,
+            start_keyword,
+            comments,
             identifier,
+            comments0,
         };
         // Calling user action here
         self.user_grammar
@@ -1374,28 +2297,51 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 7:
+    /// Semantic action for production 5:
     ///
-    /// `Declaration: "%title" String;`
+    /// `PrologElement: Declaration;`
     ///
     #[parol_runtime::function_name::named]
-    fn declaration_0(
-        &mut self,
-        percent_title: &ParseTreeType<'t>,
-        _string: &ParseTreeType<'t>,
-    ) -> Result<()> {
+    fn prolog_element_0(&mut self, _declaration: &ParseTreeType<'t>) -> Result<()> {
         let context = function_name!();
         trace!("{}", self.trace_item_stack(context));
-        let percent_title = percent_title
-            .token()?
-            .try_into()
-            .map_err(parol_runtime::ParolError::UserError)?;
-        let string = pop_item!(self, string, String, context);
-        let declaration_0_built = DeclarationPercentTitleString {
-            percent_title,
-            string,
-        };
-        let declaration_0_built = Declaration::PercentTitleString(declaration_0_built);
+        let declaration = pop_item!(self, declaration, Declaration, context);
+        let prolog_element_0_built = PrologElementDeclaration { declaration };
+        let prolog_element_0_built = PrologElement::Declaration(prolog_element_0_built);
+        // Calling user action here
+        self.user_grammar.prolog_element(&prolog_element_0_built)?;
+        self.push(ASTType::PrologElement(prolog_element_0_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 6:
+    ///
+    /// `PrologElement: ScannerState;`
+    ///
+    #[parol_runtime::function_name::named]
+    fn prolog_element_1(&mut self, _scanner_state: &ParseTreeType<'t>) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let scanner_state = pop_item!(self, scanner_state, ScannerState, context);
+        let prolog_element_1_built = PrologElementScannerState { scanner_state };
+        let prolog_element_1_built = PrologElement::ScannerState(prolog_element_1_built);
+        // Calling user action here
+        self.user_grammar.prolog_element(&prolog_element_1_built)?;
+        self.push(ASTType::PrologElement(prolog_element_1_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 7:
+    ///
+    /// `Declaration: TitleDecl;`
+    ///
+    #[parol_runtime::function_name::named]
+    fn declaration_0(&mut self, _title_decl: &ParseTreeType<'t>) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let title_decl = pop_item!(self, title_decl, TitleDecl, context);
+        let declaration_0_built = DeclarationTitleDecl { title_decl };
+        let declaration_0_built = Declaration::TitleDecl(declaration_0_built);
         // Calling user action here
         self.user_grammar.declaration(&declaration_0_built)?;
         self.push(ASTType::Declaration(declaration_0_built), context);
@@ -1404,26 +2350,15 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
 
     /// Semantic action for production 8:
     ///
-    /// `Declaration: "%comment" String;`
+    /// `Declaration: CommentDecl;`
     ///
     #[parol_runtime::function_name::named]
-    fn declaration_1(
-        &mut self,
-        percent_comment: &ParseTreeType<'t>,
-        _string: &ParseTreeType<'t>,
-    ) -> Result<()> {
+    fn declaration_1(&mut self, _comment_decl: &ParseTreeType<'t>) -> Result<()> {
         let context = function_name!();
         trace!("{}", self.trace_item_stack(context));
-        let percent_comment = percent_comment
-            .token()?
-            .try_into()
-            .map_err(parol_runtime::ParolError::UserError)?;
-        let string = pop_item!(self, string, String, context);
-        let declaration_1_built = DeclarationPercentCommentString {
-            percent_comment,
-            string,
-        };
-        let declaration_1_built = Declaration::PercentCommentString(declaration_1_built);
+        let comment_decl = pop_item!(self, comment_decl, CommentDecl, context);
+        let declaration_1_built = DeclarationCommentDecl { comment_decl };
+        let declaration_1_built = Declaration::CommentDecl(declaration_1_built);
         // Calling user action here
         self.user_grammar.declaration(&declaration_1_built)?;
         self.push(ASTType::Declaration(declaration_1_built), context);
@@ -1432,36 +2367,15 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
 
     /// Semantic action for production 9:
     ///
-    /// `Declaration: "%user_type" Identifier "=" UserTypeName;`
+    /// `Declaration: UserTypeDecl;`
     ///
     #[parol_runtime::function_name::named]
-    fn declaration_2(
-        &mut self,
-        percent_user_underscore_type: &ParseTreeType<'t>,
-        _identifier: &ParseTreeType<'t>,
-        equ: &ParseTreeType<'t>,
-        _user_type_name: &ParseTreeType<'t>,
-    ) -> Result<()> {
+    fn declaration_2(&mut self, _user_type_decl: &ParseTreeType<'t>) -> Result<()> {
         let context = function_name!();
         trace!("{}", self.trace_item_stack(context));
-        let percent_user_underscore_type = percent_user_underscore_type
-            .token()?
-            .try_into()
-            .map_err(parol_runtime::ParolError::UserError)?;
-        let equ = equ
-            .token()?
-            .try_into()
-            .map_err(parol_runtime::ParolError::UserError)?;
-        let user_type_name = pop_item!(self, user_type_name, UserTypeName, context);
-        let identifier = pop_item!(self, identifier, Identifier, context);
-        let declaration_2_built = DeclarationPercentUserUnderscoreTypeIdentifierEquUserTypeName {
-            percent_user_underscore_type,
-            identifier,
-            equ,
-            user_type_name,
-        };
-        let declaration_2_built =
-            Declaration::PercentUserUnderscoreTypeIdentifierEquUserTypeName(declaration_2_built);
+        let user_type_decl = pop_item!(self, user_type_decl, UserTypeDecl, context);
+        let declaration_2_built = DeclarationUserTypeDecl { user_type_decl };
+        let declaration_2_built = Declaration::UserTypeDecl(declaration_2_built);
         // Calling user action here
         self.user_grammar.declaration(&declaration_2_built)?;
         self.push(ASTType::Declaration(declaration_2_built), context);
@@ -1470,36 +2384,15 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
 
     /// Semantic action for production 10:
     ///
-    /// `Declaration: "%nt_type" Identifier@nt_name "=" UserTypeName@nt_type;`
+    /// `Declaration: NtTypeDecl;`
     ///
     #[parol_runtime::function_name::named]
-    fn declaration_3(
-        &mut self,
-        percent_nt_underscore_type: &ParseTreeType<'t>,
-        _nt_name: &ParseTreeType<'t>,
-        equ: &ParseTreeType<'t>,
-        _nt_type: &ParseTreeType<'t>,
-    ) -> Result<()> {
+    fn declaration_3(&mut self, _nt_type_decl: &ParseTreeType<'t>) -> Result<()> {
         let context = function_name!();
         trace!("{}", self.trace_item_stack(context));
-        let percent_nt_underscore_type = percent_nt_underscore_type
-            .token()?
-            .try_into()
-            .map_err(parol_runtime::ParolError::UserError)?;
-        let equ = equ
-            .token()?
-            .try_into()
-            .map_err(parol_runtime::ParolError::UserError)?;
-        let nt_type = pop_item!(self, nt_type, UserTypeName, context);
-        let nt_name = pop_item!(self, nt_name, Identifier, context);
-        let declaration_3_built = DeclarationPercentNtUnderscoreTypeNtNameEquNtType {
-            percent_nt_underscore_type,
-            nt_name,
-            equ,
-            nt_type,
-        };
-        let declaration_3_built =
-            Declaration::PercentNtUnderscoreTypeNtNameEquNtType(declaration_3_built);
+        let nt_type_decl = pop_item!(self, nt_type_decl, NtTypeDecl, context);
+        let declaration_3_built = DeclarationNtTypeDecl { nt_type_decl };
+        let declaration_3_built = Declaration::NtTypeDecl(declaration_3_built);
         // Calling user action here
         self.user_grammar.declaration(&declaration_3_built)?;
         self.push(ASTType::Declaration(declaration_3_built), context);
@@ -1508,26 +2401,15 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
 
     /// Semantic action for production 11:
     ///
-    /// `Declaration: "%t_type" UserTypeName@t_type;`
+    /// `Declaration: TTypeDecl;`
     ///
     #[parol_runtime::function_name::named]
-    fn declaration_4(
-        &mut self,
-        percent_t_underscore_type: &ParseTreeType<'t>,
-        _t_type: &ParseTreeType<'t>,
-    ) -> Result<()> {
+    fn declaration_4(&mut self, _t_type_decl: &ParseTreeType<'t>) -> Result<()> {
         let context = function_name!();
         trace!("{}", self.trace_item_stack(context));
-        let percent_t_underscore_type = percent_t_underscore_type
-            .token()?
-            .try_into()
-            .map_err(parol_runtime::ParolError::UserError)?;
-        let t_type = pop_item!(self, t_type, UserTypeName, context);
-        let declaration_4_built = DeclarationPercentTUnderscoreTypeTType {
-            percent_t_underscore_type,
-            t_type,
-        };
-        let declaration_4_built = Declaration::PercentTUnderscoreTypeTType(declaration_4_built);
+        let t_type_decl = pop_item!(self, t_type_decl, TTypeDecl, context);
+        let declaration_4_built = DeclarationTTypeDecl { t_type_decl };
+        let declaration_4_built = Declaration::TTypeDecl(declaration_4_built);
         // Calling user action here
         self.user_grammar.declaration(&declaration_4_built)?;
         self.push(ASTType::Declaration(declaration_4_built), context);
@@ -1536,27 +2418,15 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
 
     /// Semantic action for production 12:
     ///
-    /// `Declaration: '%grammar_type' LiteralString;`
+    /// `Declaration: GrammarTypeDecl;`
     ///
     #[parol_runtime::function_name::named]
-    fn declaration_5(
-        &mut self,
-        percent_grammar_underscore_type: &ParseTreeType<'t>,
-        _literal_string: &ParseTreeType<'t>,
-    ) -> Result<()> {
+    fn declaration_5(&mut self, _grammar_type_decl: &ParseTreeType<'t>) -> Result<()> {
         let context = function_name!();
         trace!("{}", self.trace_item_stack(context));
-        let percent_grammar_underscore_type = percent_grammar_underscore_type
-            .token()?
-            .try_into()
-            .map_err(parol_runtime::ParolError::UserError)?;
-        let literal_string = pop_item!(self, literal_string, LiteralString, context);
-        let declaration_5_built = DeclarationPercentGrammarUnderscoreTypeLiteralString {
-            percent_grammar_underscore_type,
-            literal_string,
-        };
-        let declaration_5_built =
-            Declaration::PercentGrammarUnderscoreTypeLiteralString(declaration_5_built);
+        let grammar_type_decl = pop_item!(self, grammar_type_decl, GrammarTypeDecl, context);
+        let declaration_5_built = DeclarationGrammarTypeDecl { grammar_type_decl };
+        let declaration_5_built = Declaration::GrammarTypeDecl(declaration_5_built);
         // Calling user action here
         self.user_grammar.declaration(&declaration_5_built)?;
         self.push(ASTType::Declaration(declaration_5_built), context);
@@ -1582,28 +2452,216 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
 
     /// Semantic action for production 14:
     ///
-    /// `ScannerDirectives: "%line_comment" TokenLiteral;`
+    /// `TitleDecl: TitleKeyword Comments String Comments;`
     ///
     #[parol_runtime::function_name::named]
-    fn scanner_directives_0(
+    fn title_decl(
         &mut self,
-        percent_line_underscore_comment: &ParseTreeType<'t>,
-        _token_literal: &ParseTreeType<'t>,
+        _title_keyword: &ParseTreeType<'t>,
+        _comments: &ParseTreeType<'t>,
+        _string: &ParseTreeType<'t>,
+        _comments0: &ParseTreeType<'t>,
     ) -> Result<()> {
         let context = function_name!();
         trace!("{}", self.trace_item_stack(context));
-        let percent_line_underscore_comment = percent_line_underscore_comment
-            .token()?
-            .try_into()
-            .map_err(parol_runtime::ParolError::UserError)?;
-        let token_literal = pop_item!(self, token_literal, TokenLiteral, context);
+        let comments0 = pop_item!(self, comments0, Comments, context);
+        let string = pop_item!(self, string, String, context);
+        let comments = pop_item!(self, comments, Comments, context);
+        let title_keyword = pop_item!(self, title_keyword, TitleKeyword, context);
+        let title_decl_built = TitleDecl {
+            title_keyword,
+            comments,
+            string,
+            comments0,
+        };
+        // Calling user action here
+        self.user_grammar.title_decl(&title_decl_built)?;
+        self.push(ASTType::TitleDecl(title_decl_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 15:
+    ///
+    /// `CommentDecl: CommentKeyword Comments String Comments;`
+    ///
+    #[parol_runtime::function_name::named]
+    fn comment_decl(
+        &mut self,
+        _comment_keyword: &ParseTreeType<'t>,
+        _comments: &ParseTreeType<'t>,
+        _string: &ParseTreeType<'t>,
+        _comments0: &ParseTreeType<'t>,
+    ) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let comments0 = pop_item!(self, comments0, Comments, context);
+        let string = pop_item!(self, string, String, context);
+        let comments = pop_item!(self, comments, Comments, context);
+        let comment_keyword = pop_item!(self, comment_keyword, CommentKeyword, context);
+        let comment_decl_built = CommentDecl {
+            comment_keyword,
+            comments,
+            string,
+            comments0,
+        };
+        // Calling user action here
+        self.user_grammar.comment_decl(&comment_decl_built)?;
+        self.push(ASTType::CommentDecl(comment_decl_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 16:
+    ///
+    /// `UserTypeDecl: UserTypeKeyword Comments Identifier Comments Assign UserTypeName Comments;`
+    ///
+    #[parol_runtime::function_name::named]
+    fn user_type_decl(
+        &mut self,
+        _user_type_keyword: &ParseTreeType<'t>,
+        _comments: &ParseTreeType<'t>,
+        _identifier: &ParseTreeType<'t>,
+        _comments0: &ParseTreeType<'t>,
+        _assign: &ParseTreeType<'t>,
+        _user_type_name: &ParseTreeType<'t>,
+        _comments1: &ParseTreeType<'t>,
+    ) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let comments1 = pop_item!(self, comments1, Comments, context);
+        let user_type_name = pop_item!(self, user_type_name, UserTypeName, context);
+        let assign = pop_item!(self, assign, Assign, context);
+        let comments0 = pop_item!(self, comments0, Comments, context);
+        let identifier = pop_item!(self, identifier, Identifier, context);
+        let comments = pop_item!(self, comments, Comments, context);
+        let user_type_keyword = pop_item!(self, user_type_keyword, UserTypeKeyword, context);
+        let user_type_decl_built = UserTypeDecl {
+            user_type_keyword,
+            comments,
+            identifier,
+            comments0,
+            assign,
+            user_type_name,
+            comments1,
+        };
+        // Calling user action here
+        self.user_grammar.user_type_decl(&user_type_decl_built)?;
+        self.push(ASTType::UserTypeDecl(user_type_decl_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 17:
+    ///
+    /// `NtTypeDecl: NtTypeKeyword Comments Identifier@nt_name Comments Assign UserTypeName@nt_type Comments;`
+    ///
+    #[parol_runtime::function_name::named]
+    fn nt_type_decl(
+        &mut self,
+        _nt_type_keyword: &ParseTreeType<'t>,
+        _comments: &ParseTreeType<'t>,
+        _nt_name: &ParseTreeType<'t>,
+        _comments0: &ParseTreeType<'t>,
+        _assign: &ParseTreeType<'t>,
+        _nt_type: &ParseTreeType<'t>,
+        _comments1: &ParseTreeType<'t>,
+    ) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let comments1 = pop_item!(self, comments1, Comments, context);
+        let nt_type = pop_item!(self, nt_type, UserTypeName, context);
+        let assign = pop_item!(self, assign, Assign, context);
+        let comments0 = pop_item!(self, comments0, Comments, context);
+        let nt_name = pop_item!(self, nt_name, Identifier, context);
+        let comments = pop_item!(self, comments, Comments, context);
+        let nt_type_keyword = pop_item!(self, nt_type_keyword, NtTypeKeyword, context);
+        let nt_type_decl_built = NtTypeDecl {
+            nt_type_keyword,
+            comments,
+            nt_name,
+            comments0,
+            assign,
+            nt_type,
+            comments1,
+        };
+        // Calling user action here
+        self.user_grammar.nt_type_decl(&nt_type_decl_built)?;
+        self.push(ASTType::NtTypeDecl(nt_type_decl_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 18:
+    ///
+    /// `TTypeDecl: TTypeKeyword Comments UserTypeName@t_type Comments;`
+    ///
+    #[parol_runtime::function_name::named]
+    fn t_type_decl(
+        &mut self,
+        _t_type_keyword: &ParseTreeType<'t>,
+        _comments: &ParseTreeType<'t>,
+        _t_type: &ParseTreeType<'t>,
+        _comments0: &ParseTreeType<'t>,
+    ) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let comments0 = pop_item!(self, comments0, Comments, context);
+        let t_type = pop_item!(self, t_type, UserTypeName, context);
+        let comments = pop_item!(self, comments, Comments, context);
+        let t_type_keyword = pop_item!(self, t_type_keyword, TTypeKeyword, context);
+        let t_type_decl_built = TTypeDecl {
+            t_type_keyword,
+            comments,
+            t_type,
+            comments0,
+        };
+        // Calling user action here
+        self.user_grammar.t_type_decl(&t_type_decl_built)?;
+        self.push(ASTType::TTypeDecl(t_type_decl_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 19:
+    ///
+    /// `GrammarTypeDecl: GrammarTypeKeyword Comments LiteralString Comments;`
+    ///
+    #[parol_runtime::function_name::named]
+    fn grammar_type_decl(
+        &mut self,
+        _grammar_type_keyword: &ParseTreeType<'t>,
+        _comments: &ParseTreeType<'t>,
+        _literal_string: &ParseTreeType<'t>,
+        _comments0: &ParseTreeType<'t>,
+    ) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let comments0 = pop_item!(self, comments0, Comments, context);
+        let literal_string = pop_item!(self, literal_string, LiteralString, context);
+        let comments = pop_item!(self, comments, Comments, context);
+        let grammar_type_keyword =
+            pop_item!(self, grammar_type_keyword, GrammarTypeKeyword, context);
+        let grammar_type_decl_built = GrammarTypeDecl {
+            grammar_type_keyword,
+            comments,
+            literal_string,
+            comments0,
+        };
+        // Calling user action here
+        self.user_grammar
+            .grammar_type_decl(&grammar_type_decl_built)?;
+        self.push(ASTType::GrammarTypeDecl(grammar_type_decl_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 20:
+    ///
+    /// `ScannerDirectives: LineCommentDecl;`
+    ///
+    #[parol_runtime::function_name::named]
+    fn scanner_directives_0(&mut self, _line_comment_decl: &ParseTreeType<'t>) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let line_comment_decl = pop_item!(self, line_comment_decl, LineCommentDecl, context);
+        let scanner_directives_0_built = ScannerDirectivesLineCommentDecl { line_comment_decl };
         let scanner_directives_0_built =
-            ScannerDirectivesPercentLineUnderscoreCommentTokenLiteral {
-                percent_line_underscore_comment,
-                token_literal,
-            };
-        let scanner_directives_0_built =
-            ScannerDirectives::PercentLineUnderscoreCommentTokenLiteral(scanner_directives_0_built);
+            ScannerDirectives::LineCommentDecl(scanner_directives_0_built);
         // Calling user action here
         self.user_grammar
             .scanner_directives(&scanner_directives_0_built)?;
@@ -1614,35 +2672,18 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 15:
+    /// Semantic action for production 21:
     ///
-    /// `ScannerDirectives: "%block_comment" TokenLiteral TokenLiteral;`
+    /// `ScannerDirectives: BlockCommentDecl;`
     ///
     #[parol_runtime::function_name::named]
-    fn scanner_directives_1(
-        &mut self,
-        percent_block_underscore_comment: &ParseTreeType<'t>,
-        _token_literal: &ParseTreeType<'t>,
-        _token_literal0: &ParseTreeType<'t>,
-    ) -> Result<()> {
+    fn scanner_directives_1(&mut self, _block_comment_decl: &ParseTreeType<'t>) -> Result<()> {
         let context = function_name!();
         trace!("{}", self.trace_item_stack(context));
-        let percent_block_underscore_comment = percent_block_underscore_comment
-            .token()?
-            .try_into()
-            .map_err(parol_runtime::ParolError::UserError)?;
-        let token_literal0 = pop_item!(self, token_literal0, TokenLiteral, context);
-        let token_literal = pop_item!(self, token_literal, TokenLiteral, context);
+        let block_comment_decl = pop_item!(self, block_comment_decl, BlockCommentDecl, context);
+        let scanner_directives_1_built = ScannerDirectivesBlockCommentDecl { block_comment_decl };
         let scanner_directives_1_built =
-            ScannerDirectivesPercentBlockUnderscoreCommentTokenLiteralTokenLiteral {
-                percent_block_underscore_comment,
-                token_literal,
-                token_literal0,
-            };
-        let scanner_directives_1_built =
-            ScannerDirectives::PercentBlockUnderscoreCommentTokenLiteralTokenLiteral(
-                scanner_directives_1_built,
-            );
+            ScannerDirectives::BlockCommentDecl(scanner_directives_1_built);
         // Calling user action here
         self.user_grammar
             .scanner_directives(&scanner_directives_1_built)?;
@@ -1653,30 +2694,21 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 16:
+    /// Semantic action for production 22:
     ///
-    /// `ScannerDirectives: "%auto_newline_off";`
+    /// `ScannerDirectives: AutoNewlineOffDecl;`
     ///
     #[parol_runtime::function_name::named]
-    fn scanner_directives_2(
-        &mut self,
-        percent_auto_underscore_newline_underscore_off: &ParseTreeType<'t>,
-    ) -> Result<()> {
+    fn scanner_directives_2(&mut self, _auto_newline_off_decl: &ParseTreeType<'t>) -> Result<()> {
         let context = function_name!();
         trace!("{}", self.trace_item_stack(context));
-        let percent_auto_underscore_newline_underscore_off =
-            percent_auto_underscore_newline_underscore_off
-                .token()?
-                .try_into()
-                .map_err(parol_runtime::ParolError::UserError)?;
+        let auto_newline_off_decl =
+            pop_item!(self, auto_newline_off_decl, AutoNewlineOffDecl, context);
+        let scanner_directives_2_built = ScannerDirectivesAutoNewlineOffDecl {
+            auto_newline_off_decl,
+        };
         let scanner_directives_2_built =
-            ScannerDirectivesPercentAutoUnderscoreNewlineUnderscoreOff {
-                percent_auto_underscore_newline_underscore_off,
-            };
-        let scanner_directives_2_built =
-            ScannerDirectives::PercentAutoUnderscoreNewlineUnderscoreOff(
-                scanner_directives_2_built,
-            );
+            ScannerDirectives::AutoNewlineOffDecl(scanner_directives_2_built);
         // Calling user action here
         self.user_grammar
             .scanner_directives(&scanner_directives_2_built)?;
@@ -1687,26 +2719,18 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 17:
+    /// Semantic action for production 23:
     ///
-    /// `ScannerDirectives: "%auto_ws_off";`
+    /// `ScannerDirectives: AutoWsOffDecl;`
     ///
     #[parol_runtime::function_name::named]
-    fn scanner_directives_3(
-        &mut self,
-        percent_auto_underscore_ws_underscore_off: &ParseTreeType<'t>,
-    ) -> Result<()> {
+    fn scanner_directives_3(&mut self, _auto_ws_off_decl: &ParseTreeType<'t>) -> Result<()> {
         let context = function_name!();
         trace!("{}", self.trace_item_stack(context));
-        let percent_auto_underscore_ws_underscore_off = percent_auto_underscore_ws_underscore_off
-            .token()?
-            .try_into()
-            .map_err(parol_runtime::ParolError::UserError)?;
-        let scanner_directives_3_built = ScannerDirectivesPercentAutoUnderscoreWsUnderscoreOff {
-            percent_auto_underscore_ws_underscore_off,
-        };
+        let auto_ws_off_decl = pop_item!(self, auto_ws_off_decl, AutoWsOffDecl, context);
+        let scanner_directives_3_built = ScannerDirectivesAutoWsOffDecl { auto_ws_off_decl };
         let scanner_directives_3_built =
-            ScannerDirectives::PercentAutoUnderscoreWsUnderscoreOff(scanner_directives_3_built);
+            ScannerDirectives::AutoWsOffDecl(scanner_directives_3_built);
         // Calling user action here
         self.user_grammar
             .scanner_directives(&scanner_directives_3_built)?;
@@ -1717,29 +2741,17 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 18:
+    /// Semantic action for production 24:
     ///
-    /// `ScannerDirectives: '%skip' IdentifierList;`
+    /// `ScannerDirectives: SkipDecl;`
     ///
     #[parol_runtime::function_name::named]
-    fn scanner_directives_4(
-        &mut self,
-        percent_skip: &ParseTreeType<'t>,
-        _identifier_list: &ParseTreeType<'t>,
-    ) -> Result<()> {
+    fn scanner_directives_4(&mut self, _skip_decl: &ParseTreeType<'t>) -> Result<()> {
         let context = function_name!();
         trace!("{}", self.trace_item_stack(context));
-        let percent_skip = percent_skip
-            .token()?
-            .try_into()
-            .map_err(parol_runtime::ParolError::UserError)?;
-        let identifier_list = pop_item!(self, identifier_list, IdentifierList, context);
-        let scanner_directives_4_built = ScannerDirectivesPercentSkipIdentifierList {
-            percent_skip,
-            identifier_list,
-        };
-        let scanner_directives_4_built =
-            ScannerDirectives::PercentSkipIdentifierList(scanner_directives_4_built);
+        let skip_decl = pop_item!(self, skip_decl, SkipDecl, context);
+        let scanner_directives_4_built = ScannerDirectivesSkipDecl { skip_decl };
+        let scanner_directives_4_built = ScannerDirectives::SkipDecl(scanner_directives_4_built);
         // Calling user action here
         self.user_grammar
             .scanner_directives(&scanner_directives_4_built)?;
@@ -1750,40 +2762,17 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 19:
+    /// Semantic action for production 25:
     ///
-    /// `ScannerDirectives: '%on' IdentifierList ScannerStateDirectives;`
+    /// `ScannerDirectives: OnDecl;`
     ///
     #[parol_runtime::function_name::named]
-    fn scanner_directives_5(
-        &mut self,
-        percent_on: &ParseTreeType<'t>,
-        _identifier_list: &ParseTreeType<'t>,
-        _scanner_state_directives: &ParseTreeType<'t>,
-    ) -> Result<()> {
+    fn scanner_directives_5(&mut self, _on_decl: &ParseTreeType<'t>) -> Result<()> {
         let context = function_name!();
         trace!("{}", self.trace_item_stack(context));
-        let percent_on = percent_on
-            .token()?
-            .try_into()
-            .map_err(parol_runtime::ParolError::UserError)?;
-        let scanner_state_directives = pop_item!(
-            self,
-            scanner_state_directives,
-            ScannerStateDirectives,
-            context
-        );
-        let identifier_list = pop_item!(self, identifier_list, IdentifierList, context);
-        let scanner_directives_5_built =
-            ScannerDirectivesPercentOnIdentifierListScannerStateDirectives {
-                percent_on,
-                identifier_list,
-                scanner_state_directives,
-            };
-        let scanner_directives_5_built =
-            ScannerDirectives::PercentOnIdentifierListScannerStateDirectives(
-                scanner_directives_5_built,
-            );
+        let on_decl = pop_item!(self, on_decl, OnDecl, context);
+        let scanner_directives_5_built = ScannerDirectivesOnDecl { on_decl };
+        let scanner_directives_5_built = ScannerDirectives::OnDecl(scanner_directives_5_built);
         // Calling user action here
         self.user_grammar
             .scanner_directives(&scanner_directives_5_built)?;
@@ -1794,26 +2783,21 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 20:
+    /// Semantic action for production 26:
     ///
-    /// `ScannerDirectives: "%allow_unmatched";`
+    /// `ScannerDirectives: AllowUnmatchedDecl;`
     ///
     #[parol_runtime::function_name::named]
-    fn scanner_directives_6(
-        &mut self,
-        percent_allow_underscore_unmatched: &ParseTreeType<'t>,
-    ) -> Result<()> {
+    fn scanner_directives_6(&mut self, _allow_unmatched_decl: &ParseTreeType<'t>) -> Result<()> {
         let context = function_name!();
         trace!("{}", self.trace_item_stack(context));
-        let percent_allow_underscore_unmatched = percent_allow_underscore_unmatched
-            .token()?
-            .try_into()
-            .map_err(parol_runtime::ParolError::UserError)?;
-        let scanner_directives_6_built = ScannerDirectivesPercentAllowUnderscoreUnmatched {
-            percent_allow_underscore_unmatched,
+        let allow_unmatched_decl =
+            pop_item!(self, allow_unmatched_decl, AllowUnmatchedDecl, context);
+        let scanner_directives_6_built = ScannerDirectivesAllowUnmatchedDecl {
+            allow_unmatched_decl,
         };
         let scanner_directives_6_built =
-            ScannerDirectives::PercentAllowUnderscoreUnmatched(scanner_directives_6_built);
+            ScannerDirectives::AllowUnmatchedDecl(scanner_directives_6_built);
         // Calling user action here
         self.user_grammar
             .scanner_directives(&scanner_directives_6_built)?;
@@ -1824,29 +2808,247 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 21:
+    /// Semantic action for production 27:
     ///
-    /// `ScannerStateDirectives: '%enter' Identifier;`
+    /// `LineCommentDecl: LineCommentKeyword Comments TokenLiteral Comments;`
     ///
     #[parol_runtime::function_name::named]
-    fn scanner_state_directives_0(
+    fn line_comment_decl(
         &mut self,
-        percent_enter: &ParseTreeType<'t>,
-        _identifier: &ParseTreeType<'t>,
+        _line_comment_keyword: &ParseTreeType<'t>,
+        _comments: &ParseTreeType<'t>,
+        _token_literal: &ParseTreeType<'t>,
+        _comments0: &ParseTreeType<'t>,
     ) -> Result<()> {
         let context = function_name!();
         trace!("{}", self.trace_item_stack(context));
-        let percent_enter = percent_enter
-            .token()?
-            .try_into()
-            .map_err(parol_runtime::ParolError::UserError)?;
-        let identifier = pop_item!(self, identifier, Identifier, context);
-        let scanner_state_directives_0_built = ScannerStateDirectivesPercentEnterIdentifier {
-            percent_enter,
-            identifier,
+        let comments0 = pop_item!(self, comments0, Comments, context);
+        let token_literal = pop_item!(self, token_literal, TokenLiteral, context);
+        let comments = pop_item!(self, comments, Comments, context);
+        let line_comment_keyword =
+            pop_item!(self, line_comment_keyword, LineCommentKeyword, context);
+        let line_comment_decl_built = LineCommentDecl {
+            line_comment_keyword,
+            comments,
+            token_literal,
+            comments0,
         };
+        // Calling user action here
+        self.user_grammar
+            .line_comment_decl(&line_comment_decl_built)?;
+        self.push(ASTType::LineCommentDecl(line_comment_decl_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 28:
+    ///
+    /// `BlockCommentDecl: BlockCommentKeyword Comments TokenLiteral Comments TokenLiteral Comments;`
+    ///
+    #[parol_runtime::function_name::named]
+    fn block_comment_decl(
+        &mut self,
+        _block_comment_keyword: &ParseTreeType<'t>,
+        _comments: &ParseTreeType<'t>,
+        _token_literal: &ParseTreeType<'t>,
+        _comments0: &ParseTreeType<'t>,
+        _token_literal0: &ParseTreeType<'t>,
+        _comments1: &ParseTreeType<'t>,
+    ) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let comments1 = pop_item!(self, comments1, Comments, context);
+        let token_literal0 = pop_item!(self, token_literal0, TokenLiteral, context);
+        let comments0 = pop_item!(self, comments0, Comments, context);
+        let token_literal = pop_item!(self, token_literal, TokenLiteral, context);
+        let comments = pop_item!(self, comments, Comments, context);
+        let block_comment_keyword =
+            pop_item!(self, block_comment_keyword, BlockCommentKeyword, context);
+        let block_comment_decl_built = BlockCommentDecl {
+            block_comment_keyword,
+            comments,
+            token_literal,
+            comments0,
+            token_literal0,
+            comments1,
+        };
+        // Calling user action here
+        self.user_grammar
+            .block_comment_decl(&block_comment_decl_built)?;
+        self.push(ASTType::BlockCommentDecl(block_comment_decl_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 29:
+    ///
+    /// `AutoNewlineOffDecl: AutoNewlineOffKeyword Comments;`
+    ///
+    #[parol_runtime::function_name::named]
+    fn auto_newline_off_decl(
+        &mut self,
+        _auto_newline_off_keyword: &ParseTreeType<'t>,
+        _comments: &ParseTreeType<'t>,
+    ) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let comments = pop_item!(self, comments, Comments, context);
+        let auto_newline_off_keyword = pop_item!(
+            self,
+            auto_newline_off_keyword,
+            AutoNewlineOffKeyword,
+            context
+        );
+        let auto_newline_off_decl_built = AutoNewlineOffDecl {
+            auto_newline_off_keyword,
+            comments,
+        };
+        // Calling user action here
+        self.user_grammar
+            .auto_newline_off_decl(&auto_newline_off_decl_built)?;
+        self.push(
+            ASTType::AutoNewlineOffDecl(auto_newline_off_decl_built),
+            context,
+        );
+        Ok(())
+    }
+
+    /// Semantic action for production 30:
+    ///
+    /// `AutoWsOffDecl: AutoWsOffKeyword Comments;`
+    ///
+    #[parol_runtime::function_name::named]
+    fn auto_ws_off_decl(
+        &mut self,
+        _auto_ws_off_keyword: &ParseTreeType<'t>,
+        _comments: &ParseTreeType<'t>,
+    ) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let comments = pop_item!(self, comments, Comments, context);
+        let auto_ws_off_keyword = pop_item!(self, auto_ws_off_keyword, AutoWsOffKeyword, context);
+        let auto_ws_off_decl_built = AutoWsOffDecl {
+            auto_ws_off_keyword,
+            comments,
+        };
+        // Calling user action here
+        self.user_grammar
+            .auto_ws_off_decl(&auto_ws_off_decl_built)?;
+        self.push(ASTType::AutoWsOffDecl(auto_ws_off_decl_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 31:
+    ///
+    /// `SkipDecl: SkipKeyword Comments IdentifierList Comments;`
+    ///
+    #[parol_runtime::function_name::named]
+    fn skip_decl(
+        &mut self,
+        _skip_keyword: &ParseTreeType<'t>,
+        _comments: &ParseTreeType<'t>,
+        _identifier_list: &ParseTreeType<'t>,
+        _comments0: &ParseTreeType<'t>,
+    ) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let comments0 = pop_item!(self, comments0, Comments, context);
+        let identifier_list = pop_item!(self, identifier_list, IdentifierList, context);
+        let comments = pop_item!(self, comments, Comments, context);
+        let skip_keyword = pop_item!(self, skip_keyword, SkipKeyword, context);
+        let skip_decl_built = SkipDecl {
+            skip_keyword,
+            comments,
+            identifier_list,
+            comments0,
+        };
+        // Calling user action here
+        self.user_grammar.skip_decl(&skip_decl_built)?;
+        self.push(ASTType::SkipDecl(skip_decl_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 32:
+    ///
+    /// `OnDecl: OnKeyword Comments IdentifierList Comments ScannerStateDirectives;`
+    ///
+    #[parol_runtime::function_name::named]
+    fn on_decl(
+        &mut self,
+        _on_keyword: &ParseTreeType<'t>,
+        _comments: &ParseTreeType<'t>,
+        _identifier_list: &ParseTreeType<'t>,
+        _comments0: &ParseTreeType<'t>,
+        _scanner_state_directives: &ParseTreeType<'t>,
+    ) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let scanner_state_directives = pop_item!(
+            self,
+            scanner_state_directives,
+            ScannerStateDirectives,
+            context
+        );
+        let comments0 = pop_item!(self, comments0, Comments, context);
+        let identifier_list = pop_item!(self, identifier_list, IdentifierList, context);
+        let comments = pop_item!(self, comments, Comments, context);
+        let on_keyword = pop_item!(self, on_keyword, OnKeyword, context);
+        let on_decl_built = OnDecl {
+            on_keyword,
+            comments,
+            identifier_list,
+            comments0,
+            scanner_state_directives,
+        };
+        // Calling user action here
+        self.user_grammar.on_decl(&on_decl_built)?;
+        self.push(ASTType::OnDecl(on_decl_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 33:
+    ///
+    /// `AllowUnmatchedDecl: AllowUnmatchedKeyword Comments;`
+    ///
+    #[parol_runtime::function_name::named]
+    fn allow_unmatched_decl(
+        &mut self,
+        _allow_unmatched_keyword: &ParseTreeType<'t>,
+        _comments: &ParseTreeType<'t>,
+    ) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let comments = pop_item!(self, comments, Comments, context);
+        let allow_unmatched_keyword = pop_item!(
+            self,
+            allow_unmatched_keyword,
+            AllowUnmatchedKeyword,
+            context
+        );
+        let allow_unmatched_decl_built = AllowUnmatchedDecl {
+            allow_unmatched_keyword,
+            comments,
+        };
+        // Calling user action here
+        self.user_grammar
+            .allow_unmatched_decl(&allow_unmatched_decl_built)?;
+        self.push(
+            ASTType::AllowUnmatchedDecl(allow_unmatched_decl_built),
+            context,
+        );
+        Ok(())
+    }
+
+    /// Semantic action for production 34:
+    ///
+    /// `ScannerStateDirectives: EnterDecl;`
+    ///
+    #[parol_runtime::function_name::named]
+    fn scanner_state_directives_0(&mut self, _enter_decl: &ParseTreeType<'t>) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let enter_decl = pop_item!(self, enter_decl, EnterDecl, context);
+        let scanner_state_directives_0_built = ScannerStateDirectivesEnterDecl { enter_decl };
         let scanner_state_directives_0_built =
-            ScannerStateDirectives::PercentEnterIdentifier(scanner_state_directives_0_built);
+            ScannerStateDirectives::EnterDecl(scanner_state_directives_0_built);
         // Calling user action here
         self.user_grammar
             .scanner_state_directives(&scanner_state_directives_0_built)?;
@@ -1857,29 +3059,18 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 22:
+    /// Semantic action for production 35:
     ///
-    /// `ScannerStateDirectives: '%push' Identifier;`
+    /// `ScannerStateDirectives: PushDecl;`
     ///
     #[parol_runtime::function_name::named]
-    fn scanner_state_directives_1(
-        &mut self,
-        percent_push: &ParseTreeType<'t>,
-        _identifier: &ParseTreeType<'t>,
-    ) -> Result<()> {
+    fn scanner_state_directives_1(&mut self, _push_decl: &ParseTreeType<'t>) -> Result<()> {
         let context = function_name!();
         trace!("{}", self.trace_item_stack(context));
-        let percent_push = percent_push
-            .token()?
-            .try_into()
-            .map_err(parol_runtime::ParolError::UserError)?;
-        let identifier = pop_item!(self, identifier, Identifier, context);
-        let scanner_state_directives_1_built = ScannerStateDirectivesPercentPushIdentifier {
-            percent_push,
-            identifier,
-        };
+        let push_decl = pop_item!(self, push_decl, PushDecl, context);
+        let scanner_state_directives_1_built = ScannerStateDirectivesPushDecl { push_decl };
         let scanner_state_directives_1_built =
-            ScannerStateDirectives::PercentPushIdentifier(scanner_state_directives_1_built);
+            ScannerStateDirectives::PushDecl(scanner_state_directives_1_built);
         // Calling user action here
         self.user_grammar
             .scanner_state_directives(&scanner_state_directives_1_built)?;
@@ -1890,21 +3081,18 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 23:
+    /// Semantic action for production 36:
     ///
-    /// `ScannerStateDirectives: '%pop';`
+    /// `ScannerStateDirectives: PopDecl;`
     ///
     #[parol_runtime::function_name::named]
-    fn scanner_state_directives_2(&mut self, percent_pop: &ParseTreeType<'t>) -> Result<()> {
+    fn scanner_state_directives_2(&mut self, _pop_decl: &ParseTreeType<'t>) -> Result<()> {
         let context = function_name!();
         trace!("{}", self.trace_item_stack(context));
-        let percent_pop = percent_pop
-            .token()?
-            .try_into()
-            .map_err(parol_runtime::ParolError::UserError)?;
-        let scanner_state_directives_2_built = ScannerStateDirectivesPercentPop { percent_pop };
+        let pop_decl = pop_item!(self, pop_decl, PopDecl, context);
+        let scanner_state_directives_2_built = ScannerStateDirectivesPopDecl { pop_decl };
         let scanner_state_directives_2_built =
-            ScannerStateDirectives::PercentPop(scanner_state_directives_2_built);
+            ScannerStateDirectives::PopDecl(scanner_state_directives_2_built);
         // Calling user action here
         self.user_grammar
             .scanner_state_directives(&scanner_state_directives_2_built)?;
@@ -1915,33 +3103,114 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 24:
+    /// Semantic action for production 37:
     ///
-    /// `GrammarDefinition: "%%" Production GrammarDefinitionList /* Vec */;`
+    /// `EnterDecl: EnterKeyword Comments Identifier Comments;`
+    ///
+    #[parol_runtime::function_name::named]
+    fn enter_decl(
+        &mut self,
+        _enter_keyword: &ParseTreeType<'t>,
+        _comments: &ParseTreeType<'t>,
+        _identifier: &ParseTreeType<'t>,
+        _comments0: &ParseTreeType<'t>,
+    ) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let comments0 = pop_item!(self, comments0, Comments, context);
+        let identifier = pop_item!(self, identifier, Identifier, context);
+        let comments = pop_item!(self, comments, Comments, context);
+        let enter_keyword = pop_item!(self, enter_keyword, EnterKeyword, context);
+        let enter_decl_built = EnterDecl {
+            enter_keyword,
+            comments,
+            identifier,
+            comments0,
+        };
+        // Calling user action here
+        self.user_grammar.enter_decl(&enter_decl_built)?;
+        self.push(ASTType::EnterDecl(enter_decl_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 38:
+    ///
+    /// `PushDecl: PushKeyword Comments Identifier Comments;`
+    ///
+    #[parol_runtime::function_name::named]
+    fn push_decl(
+        &mut self,
+        _push_keyword: &ParseTreeType<'t>,
+        _comments: &ParseTreeType<'t>,
+        _identifier: &ParseTreeType<'t>,
+        _comments0: &ParseTreeType<'t>,
+    ) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let comments0 = pop_item!(self, comments0, Comments, context);
+        let identifier = pop_item!(self, identifier, Identifier, context);
+        let comments = pop_item!(self, comments, Comments, context);
+        let push_keyword = pop_item!(self, push_keyword, PushKeyword, context);
+        let push_decl_built = PushDecl {
+            push_keyword,
+            comments,
+            identifier,
+            comments0,
+        };
+        // Calling user action here
+        self.user_grammar.push_decl(&push_decl_built)?;
+        self.push(ASTType::PushDecl(push_decl_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 39:
+    ///
+    /// `PopDecl: PopKeyword Comments;`
+    ///
+    #[parol_runtime::function_name::named]
+    fn pop_decl(
+        &mut self,
+        _pop_keyword: &ParseTreeType<'t>,
+        _comments: &ParseTreeType<'t>,
+    ) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let comments = pop_item!(self, comments, Comments, context);
+        let pop_keyword = pop_item!(self, pop_keyword, PopKeyword, context);
+        let pop_decl_built = PopDecl {
+            pop_keyword,
+            comments,
+        };
+        // Calling user action here
+        self.user_grammar.pop_decl(&pop_decl_built)?;
+        self.push(ASTType::PopDecl(pop_decl_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 40:
+    ///
+    /// `GrammarDefinition: SectionSeparator Comments GrammarDefinitionList /* Vec */;`
     ///
     #[parol_runtime::function_name::named]
     fn grammar_definition(
         &mut self,
-        percent_percent: &ParseTreeType<'t>,
-        _production: &ParseTreeType<'t>,
+        _section_separator: &ParseTreeType<'t>,
+        _comments: &ParseTreeType<'t>,
         _grammar_definition_list: &ParseTreeType<'t>,
     ) -> Result<()> {
         let context = function_name!();
         trace!("{}", self.trace_item_stack(context));
-        let percent_percent = percent_percent
-            .token()?
-            .try_into()
-            .map_err(parol_runtime::ParolError::UserError)?;
         let grammar_definition_list = pop_and_reverse_item!(
             self,
             grammar_definition_list,
             GrammarDefinitionList,
             context
         );
-        let production = pop_item!(self, production, Production, context);
+        let comments = pop_item!(self, comments, Comments, context);
+        let section_separator = pop_item!(self, section_separator, SectionSeparator, context);
         let grammar_definition_built = GrammarDefinition {
-            percent_percent,
-            production,
+            section_separator,
+            comments,
             grammar_definition_list,
         };
         // Calling user action here
@@ -1954,14 +3223,14 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 25:
+    /// Semantic action for production 41:
     ///
-    /// `GrammarDefinitionList /* Vec<T>::Push */: Production GrammarDefinitionList;`
+    /// `GrammarDefinitionList /* Vec<T>::Push */: GrammarElement GrammarDefinitionList;`
     ///
     #[parol_runtime::function_name::named]
     fn grammar_definition_list_0(
         &mut self,
-        _production: &ParseTreeType<'t>,
+        _grammar_element: &ParseTreeType<'t>,
         _grammar_definition_list: &ParseTreeType<'t>,
     ) -> Result<()> {
         let context = function_name!();
@@ -1972,8 +3241,8 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
             GrammarDefinitionList,
             context
         );
-        let production = pop_item!(self, production, Production, context);
-        let grammar_definition_list_0_built = GrammarDefinitionList { production };
+        let grammar_element = pop_item!(self, grammar_element, GrammarElement, context);
+        let grammar_definition_list_0_built = GrammarDefinitionList { grammar_element };
         // Add an element to the vector
         grammar_definition_list.push(grammar_definition_list_0_built);
         self.push(
@@ -1983,7 +3252,7 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 26:
+    /// Semantic action for production 42:
     ///
     /// `GrammarDefinitionList /* Vec<T>::New */: ;`
     ///
@@ -1999,43 +3268,46 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 27:
+    /// Semantic action for production 43:
     ///
-    /// `DoubleColon: "::";`
+    /// `GrammarElement: Production;`
     ///
     #[parol_runtime::function_name::named]
-    fn double_colon(&mut self, double_colon: &ParseTreeType<'t>) -> Result<()> {
+    fn grammar_element(&mut self, _production: &ParseTreeType<'t>) -> Result<()> {
         let context = function_name!();
         trace!("{}", self.trace_item_stack(context));
-        let double_colon = double_colon
-            .token()?
-            .try_into()
-            .map_err(parol_runtime::ParolError::UserError)?;
-        let double_colon_built = DoubleColon { double_colon };
+        let production = pop_item!(self, production, Production, context);
+        let grammar_element_built = GrammarElement { production };
         // Calling user action here
-        self.user_grammar.double_colon(&double_colon_built)?;
-        self.push(ASTType::DoubleColon(double_colon_built), context);
+        self.user_grammar.grammar_element(&grammar_element_built)?;
+        self.push(ASTType::GrammarElement(grammar_element_built), context);
         Ok(())
     }
 
-    /// Semantic action for production 28:
+    /// Semantic action for production 44:
     ///
-    /// `ProductionLHS: Identifier ":";`
+    /// `ProductionLHS: Identifier Comments Colon Comments;`
     ///
     #[parol_runtime::function_name::named]
     fn production_l_h_s(
         &mut self,
         _identifier: &ParseTreeType<'t>,
-        colon: &ParseTreeType<'t>,
+        _comments: &ParseTreeType<'t>,
+        _colon: &ParseTreeType<'t>,
+        _comments0: &ParseTreeType<'t>,
     ) -> Result<()> {
         let context = function_name!();
         trace!("{}", self.trace_item_stack(context));
-        let colon = colon
-            .token()?
-            .try_into()
-            .map_err(parol_runtime::ParolError::UserError)?;
+        let comments0 = pop_item!(self, comments0, Comments, context);
+        let colon = pop_item!(self, colon, Colon, context);
+        let comments = pop_item!(self, comments, Comments, context);
         let identifier = pop_item!(self, identifier, Identifier, context);
-        let production_l_h_s_built = ProductionLHS { identifier, colon };
+        let production_l_h_s_built = ProductionLHS {
+            identifier,
+            comments,
+            colon,
+            comments0,
+        };
         // Calling user action here
         self.user_grammar
             .production_l_h_s(&production_l_h_s_built)?;
@@ -2043,29 +3315,29 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 29:
+    /// Semantic action for production 45:
     ///
-    /// `Production: ProductionLHS Alternations ";";`
+    /// `Production: ProductionLHS Alternations Semicolon Comments;`
     ///
     #[parol_runtime::function_name::named]
     fn production(
         &mut self,
         _production_l_h_s: &ParseTreeType<'t>,
         _alternations: &ParseTreeType<'t>,
-        semicolon: &ParseTreeType<'t>,
+        _semicolon: &ParseTreeType<'t>,
+        _comments: &ParseTreeType<'t>,
     ) -> Result<()> {
         let context = function_name!();
         trace!("{}", self.trace_item_stack(context));
-        let semicolon = semicolon
-            .token()?
-            .try_into()
-            .map_err(parol_runtime::ParolError::UserError)?;
+        let comments = pop_item!(self, comments, Comments, context);
+        let semicolon = pop_item!(self, semicolon, Semicolon, context);
         let alternations = pop_item!(self, alternations, Alternations, context);
         let production_l_h_s = pop_item!(self, production_l_h_s, ProductionLHS, context);
         let production_built = Production {
             production_l_h_s,
             alternations,
             semicolon,
+            comments,
         };
         // Calling user action here
         self.user_grammar.production(&production_built)?;
@@ -2073,7 +3345,7 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 30:
+    /// Semantic action for production 46:
     ///
     /// `Alternations: Alternation AlternationsList /* Vec */;`
     ///
@@ -2098,33 +3370,28 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 31:
+    /// Semantic action for production 47:
     ///
-    /// `AlternationsList /* Vec<T>::Push */: '|' Alternation AlternationsList;`
+    /// `AlternationsList /* Vec<T>::Push */: AlternationPart AlternationsList;`
     ///
     #[parol_runtime::function_name::named]
     fn alternations_list_0(
         &mut self,
-        or: &ParseTreeType<'t>,
-        _alternation: &ParseTreeType<'t>,
+        _alternation_part: &ParseTreeType<'t>,
         _alternations_list: &ParseTreeType<'t>,
     ) -> Result<()> {
         let context = function_name!();
         trace!("{}", self.trace_item_stack(context));
-        let or = or
-            .token()?
-            .try_into()
-            .map_err(parol_runtime::ParolError::UserError)?;
         let mut alternations_list = pop_item!(self, alternations_list, AlternationsList, context);
-        let alternation = pop_item!(self, alternation, Alternation, context);
-        let alternations_list_0_built = AlternationsList { alternation, or };
+        let alternation_part = pop_item!(self, alternation_part, AlternationPart, context);
+        let alternations_list_0_built = AlternationsList { alternation_part };
         // Add an element to the vector
         alternations_list.push(alternations_list_0_built);
         self.push(ASTType::AlternationsList(alternations_list), context);
         Ok(())
     }
 
-    /// Semantic action for production 32:
+    /// Semantic action for production 48:
     ///
     /// `AlternationsList /* Vec<T>::New */: ;`
     ///
@@ -2140,7 +3407,36 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 33:
+    /// Semantic action for production 49:
+    ///
+    /// `AlternationPart: AlternationSeparator Comments Alternation;`
+    ///
+    #[parol_runtime::function_name::named]
+    fn alternation_part(
+        &mut self,
+        _alternation_separator: &ParseTreeType<'t>,
+        _comments: &ParseTreeType<'t>,
+        _alternation: &ParseTreeType<'t>,
+    ) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let alternation = pop_item!(self, alternation, Alternation, context);
+        let comments = pop_item!(self, comments, Comments, context);
+        let alternation_separator =
+            pop_item!(self, alternation_separator, AlternationSeparator, context);
+        let alternation_part_built = AlternationPart {
+            alternation_separator,
+            comments,
+            alternation,
+        };
+        // Calling user action here
+        self.user_grammar
+            .alternation_part(&alternation_part_built)?;
+        self.push(ASTType::AlternationPart(alternation_part_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 50:
     ///
     /// `Alternation: AlternationList /* Vec */;`
     ///
@@ -2157,28 +3453,30 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 34:
+    /// Semantic action for production 51:
     ///
-    /// `AlternationList /* Vec<T>::Push */: Factor AlternationList;`
+    /// `AlternationList /* Vec<T>::Push */: Factor Comments AlternationList;`
     ///
     #[parol_runtime::function_name::named]
     fn alternation_list_0(
         &mut self,
         _factor: &ParseTreeType<'t>,
+        _comments: &ParseTreeType<'t>,
         _alternation_list: &ParseTreeType<'t>,
     ) -> Result<()> {
         let context = function_name!();
         trace!("{}", self.trace_item_stack(context));
         let mut alternation_list = pop_item!(self, alternation_list, AlternationList, context);
+        let comments = pop_item!(self, comments, Comments, context);
         let factor = pop_item!(self, factor, Factor, context);
-        let alternation_list_0_built = AlternationList { factor };
+        let alternation_list_0_built = AlternationList { comments, factor };
         // Add an element to the vector
         alternation_list.push(alternation_list_0_built);
         self.push(ASTType::AlternationList(alternation_list), context);
         Ok(())
     }
 
-    /// Semantic action for production 35:
+    /// Semantic action for production 52:
     ///
     /// `AlternationList /* Vec<T>::New */: ;`
     ///
@@ -2191,7 +3489,7 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 36:
+    /// Semantic action for production 53:
     ///
     /// `Factor: Group;`
     ///
@@ -2208,7 +3506,7 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 37:
+    /// Semantic action for production 54:
     ///
     /// `Factor: Repeat;`
     ///
@@ -2225,7 +3523,7 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 38:
+    /// Semantic action for production 55:
     ///
     /// `Factor: Optional;`
     ///
@@ -2242,7 +3540,7 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 39:
+    /// Semantic action for production 56:
     ///
     /// `Factor: Symbol;`
     ///
@@ -2259,58 +3557,74 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 40:
+    /// Semantic action for production 57:
     ///
-    /// `Symbol: NonTerminal;`
+    /// `Symbol: SymbolKind;`
     ///
     #[parol_runtime::function_name::named]
-    fn symbol_0(&mut self, _non_terminal: &ParseTreeType<'t>) -> Result<()> {
+    fn symbol(&mut self, _symbol_kind: &ParseTreeType<'t>) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let symbol_kind = pop_item!(self, symbol_kind, SymbolKind, context);
+        let symbol_built = Symbol { symbol_kind };
+        // Calling user action here
+        self.user_grammar.symbol(&symbol_built)?;
+        self.push(ASTType::Symbol(symbol_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 58:
+    ///
+    /// `SymbolKind: NonTerminal;`
+    ///
+    #[parol_runtime::function_name::named]
+    fn symbol_kind_0(&mut self, _non_terminal: &ParseTreeType<'t>) -> Result<()> {
         let context = function_name!();
         trace!("{}", self.trace_item_stack(context));
         let non_terminal = pop_item!(self, non_terminal, NonTerminal, context);
-        let symbol_0_built = SymbolNonTerminal { non_terminal };
-        let symbol_0_built = Symbol::NonTerminal(symbol_0_built);
+        let symbol_kind_0_built = SymbolKindNonTerminal { non_terminal };
+        let symbol_kind_0_built = SymbolKind::NonTerminal(symbol_kind_0_built);
         // Calling user action here
-        self.user_grammar.symbol(&symbol_0_built)?;
-        self.push(ASTType::Symbol(symbol_0_built), context);
+        self.user_grammar.symbol_kind(&symbol_kind_0_built)?;
+        self.push(ASTType::SymbolKind(symbol_kind_0_built), context);
         Ok(())
     }
 
-    /// Semantic action for production 41:
+    /// Semantic action for production 59:
     ///
-    /// `Symbol: SimpleToken;`
+    /// `SymbolKind: SimpleToken;`
     ///
     #[parol_runtime::function_name::named]
-    fn symbol_1(&mut self, _simple_token: &ParseTreeType<'t>) -> Result<()> {
+    fn symbol_kind_1(&mut self, _simple_token: &ParseTreeType<'t>) -> Result<()> {
         let context = function_name!();
         trace!("{}", self.trace_item_stack(context));
         let simple_token = pop_item!(self, simple_token, SimpleToken, context);
-        let symbol_1_built = SymbolSimpleToken { simple_token };
-        let symbol_1_built = Symbol::SimpleToken(symbol_1_built);
+        let symbol_kind_1_built = SymbolKindSimpleToken { simple_token };
+        let symbol_kind_1_built = SymbolKind::SimpleToken(symbol_kind_1_built);
         // Calling user action here
-        self.user_grammar.symbol(&symbol_1_built)?;
-        self.push(ASTType::Symbol(symbol_1_built), context);
+        self.user_grammar.symbol_kind(&symbol_kind_1_built)?;
+        self.push(ASTType::SymbolKind(symbol_kind_1_built), context);
         Ok(())
     }
 
-    /// Semantic action for production 42:
+    /// Semantic action for production 60:
     ///
-    /// `Symbol: TokenWithStates;`
+    /// `SymbolKind: TokenWithStates;`
     ///
     #[parol_runtime::function_name::named]
-    fn symbol_2(&mut self, _token_with_states: &ParseTreeType<'t>) -> Result<()> {
+    fn symbol_kind_2(&mut self, _token_with_states: &ParseTreeType<'t>) -> Result<()> {
         let context = function_name!();
         trace!("{}", self.trace_item_stack(context));
         let token_with_states = pop_item!(self, token_with_states, TokenWithStates, context);
-        let symbol_2_built = SymbolTokenWithStates { token_with_states };
-        let symbol_2_built = Symbol::TokenWithStates(symbol_2_built);
+        let symbol_kind_2_built = SymbolKindTokenWithStates { token_with_states };
+        let symbol_kind_2_built = SymbolKind::TokenWithStates(symbol_kind_2_built);
         // Calling user action here
-        self.user_grammar.symbol(&symbol_2_built)?;
-        self.push(ASTType::Symbol(symbol_2_built), context);
+        self.user_grammar.symbol_kind(&symbol_kind_2_built)?;
+        self.push(ASTType::SymbolKind(symbol_kind_2_built), context);
         Ok(())
     }
 
-    /// Semantic action for production 43:
+    /// Semantic action for production 61:
     ///
     /// `TokenLiteral: String;`
     ///
@@ -2327,7 +3641,7 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 44:
+    /// Semantic action for production 62:
     ///
     /// `TokenLiteral: LiteralString;`
     ///
@@ -2344,7 +3658,7 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 45:
+    /// Semantic action for production 63:
     ///
     /// `TokenLiteral: Regex;`
     ///
@@ -2361,7 +3675,7 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 46:
+    /// Semantic action for production 64:
     ///
     /// `TokenExpression: TokenLiteral TokenExpressionOpt /* Option */;`
     ///
@@ -2387,7 +3701,7 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 47:
+    /// Semantic action for production 65:
     ///
     /// `TokenExpressionOpt /* Option<T>::Some */: LookAhead;`
     ///
@@ -2404,7 +3718,7 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 48:
+    /// Semantic action for production 66:
     ///
     /// `TokenExpressionOpt /* Option<T>::None */: ;`
     ///
@@ -2416,7 +3730,7 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 49:
+    /// Semantic action for production 67:
     ///
     /// `SimpleToken: TokenExpression SimpleTokenOpt /* Option */;`
     ///
@@ -2440,7 +3754,7 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 50:
+    /// Semantic action for production 68:
     ///
     /// `SimpleTokenOpt /* Option<T>::Some */: ASTControl;`
     ///
@@ -2457,7 +3771,7 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 51:
+    /// Semantic action for production 69:
     ///
     /// `SimpleTokenOpt /* Option<T>::None */: ;`
     ///
@@ -2469,37 +3783,37 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 52:
+    /// Semantic action for production 70:
     ///
-    /// `TokenWithStates: "<" IdentifierList ">" TokenExpression TokenWithStatesOpt /* Option */;`
+    /// `TokenWithStates: LAngle Comments IdentifierList Comments RAngle TokenExpression TokenWithStatesOpt /* Option */;`
     ///
     #[parol_runtime::function_name::named]
     fn token_with_states(
         &mut self,
-        l_t: &ParseTreeType<'t>,
+        _l_angle: &ParseTreeType<'t>,
+        _comments: &ParseTreeType<'t>,
         _identifier_list: &ParseTreeType<'t>,
-        g_t: &ParseTreeType<'t>,
+        _comments0: &ParseTreeType<'t>,
+        _r_angle: &ParseTreeType<'t>,
         _token_expression: &ParseTreeType<'t>,
         _token_with_states_opt: &ParseTreeType<'t>,
     ) -> Result<()> {
         let context = function_name!();
         trace!("{}", self.trace_item_stack(context));
-        let l_t = l_t
-            .token()?
-            .try_into()
-            .map_err(parol_runtime::ParolError::UserError)?;
-        let g_t = g_t
-            .token()?
-            .try_into()
-            .map_err(parol_runtime::ParolError::UserError)?;
         let token_with_states_opt =
             pop_item!(self, token_with_states_opt, TokenWithStatesOpt, context);
         let token_expression = pop_item!(self, token_expression, TokenExpression, context);
+        let r_angle = pop_item!(self, r_angle, RAngle, context);
+        let comments0 = pop_item!(self, comments0, Comments, context);
         let identifier_list = pop_item!(self, identifier_list, IdentifierList, context);
+        let comments = pop_item!(self, comments, Comments, context);
+        let l_angle = pop_item!(self, l_angle, LAngle, context);
         let token_with_states_built = TokenWithStates {
-            l_t,
+            l_angle,
+            comments,
             identifier_list,
-            g_t,
+            comments0,
+            r_angle,
             token_expression,
             token_with_states_opt,
         };
@@ -2510,7 +3824,7 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 53:
+    /// Semantic action for production 71:
     ///
     /// `TokenWithStatesOpt /* Option<T>::Some */: ASTControl;`
     ///
@@ -2527,7 +3841,7 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 54:
+    /// Semantic action for production 72:
     ///
     /// `TokenWithStatesOpt /* Option<T>::None */: ;`
     ///
@@ -2539,30 +3853,27 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 55:
+    /// Semantic action for production 73:
     ///
-    /// `Group: '(' Alternations ')';`
+    /// `Group: LParen Comments Alternations RParen;`
     ///
     #[parol_runtime::function_name::named]
     fn group(
         &mut self,
-        l_paren: &ParseTreeType<'t>,
+        _l_paren: &ParseTreeType<'t>,
+        _comments: &ParseTreeType<'t>,
         _alternations: &ParseTreeType<'t>,
-        r_paren: &ParseTreeType<'t>,
+        _r_paren: &ParseTreeType<'t>,
     ) -> Result<()> {
         let context = function_name!();
         trace!("{}", self.trace_item_stack(context));
-        let l_paren = l_paren
-            .token()?
-            .try_into()
-            .map_err(parol_runtime::ParolError::UserError)?;
-        let r_paren = r_paren
-            .token()?
-            .try_into()
-            .map_err(parol_runtime::ParolError::UserError)?;
+        let r_paren = pop_item!(self, r_paren, RParen, context);
         let alternations = pop_item!(self, alternations, Alternations, context);
+        let comments = pop_item!(self, comments, Comments, context);
+        let l_paren = pop_item!(self, l_paren, LParen, context);
         let group_built = Group {
             l_paren,
+            comments,
             alternations,
             r_paren,
         };
@@ -2572,30 +3883,27 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 56:
+    /// Semantic action for production 74:
     ///
-    /// `Optional: '[' Alternations ']';`
+    /// `Optional: LBracket Comments Alternations RBracket;`
     ///
     #[parol_runtime::function_name::named]
     fn optional(
         &mut self,
-        l_bracket: &ParseTreeType<'t>,
+        _l_bracket: &ParseTreeType<'t>,
+        _comments: &ParseTreeType<'t>,
         _alternations: &ParseTreeType<'t>,
-        r_bracket: &ParseTreeType<'t>,
+        _r_bracket: &ParseTreeType<'t>,
     ) -> Result<()> {
         let context = function_name!();
         trace!("{}", self.trace_item_stack(context));
-        let l_bracket = l_bracket
-            .token()?
-            .try_into()
-            .map_err(parol_runtime::ParolError::UserError)?;
-        let r_bracket = r_bracket
-            .token()?
-            .try_into()
-            .map_err(parol_runtime::ParolError::UserError)?;
+        let r_bracket = pop_item!(self, r_bracket, RBracket, context);
         let alternations = pop_item!(self, alternations, Alternations, context);
+        let comments = pop_item!(self, comments, Comments, context);
+        let l_bracket = pop_item!(self, l_bracket, LBracket, context);
         let optional_built = Optional {
             l_bracket,
+            comments,
             alternations,
             r_bracket,
         };
@@ -2605,30 +3913,27 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 57:
+    /// Semantic action for production 75:
     ///
-    /// `Repeat: '{' Alternations '}';`
+    /// `Repeat: LBrace Comments Alternations RBrace;`
     ///
     #[parol_runtime::function_name::named]
     fn repeat(
         &mut self,
-        l_brace: &ParseTreeType<'t>,
+        _l_brace: &ParseTreeType<'t>,
+        _comments: &ParseTreeType<'t>,
         _alternations: &ParseTreeType<'t>,
-        r_brace: &ParseTreeType<'t>,
+        _r_brace: &ParseTreeType<'t>,
     ) -> Result<()> {
         let context = function_name!();
         trace!("{}", self.trace_item_stack(context));
-        let l_brace = l_brace
-            .token()?
-            .try_into()
-            .map_err(parol_runtime::ParolError::UserError)?;
-        let r_brace = r_brace
-            .token()?
-            .try_into()
-            .map_err(parol_runtime::ParolError::UserError)?;
+        let r_brace = pop_item!(self, r_brace, RBrace, context);
         let alternations = pop_item!(self, alternations, Alternations, context);
+        let comments = pop_item!(self, comments, Comments, context);
+        let l_brace = pop_item!(self, l_brace, LBrace, context);
         let repeat_built = Repeat {
             l_brace,
+            comments,
             alternations,
             r_brace,
         };
@@ -2638,7 +3943,7 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 58:
+    /// Semantic action for production 76:
     ///
     /// `NonTerminal: Identifier NonTerminalOpt /* Option */;`
     ///
@@ -2662,7 +3967,7 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 59:
+    /// Semantic action for production 77:
     ///
     /// `NonTerminalOpt /* Option<T>::Some */: ASTControl;`
     ///
@@ -2679,7 +3984,7 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 60:
+    /// Semantic action for production 78:
     ///
     /// `NonTerminalOpt /* Option<T>::None */: ;`
     ///
@@ -2691,99 +3996,46 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 61:
+    /// Semantic action for production 79:
     ///
-    /// `Identifier: /[a-zA-Z_][a-zA-Z0-9_]*/;`
-    ///
-    #[parol_runtime::function_name::named]
-    fn identifier(&mut self, identifier: &ParseTreeType<'t>) -> Result<()> {
-        let context = function_name!();
-        trace!("{}", self.trace_item_stack(context));
-        let identifier = identifier
-            .token()?
-            .try_into()
-            .map_err(parol_runtime::ParolError::UserError)?;
-        let identifier_built = Identifier { identifier };
-        // Calling user action here
-        self.user_grammar.identifier(&identifier_built)?;
-        self.push(ASTType::Identifier(identifier_built), context);
-        Ok(())
-    }
-
-    /// Semantic action for production 62:
-    ///
-    /// `String: /"(\\.|[^"])*"/;`
-    ///
-    #[parol_runtime::function_name::named]
-    fn string(&mut self, string: &ParseTreeType<'t>) -> Result<()> {
-        let context = function_name!();
-        trace!("{}", self.trace_item_stack(context));
-        let string = string
-            .token()?
-            .try_into()
-            .map_err(parol_runtime::ParolError::UserError)?;
-        let string_built = String { string };
-        // Calling user action here
-        self.user_grammar.string(&string_built)?;
-        self.push(ASTType::String(string_built), context);
-        Ok(())
-    }
-
-    /// Semantic action for production 63:
-    ///
-    /// `LiteralString: /'(\\.|[^'])*'/;`
-    ///
-    #[parol_runtime::function_name::named]
-    fn literal_string(&mut self, literal_string: &ParseTreeType<'t>) -> Result<()> {
-        let context = function_name!();
-        trace!("{}", self.trace_item_stack(context));
-        let literal_string = literal_string
-            .token()?
-            .try_into()
-            .map_err(parol_runtime::ParolError::UserError)?;
-        let literal_string_built = LiteralString { literal_string };
-        // Calling user action here
-        self.user_grammar.literal_string(&literal_string_built)?;
-        self.push(ASTType::LiteralString(literal_string_built), context);
-        Ok(())
-    }
-
-    /// Semantic action for production 64:
-    ///
-    /// `ScannerState: "%scanner" Identifier '{' ScannerStateList /* Vec */ '}';`
+    /// `ScannerState: ScannerStateKeyword Comments Identifier Comments LBrace Comments ScannerStateList /* Vec */ RBrace Comments;`
     ///
     #[parol_runtime::function_name::named]
     fn scanner_state(
         &mut self,
-        percent_scanner: &ParseTreeType<'t>,
+        _scanner_state_keyword: &ParseTreeType<'t>,
+        _comments: &ParseTreeType<'t>,
         _identifier: &ParseTreeType<'t>,
-        l_brace: &ParseTreeType<'t>,
+        _comments0: &ParseTreeType<'t>,
+        _l_brace: &ParseTreeType<'t>,
+        _comments1: &ParseTreeType<'t>,
         _scanner_state_list: &ParseTreeType<'t>,
-        r_brace: &ParseTreeType<'t>,
+        _r_brace: &ParseTreeType<'t>,
+        _comments2: &ParseTreeType<'t>,
     ) -> Result<()> {
         let context = function_name!();
         trace!("{}", self.trace_item_stack(context));
-        let percent_scanner = percent_scanner
-            .token()?
-            .try_into()
-            .map_err(parol_runtime::ParolError::UserError)?;
-        let l_brace = l_brace
-            .token()?
-            .try_into()
-            .map_err(parol_runtime::ParolError::UserError)?;
-        let r_brace = r_brace
-            .token()?
-            .try_into()
-            .map_err(parol_runtime::ParolError::UserError)?;
+        let comments2 = pop_item!(self, comments2, Comments, context);
+        let r_brace = pop_item!(self, r_brace, RBrace, context);
         let scanner_state_list =
             pop_and_reverse_item!(self, scanner_state_list, ScannerStateList, context);
+        let comments1 = pop_item!(self, comments1, Comments, context);
+        let l_brace = pop_item!(self, l_brace, LBrace, context);
+        let comments0 = pop_item!(self, comments0, Comments, context);
         let identifier = pop_item!(self, identifier, Identifier, context);
+        let comments = pop_item!(self, comments, Comments, context);
+        let scanner_state_keyword =
+            pop_item!(self, scanner_state_keyword, ScannerStateKeyword, context);
         let scanner_state_built = ScannerState {
-            percent_scanner,
+            scanner_state_keyword,
+            comments,
             identifier,
+            comments0,
             l_brace,
+            comments1,
             scanner_state_list,
             r_brace,
+            comments2,
         };
         // Calling user action here
         self.user_grammar.scanner_state(&scanner_state_built)?;
@@ -2791,28 +4043,31 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 65:
+    /// Semantic action for production 80:
     ///
-    /// `ScannerStateList /* Vec<T>::Push */: ScannerDirectives ScannerStateList;`
+    /// `ScannerStateList /* Vec<T>::Push */: ScannerStateElement ScannerStateList;`
     ///
     #[parol_runtime::function_name::named]
     fn scanner_state_list_0(
         &mut self,
-        _scanner_directives: &ParseTreeType<'t>,
+        _scanner_state_element: &ParseTreeType<'t>,
         _scanner_state_list: &ParseTreeType<'t>,
     ) -> Result<()> {
         let context = function_name!();
         trace!("{}", self.trace_item_stack(context));
         let mut scanner_state_list = pop_item!(self, scanner_state_list, ScannerStateList, context);
-        let scanner_directives = pop_item!(self, scanner_directives, ScannerDirectives, context);
-        let scanner_state_list_0_built = ScannerStateList { scanner_directives };
+        let scanner_state_element =
+            pop_item!(self, scanner_state_element, ScannerStateElement, context);
+        let scanner_state_list_0_built = ScannerStateList {
+            scanner_state_element,
+        };
         // Add an element to the vector
         scanner_state_list.push(scanner_state_list_0_built);
         self.push(ASTType::ScannerStateList(scanner_state_list), context);
         Ok(())
     }
 
-    /// Semantic action for production 66:
+    /// Semantic action for production 81:
     ///
     /// `ScannerStateList /* Vec<T>::New */: ;`
     ///
@@ -2828,7 +4083,27 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 67:
+    /// Semantic action for production 82:
+    ///
+    /// `ScannerStateElement: ScannerDirectives;`
+    ///
+    #[parol_runtime::function_name::named]
+    fn scanner_state_element(&mut self, _scanner_directives: &ParseTreeType<'t>) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let scanner_directives = pop_item!(self, scanner_directives, ScannerDirectives, context);
+        let scanner_state_element_built = ScannerStateElement { scanner_directives };
+        // Calling user action here
+        self.user_grammar
+            .scanner_state_element(&scanner_state_element_built)?;
+        self.push(
+            ASTType::ScannerStateElement(scanner_state_element_built),
+            context,
+        );
+        Ok(())
+    }
+
+    /// Semantic action for production 83:
     ///
     /// `IdentifierList: Identifier IdentifierListList /* Vec */;`
     ///
@@ -2853,34 +4128,37 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 68:
+    /// Semantic action for production 84:
     ///
-    /// `IdentifierListList /* Vec<T>::Push */: "," Identifier IdentifierListList;`
+    /// `IdentifierListList /* Vec<T>::Push */: Comma Comments Identifier IdentifierListList;`
     ///
     #[parol_runtime::function_name::named]
     fn identifier_list_list_0(
         &mut self,
-        comma: &ParseTreeType<'t>,
+        _comma: &ParseTreeType<'t>,
+        _comments: &ParseTreeType<'t>,
         _identifier: &ParseTreeType<'t>,
         _identifier_list_list: &ParseTreeType<'t>,
     ) -> Result<()> {
         let context = function_name!();
         trace!("{}", self.trace_item_stack(context));
-        let comma = comma
-            .token()?
-            .try_into()
-            .map_err(parol_runtime::ParolError::UserError)?;
         let mut identifier_list_list =
             pop_item!(self, identifier_list_list, IdentifierListList, context);
         let identifier = pop_item!(self, identifier, Identifier, context);
-        let identifier_list_list_0_built = IdentifierListList { identifier, comma };
+        let comments = pop_item!(self, comments, Comments, context);
+        let comma = pop_item!(self, comma, Comma, context);
+        let identifier_list_list_0_built = IdentifierListList {
+            identifier,
+            comments,
+            comma,
+        };
         // Add an element to the vector
         identifier_list_list.push(identifier_list_list_0_built);
         self.push(ASTType::IdentifierListList(identifier_list_list), context);
         Ok(())
     }
 
-    /// Semantic action for production 69:
+    /// Semantic action for production 85:
     ///
     /// `IdentifierListList /* Vec<T>::New */: ;`
     ///
@@ -2896,7 +4174,7 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 70:
+    /// Semantic action for production 86:
     ///
     /// `ASTControl: CutOperator;`
     ///
@@ -2913,7 +4191,7 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 71:
+    /// Semantic action for production 87:
     ///
     /// `ASTControl: MemberName ASTControlOpt /* Option */;`
     ///
@@ -2938,7 +4216,7 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 72:
+    /// Semantic action for production 88:
     ///
     /// `ASTControl: UserTypeDeclaration;`
     ///
@@ -2958,7 +4236,7 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 73:
+    /// Semantic action for production 89:
     ///
     /// `ASTControlOpt /* Option<T>::Some */: UserTypeDeclaration;`
     ///
@@ -2978,7 +4256,7 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 74:
+    /// Semantic action for production 90:
     ///
     /// `ASTControlOpt /* Option<T>::None */: ;`
     ///
@@ -2990,19 +4268,20 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 75:
+    /// Semantic action for production 91:
     ///
-    /// `MemberName: '@'^ /* Clipped */ Identifier;`
+    /// `MemberName: AtOperator^ /* Clipped */ Identifier;`
     ///
     #[parol_runtime::function_name::named]
     fn member_name(
         &mut self,
-        _at: &ParseTreeType<'t>,
+        _at_operator: &ParseTreeType<'t>,
         _identifier: &ParseTreeType<'t>,
     ) -> Result<()> {
         let context = function_name!();
         trace!("{}", self.trace_item_stack(context));
         let identifier = pop_item!(self, identifier, Identifier, context);
+        self.pop(context);
         let member_name_built = MemberName { identifier };
         // Calling user action here
         self.user_grammar.member_name(&member_name_built)?;
@@ -3010,42 +4289,20 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 76:
+    /// Semantic action for production 92:
     ///
-    /// `CutOperator: '^';`
-    ///
-    #[parol_runtime::function_name::named]
-    fn cut_operator(&mut self, cut_operator: &ParseTreeType<'t>) -> Result<()> {
-        let context = function_name!();
-        trace!("{}", self.trace_item_stack(context));
-        let cut_operator = cut_operator
-            .token()?
-            .try_into()
-            .map_err(parol_runtime::ParolError::UserError)?;
-        let cut_operator_built = CutOperator { cut_operator };
-        // Calling user action here
-        self.user_grammar.cut_operator(&cut_operator_built)?;
-        self.push(ASTType::CutOperator(cut_operator_built), context);
-        Ok(())
-    }
-
-    /// Semantic action for production 77:
-    ///
-    /// `UserTypeDeclaration: ":" UserTypeName;`
+    /// `UserTypeDeclaration: Colon UserTypeName;`
     ///
     #[parol_runtime::function_name::named]
     fn user_type_declaration(
         &mut self,
-        colon: &ParseTreeType<'t>,
+        _colon: &ParseTreeType<'t>,
         _user_type_name: &ParseTreeType<'t>,
     ) -> Result<()> {
         let context = function_name!();
         trace!("{}", self.trace_item_stack(context));
-        let colon = colon
-            .token()?
-            .try_into()
-            .map_err(parol_runtime::ParolError::UserError)?;
         let user_type_name = pop_item!(self, user_type_name, UserTypeName, context);
+        let colon = pop_item!(self, colon, Colon, context);
         let user_type_declaration_built = UserTypeDeclaration {
             colon,
             user_type_name,
@@ -3060,7 +4317,7 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 78:
+    /// Semantic action for production 93:
     ///
     /// `UserTypeName: Identifier UserTypeNameList /* Vec */;`
     ///
@@ -3085,7 +4342,7 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 79:
+    /// Semantic action for production 94:
     ///
     /// `UserTypeNameList /* Vec<T>::Push */: DoubleColon Identifier UserTypeNameList;`
     ///
@@ -3112,7 +4369,7 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 80:
+    /// Semantic action for production 95:
     ///
     /// `UserTypeNameList /* Vec<T>::New */: ;`
     ///
@@ -3128,26 +4385,7 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 81:
-    ///
-    /// `Regex: "/(\\.|[^\/])*/";`
-    ///
-    #[parol_runtime::function_name::named]
-    fn regex(&mut self, regex: &ParseTreeType<'t>) -> Result<()> {
-        let context = function_name!();
-        trace!("{}", self.trace_item_stack(context));
-        let regex = regex
-            .token()?
-            .try_into()
-            .map_err(parol_runtime::ParolError::UserError)?;
-        let regex_built = Regex { regex };
-        // Calling user action here
-        self.user_grammar.regex(&regex_built)?;
-        self.push(ASTType::Regex(regex_built), context);
-        Ok(())
-    }
-
-    /// Semantic action for production 82:
+    /// Semantic action for production 96:
     ///
     /// `LookAhead: LookAheadGroup TokenLiteral;`
     ///
@@ -3171,7 +4409,7 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 83:
+    /// Semantic action for production 97:
     ///
     /// `LookAheadGroup: PositiveLookahead;`
     ///
@@ -3186,7 +4424,7 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 84:
+    /// Semantic action for production 98:
     ///
     /// `LookAheadGroup: NegativeLookahead;`
     ///
@@ -3201,7 +4439,539 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 85:
+    /// Semantic action for production 99:
+    ///
+    /// `Comments: CommentsList /* Vec */;`
+    ///
+    #[parol_runtime::function_name::named]
+    fn comments(&mut self, _comments_list: &ParseTreeType<'t>) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let comments_list = pop_and_reverse_item!(self, comments_list, CommentsList, context);
+        let comments_built = Comments { comments_list };
+        // Calling user action here
+        self.user_grammar.comments(&comments_built)?;
+        self.push(ASTType::Comments(comments_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 100:
+    ///
+    /// `CommentsList /* Vec<T>::Push */: Comment CommentsList;`
+    ///
+    #[parol_runtime::function_name::named]
+    fn comments_list_0(
+        &mut self,
+        _comment: &ParseTreeType<'t>,
+        _comments_list: &ParseTreeType<'t>,
+    ) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let mut comments_list = pop_item!(self, comments_list, CommentsList, context);
+        let comment = pop_item!(self, comment, Comment, context);
+        let comments_list_0_built = CommentsList { comment };
+        // Add an element to the vector
+        comments_list.push(comments_list_0_built);
+        self.push(ASTType::CommentsList(comments_list), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 101:
+    ///
+    /// `CommentsList /* Vec<T>::New */: ;`
+    ///
+    #[parol_runtime::function_name::named]
+    fn comments_list_1(&mut self) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let comments_list_1_built = Vec::new();
+        self.push(ASTType::CommentsList(comments_list_1_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 102:
+    ///
+    /// `Comment: LineComment;`
+    ///
+    #[parol_runtime::function_name::named]
+    fn comment_0(&mut self, _line_comment: &ParseTreeType<'t>) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let line_comment = pop_item!(self, line_comment, LineComment, context);
+        let comment_0_built = CommentLineComment { line_comment };
+        let comment_0_built = Comment::LineComment(comment_0_built);
+        // Calling user action here
+        self.user_grammar.comment(&comment_0_built)?;
+        self.push(ASTType::Comment(comment_0_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 103:
+    ///
+    /// `Comment: BlockComment;`
+    ///
+    #[parol_runtime::function_name::named]
+    fn comment_1(&mut self, _block_comment: &ParseTreeType<'t>) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let block_comment = pop_item!(self, block_comment, BlockComment, context);
+        let comment_1_built = CommentBlockComment { block_comment };
+        let comment_1_built = Comment::BlockComment(comment_1_built);
+        // Calling user action here
+        self.user_grammar.comment(&comment_1_built)?;
+        self.push(ASTType::Comment(comment_1_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 104:
+    ///
+    /// `StartKeyword: "%start";`
+    ///
+    #[parol_runtime::function_name::named]
+    fn start_keyword(&mut self, start_keyword: &ParseTreeType<'t>) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let start_keyword = start_keyword
+            .token()?
+            .try_into()
+            .map_err(parol_runtime::ParolError::UserError)?;
+        let start_keyword_built = StartKeyword { start_keyword };
+        // Calling user action here
+        self.user_grammar.start_keyword(&start_keyword_built)?;
+        self.push(ASTType::StartKeyword(start_keyword_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 105:
+    ///
+    /// `ScannerStateKeyword: "%scanner";`
+    ///
+    #[parol_runtime::function_name::named]
+    fn scanner_state_keyword(&mut self, scanner_state_keyword: &ParseTreeType<'t>) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let scanner_state_keyword = scanner_state_keyword
+            .token()?
+            .try_into()
+            .map_err(parol_runtime::ParolError::UserError)?;
+        let scanner_state_keyword_built = ScannerStateKeyword {
+            scanner_state_keyword,
+        };
+        // Calling user action here
+        self.user_grammar
+            .scanner_state_keyword(&scanner_state_keyword_built)?;
+        self.push(
+            ASTType::ScannerStateKeyword(scanner_state_keyword_built),
+            context,
+        );
+        Ok(())
+    }
+
+    /// Semantic action for production 106:
+    ///
+    /// `TitleKeyword: "%title";`
+    ///
+    #[parol_runtime::function_name::named]
+    fn title_keyword(&mut self, title_keyword: &ParseTreeType<'t>) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let title_keyword = title_keyword
+            .token()?
+            .try_into()
+            .map_err(parol_runtime::ParolError::UserError)?;
+        let title_keyword_built = TitleKeyword { title_keyword };
+        // Calling user action here
+        self.user_grammar.title_keyword(&title_keyword_built)?;
+        self.push(ASTType::TitleKeyword(title_keyword_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 107:
+    ///
+    /// `UserTypeKeyword: "%user_type";`
+    ///
+    #[parol_runtime::function_name::named]
+    fn user_type_keyword(&mut self, user_type_keyword: &ParseTreeType<'t>) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let user_type_keyword = user_type_keyword
+            .token()?
+            .try_into()
+            .map_err(parol_runtime::ParolError::UserError)?;
+        let user_type_keyword_built = UserTypeKeyword { user_type_keyword };
+        // Calling user action here
+        self.user_grammar
+            .user_type_keyword(&user_type_keyword_built)?;
+        self.push(ASTType::UserTypeKeyword(user_type_keyword_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 108:
+    ///
+    /// `NtTypeKeyword: "%nt_type";`
+    ///
+    #[parol_runtime::function_name::named]
+    fn nt_type_keyword(&mut self, nt_type_keyword: &ParseTreeType<'t>) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let nt_type_keyword = nt_type_keyword
+            .token()?
+            .try_into()
+            .map_err(parol_runtime::ParolError::UserError)?;
+        let nt_type_keyword_built = NtTypeKeyword { nt_type_keyword };
+        // Calling user action here
+        self.user_grammar.nt_type_keyword(&nt_type_keyword_built)?;
+        self.push(ASTType::NtTypeKeyword(nt_type_keyword_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 109:
+    ///
+    /// `TTypeKeyword: "%t_type";`
+    ///
+    #[parol_runtime::function_name::named]
+    fn t_type_keyword(&mut self, t_type_keyword: &ParseTreeType<'t>) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let t_type_keyword = t_type_keyword
+            .token()?
+            .try_into()
+            .map_err(parol_runtime::ParolError::UserError)?;
+        let t_type_keyword_built = TTypeKeyword { t_type_keyword };
+        // Calling user action here
+        self.user_grammar.t_type_keyword(&t_type_keyword_built)?;
+        self.push(ASTType::TTypeKeyword(t_type_keyword_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 110:
+    ///
+    /// `GrammarTypeKeyword: "%grammar_type";`
+    ///
+    #[parol_runtime::function_name::named]
+    fn grammar_type_keyword(&mut self, grammar_type_keyword: &ParseTreeType<'t>) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let grammar_type_keyword = grammar_type_keyword
+            .token()?
+            .try_into()
+            .map_err(parol_runtime::ParolError::UserError)?;
+        let grammar_type_keyword_built = GrammarTypeKeyword {
+            grammar_type_keyword,
+        };
+        // Calling user action here
+        self.user_grammar
+            .grammar_type_keyword(&grammar_type_keyword_built)?;
+        self.push(
+            ASTType::GrammarTypeKeyword(grammar_type_keyword_built),
+            context,
+        );
+        Ok(())
+    }
+
+    /// Semantic action for production 111:
+    ///
+    /// `LineCommentKeyword: "%line_comment";`
+    ///
+    #[parol_runtime::function_name::named]
+    fn line_comment_keyword(&mut self, line_comment_keyword: &ParseTreeType<'t>) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let line_comment_keyword = line_comment_keyword
+            .token()?
+            .try_into()
+            .map_err(parol_runtime::ParolError::UserError)?;
+        let line_comment_keyword_built = LineCommentKeyword {
+            line_comment_keyword,
+        };
+        // Calling user action here
+        self.user_grammar
+            .line_comment_keyword(&line_comment_keyword_built)?;
+        self.push(
+            ASTType::LineCommentKeyword(line_comment_keyword_built),
+            context,
+        );
+        Ok(())
+    }
+
+    /// Semantic action for production 112:
+    ///
+    /// `AutoNewlineOffKeyword: "%auto_newline_off";`
+    ///
+    #[parol_runtime::function_name::named]
+    fn auto_newline_off_keyword(
+        &mut self,
+        auto_newline_off_keyword: &ParseTreeType<'t>,
+    ) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let auto_newline_off_keyword = auto_newline_off_keyword
+            .token()?
+            .try_into()
+            .map_err(parol_runtime::ParolError::UserError)?;
+        let auto_newline_off_keyword_built = AutoNewlineOffKeyword {
+            auto_newline_off_keyword,
+        };
+        // Calling user action here
+        self.user_grammar
+            .auto_newline_off_keyword(&auto_newline_off_keyword_built)?;
+        self.push(
+            ASTType::AutoNewlineOffKeyword(auto_newline_off_keyword_built),
+            context,
+        );
+        Ok(())
+    }
+
+    /// Semantic action for production 113:
+    ///
+    /// `AutoWsOffKeyword: "%auto_ws_off";`
+    ///
+    #[parol_runtime::function_name::named]
+    fn auto_ws_off_keyword(&mut self, auto_ws_off_keyword: &ParseTreeType<'t>) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let auto_ws_off_keyword = auto_ws_off_keyword
+            .token()?
+            .try_into()
+            .map_err(parol_runtime::ParolError::UserError)?;
+        let auto_ws_off_keyword_built = AutoWsOffKeyword {
+            auto_ws_off_keyword,
+        };
+        // Calling user action here
+        self.user_grammar
+            .auto_ws_off_keyword(&auto_ws_off_keyword_built)?;
+        self.push(
+            ASTType::AutoWsOffKeyword(auto_ws_off_keyword_built),
+            context,
+        );
+        Ok(())
+    }
+
+    /// Semantic action for production 114:
+    ///
+    /// `BlockCommentKeyword: "%block_comment";`
+    ///
+    #[parol_runtime::function_name::named]
+    fn block_comment_keyword(&mut self, block_comment_keyword: &ParseTreeType<'t>) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let block_comment_keyword = block_comment_keyword
+            .token()?
+            .try_into()
+            .map_err(parol_runtime::ParolError::UserError)?;
+        let block_comment_keyword_built = BlockCommentKeyword {
+            block_comment_keyword,
+        };
+        // Calling user action here
+        self.user_grammar
+            .block_comment_keyword(&block_comment_keyword_built)?;
+        self.push(
+            ASTType::BlockCommentKeyword(block_comment_keyword_built),
+            context,
+        );
+        Ok(())
+    }
+
+    /// Semantic action for production 115:
+    ///
+    /// `SkipKeyword: "%skip";`
+    ///
+    #[parol_runtime::function_name::named]
+    fn skip_keyword(&mut self, skip_keyword: &ParseTreeType<'t>) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let skip_keyword = skip_keyword
+            .token()?
+            .try_into()
+            .map_err(parol_runtime::ParolError::UserError)?;
+        let skip_keyword_built = SkipKeyword { skip_keyword };
+        // Calling user action here
+        self.user_grammar.skip_keyword(&skip_keyword_built)?;
+        self.push(ASTType::SkipKeyword(skip_keyword_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 116:
+    ///
+    /// `OnKeyword: "%on";`
+    ///
+    #[parol_runtime::function_name::named]
+    fn on_keyword(&mut self, on_keyword: &ParseTreeType<'t>) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let on_keyword = on_keyword
+            .token()?
+            .try_into()
+            .map_err(parol_runtime::ParolError::UserError)?;
+        let on_keyword_built = OnKeyword { on_keyword };
+        // Calling user action here
+        self.user_grammar.on_keyword(&on_keyword_built)?;
+        self.push(ASTType::OnKeyword(on_keyword_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 117:
+    ///
+    /// `EnterKeyword: "%enter";`
+    ///
+    #[parol_runtime::function_name::named]
+    fn enter_keyword(&mut self, enter_keyword: &ParseTreeType<'t>) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let enter_keyword = enter_keyword
+            .token()?
+            .try_into()
+            .map_err(parol_runtime::ParolError::UserError)?;
+        let enter_keyword_built = EnterKeyword { enter_keyword };
+        // Calling user action here
+        self.user_grammar.enter_keyword(&enter_keyword_built)?;
+        self.push(ASTType::EnterKeyword(enter_keyword_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 118:
+    ///
+    /// `PushKeyword: "%push";`
+    ///
+    #[parol_runtime::function_name::named]
+    fn push_keyword(&mut self, push_keyword: &ParseTreeType<'t>) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let push_keyword = push_keyword
+            .token()?
+            .try_into()
+            .map_err(parol_runtime::ParolError::UserError)?;
+        let push_keyword_built = PushKeyword { push_keyword };
+        // Calling user action here
+        self.user_grammar.push_keyword(&push_keyword_built)?;
+        self.push(ASTType::PushKeyword(push_keyword_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 119:
+    ///
+    /// `PopKeyword: "%pop";`
+    ///
+    #[parol_runtime::function_name::named]
+    fn pop_keyword(&mut self, pop_keyword: &ParseTreeType<'t>) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let pop_keyword = pop_keyword
+            .token()?
+            .try_into()
+            .map_err(parol_runtime::ParolError::UserError)?;
+        let pop_keyword_built = PopKeyword { pop_keyword };
+        // Calling user action here
+        self.user_grammar.pop_keyword(&pop_keyword_built)?;
+        self.push(ASTType::PopKeyword(pop_keyword_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 120:
+    ///
+    /// `AllowUnmatchedKeyword: "%allow_unmatched";`
+    ///
+    #[parol_runtime::function_name::named]
+    fn allow_unmatched_keyword(
+        &mut self,
+        allow_unmatched_keyword: &ParseTreeType<'t>,
+    ) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let allow_unmatched_keyword = allow_unmatched_keyword
+            .token()?
+            .try_into()
+            .map_err(parol_runtime::ParolError::UserError)?;
+        let allow_unmatched_keyword_built = AllowUnmatchedKeyword {
+            allow_unmatched_keyword,
+        };
+        // Calling user action here
+        self.user_grammar
+            .allow_unmatched_keyword(&allow_unmatched_keyword_built)?;
+        self.push(
+            ASTType::AllowUnmatchedKeyword(allow_unmatched_keyword_built),
+            context,
+        );
+        Ok(())
+    }
+
+    /// Semantic action for production 121:
+    ///
+    /// `CommentKeyword: "%comment";`
+    ///
+    #[parol_runtime::function_name::named]
+    fn comment_keyword(&mut self, comment_keyword: &ParseTreeType<'t>) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let comment_keyword = comment_keyword
+            .token()?
+            .try_into()
+            .map_err(parol_runtime::ParolError::UserError)?;
+        let comment_keyword_built = CommentKeyword { comment_keyword };
+        // Calling user action here
+        self.user_grammar.comment_keyword(&comment_keyword_built)?;
+        self.push(ASTType::CommentKeyword(comment_keyword_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 122:
+    ///
+    /// `Identifier: /[a-zA-Z_][a-zA-Z0-9_]*/;`
+    ///
+    #[parol_runtime::function_name::named]
+    fn identifier(&mut self, identifier: &ParseTreeType<'t>) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let identifier = identifier
+            .token()?
+            .try_into()
+            .map_err(parol_runtime::ParolError::UserError)?;
+        let identifier_built = Identifier { identifier };
+        // Calling user action here
+        self.user_grammar.identifier(&identifier_built)?;
+        self.push(ASTType::Identifier(identifier_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 123:
+    ///
+    /// `String: /"(\\.|[^"])*"/;`
+    ///
+    #[parol_runtime::function_name::named]
+    fn string(&mut self, string: &ParseTreeType<'t>) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let string = string
+            .token()?
+            .try_into()
+            .map_err(parol_runtime::ParolError::UserError)?;
+        let string_built = String { string };
+        // Calling user action here
+        self.user_grammar.string(&string_built)?;
+        self.push(ASTType::String(string_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 124:
+    ///
+    /// `LiteralString: /'(\\.|[^'])*'/;`
+    ///
+    #[parol_runtime::function_name::named]
+    fn literal_string(&mut self, literal_string: &ParseTreeType<'t>) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let literal_string = literal_string
+            .token()?
+            .try_into()
+            .map_err(parol_runtime::ParolError::UserError)?;
+        let literal_string_built = LiteralString { literal_string };
+        // Calling user action here
+        self.user_grammar.literal_string(&literal_string_built)?;
+        self.push(ASTType::LiteralString(literal_string_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 125:
     ///
     /// `PositiveLookahead: '?=';`
     ///
@@ -3224,7 +4994,7 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         Ok(())
     }
 
-    /// Semantic action for production 86:
+    /// Semantic action for production 126:
     ///
     /// `NegativeLookahead: '?!';`
     ///
@@ -3246,6 +5016,393 @@ impl<'t, 'u> ParolLsGrammarAuto<'t, 'u> {
         );
         Ok(())
     }
+
+    /// Semantic action for production 127:
+    ///
+    /// `AtOperator: '@';`
+    ///
+    #[parol_runtime::function_name::named]
+    fn at_operator(&mut self, at_operator: &ParseTreeType<'t>) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let at_operator = at_operator
+            .token()?
+            .try_into()
+            .map_err(parol_runtime::ParolError::UserError)?;
+        let at_operator_built = AtOperator { at_operator };
+        // Calling user action here
+        self.user_grammar.at_operator(&at_operator_built)?;
+        self.push(ASTType::AtOperator(at_operator_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 128:
+    ///
+    /// `CutOperator: '^';`
+    ///
+    #[parol_runtime::function_name::named]
+    fn cut_operator(&mut self, cut_operator: &ParseTreeType<'t>) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let cut_operator = cut_operator
+            .token()?
+            .try_into()
+            .map_err(parol_runtime::ParolError::UserError)?;
+        let cut_operator_built = CutOperator { cut_operator };
+        // Calling user action here
+        self.user_grammar.cut_operator(&cut_operator_built)?;
+        self.push(ASTType::CutOperator(cut_operator_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 129:
+    ///
+    /// `LAngle: '<';`
+    ///
+    #[parol_runtime::function_name::named]
+    fn l_angle(&mut self, l_angle: &ParseTreeType<'t>) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let l_angle = l_angle
+            .token()?
+            .try_into()
+            .map_err(parol_runtime::ParolError::UserError)?;
+        let l_angle_built = LAngle { l_angle };
+        // Calling user action here
+        self.user_grammar.l_angle(&l_angle_built)?;
+        self.push(ASTType::LAngle(l_angle_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 130:
+    ///
+    /// `RAngle: '>';`
+    ///
+    #[parol_runtime::function_name::named]
+    fn r_angle(&mut self, r_angle: &ParseTreeType<'t>) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let r_angle = r_angle
+            .token()?
+            .try_into()
+            .map_err(parol_runtime::ParolError::UserError)?;
+        let r_angle_built = RAngle { r_angle };
+        // Calling user action here
+        self.user_grammar.r_angle(&r_angle_built)?;
+        self.push(ASTType::RAngle(r_angle_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 131:
+    ///
+    /// `LParen: '(';`
+    ///
+    #[parol_runtime::function_name::named]
+    fn l_paren(&mut self, l_paren: &ParseTreeType<'t>) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let l_paren = l_paren
+            .token()?
+            .try_into()
+            .map_err(parol_runtime::ParolError::UserError)?;
+        let l_paren_built = LParen { l_paren };
+        // Calling user action here
+        self.user_grammar.l_paren(&l_paren_built)?;
+        self.push(ASTType::LParen(l_paren_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 132:
+    ///
+    /// `RParen: ')';`
+    ///
+    #[parol_runtime::function_name::named]
+    fn r_paren(&mut self, r_paren: &ParseTreeType<'t>) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let r_paren = r_paren
+            .token()?
+            .try_into()
+            .map_err(parol_runtime::ParolError::UserError)?;
+        let r_paren_built = RParen { r_paren };
+        // Calling user action here
+        self.user_grammar.r_paren(&r_paren_built)?;
+        self.push(ASTType::RParen(r_paren_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 133:
+    ///
+    /// `LBracket: '[';`
+    ///
+    #[parol_runtime::function_name::named]
+    fn l_bracket(&mut self, l_bracket: &ParseTreeType<'t>) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let l_bracket = l_bracket
+            .token()?
+            .try_into()
+            .map_err(parol_runtime::ParolError::UserError)?;
+        let l_bracket_built = LBracket { l_bracket };
+        // Calling user action here
+        self.user_grammar.l_bracket(&l_bracket_built)?;
+        self.push(ASTType::LBracket(l_bracket_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 134:
+    ///
+    /// `RBracket: ']';`
+    ///
+    #[parol_runtime::function_name::named]
+    fn r_bracket(&mut self, r_bracket: &ParseTreeType<'t>) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let r_bracket = r_bracket
+            .token()?
+            .try_into()
+            .map_err(parol_runtime::ParolError::UserError)?;
+        let r_bracket_built = RBracket { r_bracket };
+        // Calling user action here
+        self.user_grammar.r_bracket(&r_bracket_built)?;
+        self.push(ASTType::RBracket(r_bracket_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 135:
+    ///
+    /// `LBrace: '{';`
+    ///
+    #[parol_runtime::function_name::named]
+    fn l_brace(&mut self, l_brace: &ParseTreeType<'t>) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let l_brace = l_brace
+            .token()?
+            .try_into()
+            .map_err(parol_runtime::ParolError::UserError)?;
+        let l_brace_built = LBrace { l_brace };
+        // Calling user action here
+        self.user_grammar.l_brace(&l_brace_built)?;
+        self.push(ASTType::LBrace(l_brace_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 136:
+    ///
+    /// `RBrace: '}';`
+    ///
+    #[parol_runtime::function_name::named]
+    fn r_brace(&mut self, r_brace: &ParseTreeType<'t>) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let r_brace = r_brace
+            .token()?
+            .try_into()
+            .map_err(parol_runtime::ParolError::UserError)?;
+        let r_brace_built = RBrace { r_brace };
+        // Calling user action here
+        self.user_grammar.r_brace(&r_brace_built)?;
+        self.push(ASTType::RBrace(r_brace_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 137:
+    ///
+    /// `SectionSeparator: "%%";`
+    ///
+    #[parol_runtime::function_name::named]
+    fn section_separator(&mut self, section_separator: &ParseTreeType<'t>) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let section_separator = section_separator
+            .token()?
+            .try_into()
+            .map_err(parol_runtime::ParolError::UserError)?;
+        let section_separator_built = SectionSeparator { section_separator };
+        // Calling user action here
+        self.user_grammar
+            .section_separator(&section_separator_built)?;
+        self.push(ASTType::SectionSeparator(section_separator_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 138:
+    ///
+    /// `Assign: "=";`
+    ///
+    #[parol_runtime::function_name::named]
+    fn assign(&mut self, assign: &ParseTreeType<'t>) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let assign = assign
+            .token()?
+            .try_into()
+            .map_err(parol_runtime::ParolError::UserError)?;
+        let assign_built = Assign { assign };
+        // Calling user action here
+        self.user_grammar.assign(&assign_built)?;
+        self.push(ASTType::Assign(assign_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 139:
+    ///
+    /// `Comma: ",";`
+    ///
+    #[parol_runtime::function_name::named]
+    fn comma(&mut self, comma: &ParseTreeType<'t>) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let comma = comma
+            .token()?
+            .try_into()
+            .map_err(parol_runtime::ParolError::UserError)?;
+        let comma_built = Comma { comma };
+        // Calling user action here
+        self.user_grammar.comma(&comma_built)?;
+        self.push(ASTType::Comma(comma_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 140:
+    ///
+    /// `Colon: ":";`
+    ///
+    #[parol_runtime::function_name::named]
+    fn colon(&mut self, colon: &ParseTreeType<'t>) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let colon = colon
+            .token()?
+            .try_into()
+            .map_err(parol_runtime::ParolError::UserError)?;
+        let colon_built = Colon { colon };
+        // Calling user action here
+        self.user_grammar.colon(&colon_built)?;
+        self.push(ASTType::Colon(colon_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 141:
+    ///
+    /// `Semicolon: ";";`
+    ///
+    #[parol_runtime::function_name::named]
+    fn semicolon(&mut self, semicolon: &ParseTreeType<'t>) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let semicolon = semicolon
+            .token()?
+            .try_into()
+            .map_err(parol_runtime::ParolError::UserError)?;
+        let semicolon_built = Semicolon { semicolon };
+        // Calling user action here
+        self.user_grammar.semicolon(&semicolon_built)?;
+        self.push(ASTType::Semicolon(semicolon_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 142:
+    ///
+    /// `DoubleColon: "::";`
+    ///
+    #[parol_runtime::function_name::named]
+    fn double_colon(&mut self, double_colon: &ParseTreeType<'t>) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let double_colon = double_colon
+            .token()?
+            .try_into()
+            .map_err(parol_runtime::ParolError::UserError)?;
+        let double_colon_built = DoubleColon { double_colon };
+        // Calling user action here
+        self.user_grammar.double_colon(&double_colon_built)?;
+        self.push(ASTType::DoubleColon(double_colon_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 143:
+    ///
+    /// `AlternationSeparator: '|';`
+    ///
+    #[parol_runtime::function_name::named]
+    fn alternation_separator(&mut self, alternation_separator: &ParseTreeType<'t>) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let alternation_separator = alternation_separator
+            .token()?
+            .try_into()
+            .map_err(parol_runtime::ParolError::UserError)?;
+        let alternation_separator_built = AlternationSeparator {
+            alternation_separator,
+        };
+        // Calling user action here
+        self.user_grammar
+            .alternation_separator(&alternation_separator_built)?;
+        self.push(
+            ASTType::AlternationSeparator(alternation_separator_built),
+            context,
+        );
+        Ok(())
+    }
+
+    /// Semantic action for production 144:
+    ///
+    /// `Regex: "/(\\.|[^\/\*])(\\.|[^\/])*/";`
+    ///
+    #[parol_runtime::function_name::named]
+    fn regex(&mut self, regex: &ParseTreeType<'t>) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let regex = regex
+            .token()?
+            .try_into()
+            .map_err(parol_runtime::ParolError::UserError)?;
+        let regex_built = Regex { regex };
+        // Calling user action here
+        self.user_grammar.regex(&regex_built)?;
+        self.push(ASTType::Regex(regex_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 145:
+    ///
+    /// `LineComment: /\/\/.*(\r\n|\r|\n)?/;`
+    ///
+    #[parol_runtime::function_name::named]
+    fn line_comment(&mut self, line_comment: &ParseTreeType<'t>) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let line_comment = line_comment
+            .token()?
+            .try_into()
+            .map_err(parol_runtime::ParolError::UserError)?;
+        let line_comment_built = LineComment { line_comment };
+        // Calling user action here
+        self.user_grammar.line_comment(&line_comment_built)?;
+        self.push(ASTType::LineComment(line_comment_built), context);
+        Ok(())
+    }
+
+    /// Semantic action for production 146:
+    ///
+    /// `BlockComment: /\/\*\/?([^\/]|[^*]\/)*\*\//;`
+    ///
+    #[parol_runtime::function_name::named]
+    fn block_comment(&mut self, block_comment: &ParseTreeType<'t>) -> Result<()> {
+        let context = function_name!();
+        trace!("{}", self.trace_item_stack(context));
+        let block_comment = block_comment
+            .token()?
+            .try_into()
+            .map_err(parol_runtime::ParolError::UserError)?;
+        let block_comment_built = BlockComment { block_comment };
+        // Calling user action here
+        self.user_grammar.block_comment(&block_comment_built)?;
+        self.push(ASTType::BlockComment(block_comment_built), context);
+        Ok(())
+    }
 }
 
 impl<'t> UserActionsTrait<'t> for ParolLsGrammarAuto<'t, '_> {
@@ -3258,105 +5415,202 @@ impl<'t> UserActionsTrait<'t> for ParolLsGrammarAuto<'t, '_> {
         children: &[ParseTreeType<'t>],
     ) -> Result<()> {
         match prod_num {
-            0 => self.parol_ls(&children[0], &children[1]),
-            1 => self.prolog(&children[0], &children[1], &children[2]),
-            2 => self.prolog_list0_0(&children[0], &children[1]),
-            3 => self.prolog_list0_1(),
-            4 => self.prolog_list_0(&children[0], &children[1]),
-            5 => self.prolog_list_1(),
-            6 => self.start_declaration(&children[0], &children[1]),
-            7 => self.declaration_0(&children[0], &children[1]),
-            8 => self.declaration_1(&children[0], &children[1]),
-            9 => self.declaration_2(&children[0], &children[1], &children[2], &children[3]),
-            10 => self.declaration_3(&children[0], &children[1], &children[2], &children[3]),
-            11 => self.declaration_4(&children[0], &children[1]),
-            12 => self.declaration_5(&children[0], &children[1]),
+            0 => self.parol_ls(&children[0], &children[1], &children[2]),
+            1 => self.prolog(&children[0], &children[1]),
+            2 => self.prolog_list_0(&children[0], &children[1]),
+            3 => self.prolog_list_1(),
+            4 => self.start_declaration(&children[0], &children[1], &children[2], &children[3]),
+            5 => self.prolog_element_0(&children[0]),
+            6 => self.prolog_element_1(&children[0]),
+            7 => self.declaration_0(&children[0]),
+            8 => self.declaration_1(&children[0]),
+            9 => self.declaration_2(&children[0]),
+            10 => self.declaration_3(&children[0]),
+            11 => self.declaration_4(&children[0]),
+            12 => self.declaration_5(&children[0]),
             13 => self.declaration_6(&children[0]),
-            14 => self.scanner_directives_0(&children[0], &children[1]),
-            15 => self.scanner_directives_1(&children[0], &children[1], &children[2]),
-            16 => self.scanner_directives_2(&children[0]),
-            17 => self.scanner_directives_3(&children[0]),
-            18 => self.scanner_directives_4(&children[0], &children[1]),
-            19 => self.scanner_directives_5(&children[0], &children[1], &children[2]),
-            20 => self.scanner_directives_6(&children[0]),
-            21 => self.scanner_state_directives_0(&children[0], &children[1]),
-            22 => self.scanner_state_directives_1(&children[0], &children[1]),
-            23 => self.scanner_state_directives_2(&children[0]),
-            24 => self.grammar_definition(&children[0], &children[1], &children[2]),
-            25 => self.grammar_definition_list_0(&children[0], &children[1]),
-            26 => self.grammar_definition_list_1(),
-            27 => self.double_colon(&children[0]),
-            28 => self.production_l_h_s(&children[0], &children[1]),
-            29 => self.production(&children[0], &children[1], &children[2]),
-            30 => self.alternations(&children[0], &children[1]),
-            31 => self.alternations_list_0(&children[0], &children[1], &children[2]),
-            32 => self.alternations_list_1(),
-            33 => self.alternation(&children[0]),
-            34 => self.alternation_list_0(&children[0], &children[1]),
-            35 => self.alternation_list_1(),
-            36 => self.factor_0(&children[0]),
-            37 => self.factor_1(&children[0]),
-            38 => self.factor_2(&children[0]),
-            39 => self.factor_3(&children[0]),
-            40 => self.symbol_0(&children[0]),
-            41 => self.symbol_1(&children[0]),
-            42 => self.symbol_2(&children[0]),
-            43 => self.token_literal_0(&children[0]),
-            44 => self.token_literal_1(&children[0]),
-            45 => self.token_literal_2(&children[0]),
-            46 => self.token_expression(&children[0], &children[1]),
-            47 => self.token_expression_opt_0(&children[0]),
-            48 => self.token_expression_opt_1(),
-            49 => self.simple_token(&children[0], &children[1]),
-            50 => self.simple_token_opt_0(&children[0]),
-            51 => self.simple_token_opt_1(),
-            52 => self.token_with_states(
+            14 => self.title_decl(&children[0], &children[1], &children[2], &children[3]),
+            15 => self.comment_decl(&children[0], &children[1], &children[2], &children[3]),
+            16 => self.user_type_decl(
+                &children[0],
+                &children[1],
+                &children[2],
+                &children[3],
+                &children[4],
+                &children[5],
+                &children[6],
+            ),
+            17 => self.nt_type_decl(
+                &children[0],
+                &children[1],
+                &children[2],
+                &children[3],
+                &children[4],
+                &children[5],
+                &children[6],
+            ),
+            18 => self.t_type_decl(&children[0], &children[1], &children[2], &children[3]),
+            19 => self.grammar_type_decl(&children[0], &children[1], &children[2], &children[3]),
+            20 => self.scanner_directives_0(&children[0]),
+            21 => self.scanner_directives_1(&children[0]),
+            22 => self.scanner_directives_2(&children[0]),
+            23 => self.scanner_directives_3(&children[0]),
+            24 => self.scanner_directives_4(&children[0]),
+            25 => self.scanner_directives_5(&children[0]),
+            26 => self.scanner_directives_6(&children[0]),
+            27 => self.line_comment_decl(&children[0], &children[1], &children[2], &children[3]),
+            28 => self.block_comment_decl(
+                &children[0],
+                &children[1],
+                &children[2],
+                &children[3],
+                &children[4],
+                &children[5],
+            ),
+            29 => self.auto_newline_off_decl(&children[0], &children[1]),
+            30 => self.auto_ws_off_decl(&children[0], &children[1]),
+            31 => self.skip_decl(&children[0], &children[1], &children[2], &children[3]),
+            32 => self.on_decl(
                 &children[0],
                 &children[1],
                 &children[2],
                 &children[3],
                 &children[4],
             ),
-            53 => self.token_with_states_opt_0(&children[0]),
-            54 => self.token_with_states_opt_1(),
-            55 => self.group(&children[0], &children[1], &children[2]),
-            56 => self.optional(&children[0], &children[1], &children[2]),
-            57 => self.repeat(&children[0], &children[1], &children[2]),
-            58 => self.non_terminal(&children[0], &children[1]),
-            59 => self.non_terminal_opt_0(&children[0]),
-            60 => self.non_terminal_opt_1(),
-            61 => self.identifier(&children[0]),
-            62 => self.string(&children[0]),
-            63 => self.literal_string(&children[0]),
-            64 => self.scanner_state(
+            33 => self.allow_unmatched_decl(&children[0], &children[1]),
+            34 => self.scanner_state_directives_0(&children[0]),
+            35 => self.scanner_state_directives_1(&children[0]),
+            36 => self.scanner_state_directives_2(&children[0]),
+            37 => self.enter_decl(&children[0], &children[1], &children[2], &children[3]),
+            38 => self.push_decl(&children[0], &children[1], &children[2], &children[3]),
+            39 => self.pop_decl(&children[0], &children[1]),
+            40 => self.grammar_definition(&children[0], &children[1], &children[2]),
+            41 => self.grammar_definition_list_0(&children[0], &children[1]),
+            42 => self.grammar_definition_list_1(),
+            43 => self.grammar_element(&children[0]),
+            44 => self.production_l_h_s(&children[0], &children[1], &children[2], &children[3]),
+            45 => self.production(&children[0], &children[1], &children[2], &children[3]),
+            46 => self.alternations(&children[0], &children[1]),
+            47 => self.alternations_list_0(&children[0], &children[1]),
+            48 => self.alternations_list_1(),
+            49 => self.alternation_part(&children[0], &children[1], &children[2]),
+            50 => self.alternation(&children[0]),
+            51 => self.alternation_list_0(&children[0], &children[1], &children[2]),
+            52 => self.alternation_list_1(),
+            53 => self.factor_0(&children[0]),
+            54 => self.factor_1(&children[0]),
+            55 => self.factor_2(&children[0]),
+            56 => self.factor_3(&children[0]),
+            57 => self.symbol(&children[0]),
+            58 => self.symbol_kind_0(&children[0]),
+            59 => self.symbol_kind_1(&children[0]),
+            60 => self.symbol_kind_2(&children[0]),
+            61 => self.token_literal_0(&children[0]),
+            62 => self.token_literal_1(&children[0]),
+            63 => self.token_literal_2(&children[0]),
+            64 => self.token_expression(&children[0], &children[1]),
+            65 => self.token_expression_opt_0(&children[0]),
+            66 => self.token_expression_opt_1(),
+            67 => self.simple_token(&children[0], &children[1]),
+            68 => self.simple_token_opt_0(&children[0]),
+            69 => self.simple_token_opt_1(),
+            70 => self.token_with_states(
                 &children[0],
                 &children[1],
                 &children[2],
                 &children[3],
                 &children[4],
+                &children[5],
+                &children[6],
             ),
-            65 => self.scanner_state_list_0(&children[0], &children[1]),
-            66 => self.scanner_state_list_1(),
-            67 => self.identifier_list(&children[0], &children[1]),
-            68 => self.identifier_list_list_0(&children[0], &children[1], &children[2]),
-            69 => self.identifier_list_list_1(),
-            70 => self.a_s_t_control_0(&children[0]),
-            71 => self.a_s_t_control_1(&children[0], &children[1]),
-            72 => self.a_s_t_control_2(&children[0]),
-            73 => self.a_s_t_control_opt_0(&children[0]),
-            74 => self.a_s_t_control_opt_1(),
-            75 => self.member_name(&children[0], &children[1]),
-            76 => self.cut_operator(&children[0]),
-            77 => self.user_type_declaration(&children[0], &children[1]),
-            78 => self.user_type_name(&children[0], &children[1]),
-            79 => self.user_type_name_list_0(&children[0], &children[1], &children[2]),
-            80 => self.user_type_name_list_1(),
-            81 => self.regex(&children[0]),
-            82 => self.look_ahead(&children[0], &children[1]),
-            83 => self.look_ahead_group_0(&children[0]),
-            84 => self.look_ahead_group_1(&children[0]),
-            85 => self.positive_lookahead(&children[0]),
-            86 => self.negative_lookahead(&children[0]),
+            71 => self.token_with_states_opt_0(&children[0]),
+            72 => self.token_with_states_opt_1(),
+            73 => self.group(&children[0], &children[1], &children[2], &children[3]),
+            74 => self.optional(&children[0], &children[1], &children[2], &children[3]),
+            75 => self.repeat(&children[0], &children[1], &children[2], &children[3]),
+            76 => self.non_terminal(&children[0], &children[1]),
+            77 => self.non_terminal_opt_0(&children[0]),
+            78 => self.non_terminal_opt_1(),
+            79 => self.scanner_state(
+                &children[0],
+                &children[1],
+                &children[2],
+                &children[3],
+                &children[4],
+                &children[5],
+                &children[6],
+                &children[7],
+                &children[8],
+            ),
+            80 => self.scanner_state_list_0(&children[0], &children[1]),
+            81 => self.scanner_state_list_1(),
+            82 => self.scanner_state_element(&children[0]),
+            83 => self.identifier_list(&children[0], &children[1]),
+            84 => {
+                self.identifier_list_list_0(&children[0], &children[1], &children[2], &children[3])
+            }
+            85 => self.identifier_list_list_1(),
+            86 => self.a_s_t_control_0(&children[0]),
+            87 => self.a_s_t_control_1(&children[0], &children[1]),
+            88 => self.a_s_t_control_2(&children[0]),
+            89 => self.a_s_t_control_opt_0(&children[0]),
+            90 => self.a_s_t_control_opt_1(),
+            91 => self.member_name(&children[0], &children[1]),
+            92 => self.user_type_declaration(&children[0], &children[1]),
+            93 => self.user_type_name(&children[0], &children[1]),
+            94 => self.user_type_name_list_0(&children[0], &children[1], &children[2]),
+            95 => self.user_type_name_list_1(),
+            96 => self.look_ahead(&children[0], &children[1]),
+            97 => self.look_ahead_group_0(&children[0]),
+            98 => self.look_ahead_group_1(&children[0]),
+            99 => self.comments(&children[0]),
+            100 => self.comments_list_0(&children[0], &children[1]),
+            101 => self.comments_list_1(),
+            102 => self.comment_0(&children[0]),
+            103 => self.comment_1(&children[0]),
+            104 => self.start_keyword(&children[0]),
+            105 => self.scanner_state_keyword(&children[0]),
+            106 => self.title_keyword(&children[0]),
+            107 => self.user_type_keyword(&children[0]),
+            108 => self.nt_type_keyword(&children[0]),
+            109 => self.t_type_keyword(&children[0]),
+            110 => self.grammar_type_keyword(&children[0]),
+            111 => self.line_comment_keyword(&children[0]),
+            112 => self.auto_newline_off_keyword(&children[0]),
+            113 => self.auto_ws_off_keyword(&children[0]),
+            114 => self.block_comment_keyword(&children[0]),
+            115 => self.skip_keyword(&children[0]),
+            116 => self.on_keyword(&children[0]),
+            117 => self.enter_keyword(&children[0]),
+            118 => self.push_keyword(&children[0]),
+            119 => self.pop_keyword(&children[0]),
+            120 => self.allow_unmatched_keyword(&children[0]),
+            121 => self.comment_keyword(&children[0]),
+            122 => self.identifier(&children[0]),
+            123 => self.string(&children[0]),
+            124 => self.literal_string(&children[0]),
+            125 => self.positive_lookahead(&children[0]),
+            126 => self.negative_lookahead(&children[0]),
+            127 => self.at_operator(&children[0]),
+            128 => self.cut_operator(&children[0]),
+            129 => self.l_angle(&children[0]),
+            130 => self.r_angle(&children[0]),
+            131 => self.l_paren(&children[0]),
+            132 => self.r_paren(&children[0]),
+            133 => self.l_bracket(&children[0]),
+            134 => self.r_bracket(&children[0]),
+            135 => self.l_brace(&children[0]),
+            136 => self.r_brace(&children[0]),
+            137 => self.section_separator(&children[0]),
+            138 => self.assign(&children[0]),
+            139 => self.comma(&children[0]),
+            140 => self.colon(&children[0]),
+            141 => self.semicolon(&children[0]),
+            142 => self.double_colon(&children[0]),
+            143 => self.alternation_separator(&children[0]),
+            144 => self.regex(&children[0]),
+            145 => self.line_comment(&children[0]),
+            146 => self.block_comment(&children[0]),
             _ => Err(ParserError::InternalError(format!(
                 "Unhandled production number: {prod_num}"
             ))

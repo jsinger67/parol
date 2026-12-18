@@ -1,61 +1,68 @@
-use crate::parol_ls_grammar_trait::{ScannerDirectives, ScannerState, ScannerStateList};
+use crate::formatting::Line;
+use crate::parol_ls_grammar_trait::{ScannerState, ScannerStateList};
 
-use super::super::comments::Comments;
-use super::super::context::FormatterContext;
 use super::super::fmt_options::FmtOptions;
-use super::dispatch::handle_scanner_directives;
-use super::helpers::{comment_opts_force_single_newline, format_comments_before_token};
-use super::scanner_fmt::format_scanner_directives_with_context;
+use super::super::indent::Indent;
+use super::helpers::{render_slot_left, render_slot_or_space};
+use super::scanner_fmt::format_scanner_directive;
 use super::traits::Fmt;
 
-impl Fmt for ScannerDirectives {
-    fn txt(&self, options: &FmtOptions, comments: Comments) -> (String, Comments) {
-        let context = FormatterContext::new(options);
-        format_scanner_directives_with_context(self, &context, comments)
-    }
-}
-
 impl Fmt for ScannerState {
-    fn txt(&self, options: &FmtOptions, comments: Comments) -> (String, Comments) {
-        let nl_before_closing_brace = if self.scanner_state_list.is_empty() {
-            ""
-        } else {
-            "\n"
-        };
-        let (identifier, comments) = self.identifier.txt(options, comments);
+    /// Layout (ported from the former trivia-based formatter, golden tests):
+    /// ```text
+    /// %scanner Name {
+    ///     directive
+    ///     // trailing comment stays on its own directive line
+    /// }
+    /// ```
+    /// The separator in front of a scanner state is provided by the prolog
+    /// fold. Each body entry starts on a new indented line unless the previous
+    /// content already ended with one (a trailing line comment, or a slot right
+    /// after `{`). An empty body keeps `{}`; otherwise the closing brace goes
+    /// on its own line when the body does not end with a newline.
+    fn txt(&self, options: &FmtOptions, _prev_ends_nl: bool) -> String {
         let inner_options = options.clone().next_depth();
-        let (scanner_state_list, comments) = self.scanner_state_list.iter().fold(
-            (String::new(), comments),
-            |(mut acc, comments), s| {
-                let (s_str, comments) = s.txt(&inner_options, comments);
-                acc.push_str(&s_str);
-                (acc, comments)
-            },
-        );
+        let base_indent = Indent::make_indent(inner_options.nesting_depth);
 
-        let (comments_before_scanner, comments) = format_comments_before_token(
-            comments,
-            &self.percent_scanner,
-            &comment_opts_force_single_newline(options),
-        );
-        (
-            format!(
-                "{}\n{} {} {}{}{}{}",
-                comments_before_scanner,
-                self.percent_scanner,
-                identifier,
-                self.l_brace,
-                scanner_state_list,
-                nl_before_closing_brace,
-                self.r_brace,
-            ),
-            comments,
-        )
+        // Slot right after `{`; a line comment there forces a newline and thus
+        // suppresses the extra line break before the first directive.
+        let after_brace = render_slot_left(&self.comments1, options);
+
+        let mut body = String::new();
+        let mut prev_ends_nl = Line::ends_with_nl(&after_brace);
+        for entry in &self.scanner_state_list {
+            if !prev_ends_nl {
+                body.push('\n');
+            }
+            body.push_str(&base_indent);
+            let text = entry.txt(&inner_options, false);
+            body.push_str(&text);
+            prev_ends_nl = Line::ends_with_nl(&text);
+        }
+
+        let mut out = self.scanner_state_keyword.to_string();
+        out.push_str(&render_slot_or_space(&self.comments, options));
+        out.push_str(&self.identifier.txt(options, false));
+        // Slot between name and `{`: left-padded; the caller's space below
+        // keeps the empty-slot case identical to the old layout.
+        out.push_str(&render_slot_left(&self.comments0, options));
+        out.push(' ');
+        out.push_str(&self.l_brace.to_string());
+        out.push_str(&after_brace);
+        out.push_str(&body);
+        if !body.is_empty() && !Line::ends_with_nl(&body) {
+            out.push('\n');
+        }
+        out.push_str(&self.r_brace.to_string());
+        // Trailing slot after `}` (left-padded so a same-line comment keeps
+        // its separating space).
+        out.push_str(&render_slot_left(&self.comments2, options));
+        out
     }
 }
 
 impl Fmt for ScannerStateList {
-    fn txt(&self, options: &FmtOptions, comments: Comments) -> (String, Comments) {
-        handle_scanner_directives(&self.scanner_directives, options, comments)
+    fn txt(&self, options: &FmtOptions, _prev_ends_nl: bool) -> String {
+        format_scanner_directive(&self.scanner_state_element.scanner_directives, options)
     }
 }

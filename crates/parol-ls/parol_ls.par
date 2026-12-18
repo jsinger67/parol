@@ -2,91 +2,159 @@
 %title "Parol grammar"
 %comment "Parol's own grammar enhanced with comment processing"
 %grammar_type 'll(k)'
-%line_comment '//'
-%block_comment '/*' '*/'
 %t_type crate::parol_ls_grammar::OwnedToken
 
 %%
 
 ParolLs
-    : Prolog GrammarDefinition
+    : Comments Prolog GrammarDefinition
     ;
 
 Prolog
-    : StartDeclaration { Declaration } { ScannerState }
+    : StartDeclaration { PrologElement }
     ;
 
 StartDeclaration
-    : "%start" Identifier
+    : StartKeyword Comments Identifier Comments
+    ;
+
+PrologElement
+    : Declaration | ScannerState
     ;
 
 Declaration
-    : "%title" String
-    | "%comment" String
-    | "%user_type" Identifier "=" UserTypeName
-    | "%nt_type" Identifier@nt_name "=" UserTypeName@nt_type // User type for a non-terminal
-    | "%t_type" UserTypeName@t_type // User type for all terminals, the last will win
-    | '%grammar_type' LiteralString // The type of the grammar, e.g. LL(k), LALR(1)
+    : TitleDecl
+    | CommentDecl
+    | UserTypeDecl
+    | NtTypeDecl
+    | TTypeDecl
+    | GrammarTypeDecl
     | ScannerDirectives
     ;
 
+TitleDecl
+    : TitleKeyword Comments String Comments
+    ;
+
+CommentDecl
+    : CommentKeyword Comments String Comments
+    ;
+
+UserTypeDecl
+    : UserTypeKeyword Comments Identifier Comments Assign UserTypeName Comments
+    ;
+
+// User type for a non-terminal
+NtTypeDecl
+    : NtTypeKeyword Comments Identifier@nt_name Comments Assign UserTypeName@nt_type Comments
+    ;
+
+// User type for all terminals, the last will win
+TTypeDecl
+    : TTypeKeyword Comments UserTypeName@t_type Comments
+    ;
+
+// The type of the grammar, e.g. LL(k), LALR(1)
+GrammarTypeDecl
+    : GrammarTypeKeyword Comments LiteralString Comments
+    ;
+
 ScannerDirectives
-    : "%line_comment" TokenLiteral
-    | "%block_comment" TokenLiteral TokenLiteral
-    | "%auto_newline_off"
-    | "%auto_ws_off"
-    | '%skip' IdentifierList
-    | '%on' IdentifierList ScannerStateDirectives
-    | "%allow_unmatched"
+    : LineCommentDecl
+    | BlockCommentDecl
+    | AutoNewlineOffDecl
+    | AutoWsOffDecl
+    | SkipDecl
+    | OnDecl
+    | AllowUnmatchedDecl
+    ;
+
+LineCommentDecl
+    : LineCommentKeyword Comments TokenLiteral Comments
+    ;
+
+BlockCommentDecl
+    : BlockCommentKeyword Comments TokenLiteral Comments TokenLiteral Comments
+    ;
+
+AutoNewlineOffDecl
+    : AutoNewlineOffKeyword Comments
+    ;
+
+AutoWsOffDecl
+    : AutoWsOffKeyword Comments
+    ;
+
+SkipDecl
+    : SkipKeyword Comments IdentifierList Comments
+    ;
+
+OnDecl
+    : OnKeyword Comments IdentifierList Comments ScannerStateDirectives
+    ;
+
+AllowUnmatchedDecl
+    : AllowUnmatchedKeyword Comments
     ;
 
 ScannerStateDirectives
-    : '%enter' Identifier // Scanner state enter directives
-    | '%push' Identifier // Scanner state push directives
-    | '%pop' // Scanner state pop directives
+    : EnterDecl | PushDecl | PopDecl
+    ;
+
+EnterDecl
+    : EnterKeyword Comments Identifier Comments // Scanner state enter directives
+    ;
+
+PushDecl
+    : PushKeyword Comments Identifier Comments // Scanner state push directives
+    ;
+
+PopDecl
+    : PopKeyword Comments // Scanner state pop directives
     ;
 
 GrammarDefinition
-    : "%%" Production { Production }
+    : SectionSeparator Comments { GrammarElement }
     ;
 
-DoubleColon
-    : "::"
+GrammarElement
+    : Production
     ;
 
 ProductionLHS
-    : Identifier ":"
+    : Identifier Comments Colon Comments
     ;
 
 Production
-    : ProductionLHS Alternations ";"
+    : ProductionLHS Alternations Semicolon Comments
     ;
 
 Alternations
-    : Alternation { '|' Alternation }
+    : Alternation { AlternationPart }
+    ;
+
+AlternationPart
+    : AlternationSeparator Comments Alternation
     ;
 
 Alternation
-    : { Factor }
+    : { Factor Comments }
     ;
 
 Factor
-    : Group
-    | Repeat
-    | Optional
-    | Symbol
+    : Group | Repeat | Optional | Symbol
     ;
 
 Symbol
-    : NonTerminal
-    | SimpleToken
-    | TokenWithStates
+    : SymbolKind
+    ;
+
+SymbolKind
+    : NonTerminal | SimpleToken | TokenWithStates
     ;
 
 TokenLiteral
-    : String
-    | LiteralString
-    | Regex
+    : String | LiteralString | Regex
     ;
 
 TokenExpression
@@ -98,23 +166,140 @@ SimpleToken
     ;
 
 TokenWithStates
-    : "<" IdentifierList ">" TokenExpression [ ASTControl ]
+    : LAngle Comments IdentifierList Comments RAngle TokenExpression [ ASTControl ]
     ;
 
 Group
-    : '(' Alternations ')'
+    : LParen Comments Alternations RParen
     ;
 
 Optional
-    : '[' Alternations ']'
+    : LBracket Comments Alternations RBracket
     ;
 
 Repeat
-    : '{' Alternations '}'
+    : LBrace Comments Alternations RBrace
     ;
 
 NonTerminal
     : Identifier [ ASTControl ]
+    ;
+
+ScannerState
+    : ScannerStateKeyword Comments Identifier Comments LBrace Comments { ScannerStateElement } RBrace Comments
+    ;
+
+ScannerStateElement
+    : ScannerDirectives
+    ;
+
+IdentifierList
+    : Identifier { Comma Comments Identifier }
+    ;
+
+ASTControl
+    : CutOperator | MemberName [ UserTypeDeclaration ] | UserTypeDeclaration
+    ;
+
+// The name of the member in the AST as it will appear in the generated code
+MemberName
+    : AtOperator^ Identifier
+    ;
+
+UserTypeDeclaration
+    : Colon UserTypeName
+    ;
+
+UserTypeName
+    : Identifier { DoubleColon Identifier }
+    ;
+
+// The lookahead
+LookAhead
+    : ( PositiveLookahead | NegativeLookahead ) TokenLiteral
+    ;
+
+Comments
+    : { Comment }
+    ;
+
+Comment
+    : LineComment | BlockComment
+    ;
+
+// =================================================================================================
+// Terminals
+// =================================================================================================
+StartKeyword
+    : "%start"
+    ;
+
+ScannerStateKeyword
+    : "%scanner"
+    ;
+
+TitleKeyword
+    : "%title"
+    ;
+
+UserTypeKeyword
+    : "%user_type"
+    ;
+
+NtTypeKeyword
+    : "%nt_type"
+    ;
+
+TTypeKeyword
+    : "%t_type"
+    ;
+
+GrammarTypeKeyword
+    : "%grammar_type"
+    ;
+
+LineCommentKeyword
+    : "%line_comment"
+    ;
+
+AutoNewlineOffKeyword
+    : "%auto_newline_off"
+    ;
+
+AutoWsOffKeyword
+    : "%auto_ws_off"
+    ;
+
+BlockCommentKeyword
+    : "%block_comment"
+    ;
+
+SkipKeyword
+    : "%skip"
+    ;
+
+OnKeyword
+    : "%on"
+    ;
+
+EnterKeyword
+    : "%enter"
+    ;
+
+PushKeyword
+    : "%push"
+    ;
+
+PopKeyword
+    : "%pop"
+    ;
+
+AllowUnmatchedKeyword
+    : "%allow_unmatched"
+    ;
+
+CommentKeyword
+    : "%comment"
     ;
 
 Identifier
@@ -129,46 +314,6 @@ LiteralString
     : /'(\\.|[^'])*'/
     ;
 
-ScannerState
-    : "%scanner" Identifier '{' { ScannerDirectives } '}'
-    ;
-
-IdentifierList
-    : Identifier { "," Identifier }
-    ;
-
-ASTControl
-    : CutOperator
-    | MemberName [ UserTypeDeclaration ]
-    | UserTypeDeclaration
-    ;
-
-// The name of the member in the AST as it will appear in the generated code
-MemberName
-    : '@'^ Identifier
-    ;
-
-CutOperator
-    : '^'
-    ;
-
-UserTypeDeclaration
-    : ":" UserTypeName
-    ;
-
-UserTypeName
-    : Identifier { DoubleColon Identifier }
-    ;
-
-Regex
-    : "/(\\.|[^\/])*/"
-    ;
-
-// The lookahead
-LookAhead
-    : ( PositiveLookahead | NegativeLookahead ) TokenLiteral
-    ;
-
 // The positive lookahead operator
 PositiveLookahead
     : '?='
@@ -177,4 +322,85 @@ PositiveLookahead
 // The negative lookahead operator
 NegativeLookahead
     : '?!'
+    ;
+
+AtOperator
+    : '@'
+    ;
+
+CutOperator
+    : '^'
+    ;
+
+LAngle
+    : '<'
+    ;
+
+RAngle
+    : '>'
+    ;
+
+LParen
+    : '('
+    ;
+
+RParen
+    : ')'
+    ;
+
+LBracket
+    : '['
+    ;
+
+RBracket
+    : ']'
+    ;
+
+LBrace
+    : '{'
+    ;
+
+RBrace
+    : '}'
+    ;
+
+SectionSeparator
+    : "%%"
+    ;
+
+Assign
+    : "="
+    ;
+
+Comma
+    : ","
+    ;
+
+Colon
+    : ":"
+    ;
+
+Semicolon
+    : ";"
+    ;
+
+DoubleColon
+    : "::"
+    ;
+
+AlternationSeparator
+    : '|'
+    ;
+
+Regex
+    : "/(\\.|[^\/\*])(\\.|[^\/])*/"
+    ;
+
+// Terminals recognized in the initial context
+LineComment
+    : /\/\/.*(\r\n|\r|\n)?/
+    ;
+
+BlockComment
+    : /\/\*\/?([^\/]|[^*]\/)*\*\//
     ;
