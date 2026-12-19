@@ -55,18 +55,28 @@ pub(crate) fn slot_tokens(node: &Comments) -> Vec<OwnedToken> {
 
 /// Renders an AST `Comments` slot at its syntactic position.
 ///
-/// Mirrors the normalization of the former trivia pipeline: comment texts
-/// are concatenated verbatim; if the block ends with a line comment, exactly
-/// one trailing newline is enforced (unless `LineEnd::ForceRemove`), so
-/// inline comments stay attached and own-line comments keep their separation.
+/// Comment texts are joined verbatim as before, except that consecutive
+/// comments within the same slot now get a single separating space unless the
+/// previous one already closed its line (a line comment carries its own
+/// trailing newline) — this replaces the old unreadable `/* a *//* b */`
+/// adjacency without splitting trailing slots onto indeterminate lines
+/// (WP5 decision). If the block ends with a line comment, exactly one
+/// trailing newline is enforced (unless `LineEnd::ForceRemove`), so inline
+/// comments stay attached and own-line comments keep their separation.
 pub(crate) fn render_slot(node: &Comments, options: &FmtOptions) -> String {
     let tokens = slot_tokens(node);
-    let mut text = String::new();
-    for token in &tokens {
-        text.push_str(token.text());
-    }
-    if text.is_empty() {
+    if tokens.is_empty() {
         return String::new();
+    }
+    let mut text = String::new();
+    let mut prev_ends_with_newline = false;
+    for token in &tokens {
+        if !text.is_empty() && !prev_ends_with_newline {
+            // Separator between comments within the slot.
+            text.push(' ');
+        }
+        text.push_str(token.text());
+        prev_ends_with_newline = token.is_line_comment();
     }
     let last_is_line_comment = matches!(tokens.last(), Some(t) if t.is_line_comment());
     let options = if last_is_line_comment && options.line_end != LineEnd::ForceRemove {

@@ -1,5 +1,5 @@
 %start ScannerStateSlots // comment between file start and first declaration
-%on WS, COMMENT %enter FIRST /* trailing enter target *//* comment after first declaration */
+%on WS, COMMENT %enter FIRST /* trailing enter target */ /* comment after first declaration */
 
 %scanner FIRST { /* lead inside scanner body */
     %auto_ws_off

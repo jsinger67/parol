@@ -7,20 +7,20 @@
 %%
 
 GroupMultiple
-    : ( /* one */ TermA /* two */// three
+    : ( /* one */ TermA /* two */ // three
  )
     ;
 
 ListMultiple
-    : <INITIAL, /* entry one *//* entry two */ ESC>"x"
+    : <INITIAL, /* entry one */ /* entry two */ ESC>"x"
     ;
 
 SemikolonDockedMultiple
-    : "semi" /* docked one *//* docked two */
+    : "semi" /* docked one */ /* docked two */
     ;
 
 SemikolonOwnLineMultiple
-    : "semi2" /* own line one */// own line two
+    : "semi2" /* own line one */ // own line two
     ;
 
 TermA
