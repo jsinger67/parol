@@ -1,0 +1,49 @@
+%start CommentAfterDelimiters
+%scanner SECOND { %auto_ws_off }
+
+%%
+
+CommentAfterDelimiters
+    : GroupWithComments | OptionalWithComments | RepeatWithComments
+      | AngledListWithComments | SeparatorCommented
+    ;
+
+GroupWithComments
+    : ( /* lead inside group */ TermA /* trail inside group */ )
+    ;
+
+OptionalWithComments
+    : [ /* lead inside optional */ TermB /* trail inside optional */ ]
+    ;
+
+RepeatWithComments
+    : { /* lead inside repeat */ TermC /* trail inside repeat */ }
+    ;
+
+AngledListWithComments
+    : < /* lead inside list */ INITIAL , /* between entries */ SECOND /* trail of list */ > "angle"
+    ;
+
+SeparatorCommented
+    : AltHead | /* comment after separator */ AltTail
+    ;
+
+AltHead
+    : "head"
+    ;
+
+AltTail
+    : "tail"
+    ;
+
+TermA
+    : "a"
+    ;
+
+TermB
+    : "b"
+    ;
+
+TermC
+    : "c"
+    ;

@@ -1,0 +1,28 @@
+%start MultipleCommentsPerSlot
+
+%scanner ESC {
+    %auto_ws_off
+}
+
+%%
+
+GroupMultiple
+    : ( /* one */ TermA /* two */// three
+ )
+    ;
+
+ListMultiple
+    : <INITIAL, /* entry one *//* entry two */ ESC>"x"
+    ;
+
+SemikolonDockedMultiple
+    : "semi" /* docked one *//* docked two */
+    ;
+
+SemikolonOwnLineMultiple
+    : "semi2" /* own line one */// own line two
+    ;
+
+TermA
+    : "a"
+    ;

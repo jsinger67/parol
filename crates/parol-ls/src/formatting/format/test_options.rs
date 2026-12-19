@@ -249,6 +249,45 @@ fn trailing_comment_position_rule_is_stable_on_reparse() {
 }
 
 // ---------------------------------------------------------------------------
+// Line-ending handling
+// ---------------------------------------------------------------------------
+
+/// A CRLF input document must parse and format to content-wise identical
+/// output as its LF counterpart, and formatting stays stable across two
+/// passes. The tokenizer/parser normalizes `\r\n` to `\n`, so the formatter
+/// never re-introduces carriage returns — `LineEnd::Unchanged` therefore
+/// means "leave token-internal newlines alone", not "emit CRLF". (The corpus
+/// golden `crlf_single_alternation.par` covers the same invariant at file
+/// level; this test pins it inline without the harness normalization.)
+#[test]
+fn crlf_input_formats_identically_to_lf() {
+    use super::traits::Fmt;
+
+    let input_lf = "%start G\n// note\n%%\nG: A;\nA: \"a\";\n";
+    let input_crlf = input_lf.replace('\n', "\r\n");
+
+    let options = options_for(|_| {});
+    let grammar = parse_grammar(&input_crlf);
+    let formatted = grammar
+        .grammar
+        .as_ref()
+        .expect("parsed grammar")
+        .txt(&options, false);
+
+    let lf_formatted = fmt(input_lf, options_for(|_| {}));
+    assert_eq!(formatted.replace("\r\n", "\n"), lf_formatted);
+
+    // Idempotent under CRLF: reformatting the formatted output changes nothing.
+    let grammar2 = parse_grammar(&formatted);
+    let second = grammar2
+        .grammar
+        .as_ref()
+        .expect("parsed grammar")
+        .txt(&options, false);
+    assert_eq!(formatted, second);
+}
+
+// ---------------------------------------------------------------------------
 // Invariants over the full golden corpus
 // ---------------------------------------------------------------------------
 

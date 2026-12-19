@@ -1,0 +1,3 @@
+# Test inputs that must keep CRLF line endings on checkout, regardless of
+# the core.autocrlf setting (see .claude/plan-parol-ls-kommentarformatierung.md WP4).
+crates/parol-ls/data/input/crlf_*.par text eol=crlf
