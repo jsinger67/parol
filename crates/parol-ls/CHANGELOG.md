@@ -5,6 +5,26 @@ All notable changes to the "parol-ls" extension will be documented in this file.
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this
 file.
 
+## 5.1.0 - 2026-12-19
+
+* Rework of comment handling in the formatter:
+  * Comments are now first-class syntax nodes (`Comments`/`LineComment`/`BlockComment`) and are
+    rendered from their syntactic slots instead of a sorted trivia queue; the LS grammar captures
+    comments at more positions than before (after `(`, `[`, `{`, after the alternation separator
+    `|`, around scanner states, inside `<...>` and after `,`).
+  * Trailing comments after a production's semicolon now follow their source layout: a comment on
+    the same line stays attached to it (`; // note`), a comment on its own line becomes the leading
+    comment block of the next production.
+  * Multiple comments within one slot are separated by a space instead of being rendered as an
+    unreadable adjacency (`/* a *//* b */`).
+  * Fixed orphaned literal characters when a line comment occupied a slot directly before `{`,
+    `>`, or the alternatives of a production (they no longer get a stray leading space on their
+    own line).
+* Test suite restructure:
+  * Golden formatting tests now run with default options only; per-option behavior is covered by
+    inline characterization tests in `formatting/format/test_options.rs`, plus an idempotency check
+    over every input and option variant.
+
 ## 5.0.2 - 2026-10-10
 
 * Language server enhancements:
