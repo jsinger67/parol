@@ -44,9 +44,15 @@ impl Fmt for ScannerState {
         out.push_str(&render_slot_or_space(&self.comments, options));
         out.push_str(&self.identifier.txt(options, false));
         // Slot between name and `{`: left-padded; the caller's space below
-        // keeps the empty-slot case identical to the old layout.
-        out.push_str(&render_slot_left(&self.comments0, options));
-        out.push(' ');
+        // keeps the empty-slot case identical to the old layout. A line
+        // comment in this slot already closes its line, so pushing a space
+        // would orphan the brace behind a stray leading space — skip it and
+        // let the comment's own newline put `{` at column 0 of the next line.
+        let name_to_brace_slot = render_slot_left(&self.comments0, options);
+        out.push_str(&name_to_brace_slot);
+        if !Line::ends_with_nl(&name_to_brace_slot) {
+            out.push(' ');
+        }
         out.push_str(&self.l_brace.to_string());
         out.push_str(&after_brace);
         out.push_str(&body);

@@ -249,6 +249,56 @@ fn trailing_comment_position_rule_is_stable_on_reparse() {
 }
 
 // ---------------------------------------------------------------------------
+// Comment slots immediately before literal separators
+// ---------------------------------------------------------------------------
+
+/// Format with default options and assert that the result is stable: it must
+/// re-parse, and formatting it once more must yield exactly the same text.
+fn fmt_stably(input: &str) -> String {
+    let first = fmt(input, options_for(|_| {}));
+    let grammar = parse_grammar(&first); // formatted output must re-parse
+    let second = format_grammar(&grammar, &options_for(|_| {}));
+    assert_eq!(first, second, "formatted output is not stable on re-parse");
+    first
+}
+
+/// A line comment between `%scanner` name and `{` closes its own line; the
+/// brace must then start at column 0 of the next line instead of getting a
+/// stray leading space after the comment.
+#[test]
+fn scanner_line_comment_moves_brace_below_name() {
+    let input = "%start Sc\n%scanner WS // note\n{\n    %auto_ws_off\n}\n%%\nSc: \"x\";\n";
+    assert_eq!(
+        fmt_stably(input),
+        "%start Sc\n\n%scanner WS // note\n{\n    %auto_ws_off\n}\n\n%%\n\nSc  : \"x\"\n    ;\n",
+    );
+}
+
+/// A line comment in the state-list slot before `>` has no literal separator
+/// of its own, so the comment's trailing newline already moves `>` to the next
+/// line at column 0; this test pins that shape (and its reparse stability).
+#[test]
+fn state_list_line_comment_moves_angle_below() {
+    let input = "%start G\n%%\nG: Token;\nToken: <INITIAL // note\n> \"x\";\n";
+    assert_eq!(
+        fmt_stably(input),
+        "%start G\n\n%%\n\nG   : Token\n    ;\n\nToken\n    : <INITIAL // note\n>\"x\"\n    ;\n",
+    );
+}
+
+/// A line comment right after the production colon closes its own line; the
+/// alternatives then continue on the next line with the standard 4-space
+/// indent instead of starting at column 1.
+#[test]
+fn production_colon_line_comment_indents_alternatives() {
+    let input = "%start G\n%%\nG : // note\nA \"a\";\nA: \"a\";\n";
+    assert_eq!(
+        fmt_stably(input),
+        "%start G\n\n%%\n\nG   : // note\n    A \"a\"\n    ;\n\nA   : \"a\"\n    ;\n",
+    );
+}
+
+// ---------------------------------------------------------------------------
 // Line-ending handling
 // ---------------------------------------------------------------------------
 

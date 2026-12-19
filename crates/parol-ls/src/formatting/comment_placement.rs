@@ -14,7 +14,6 @@ use super::fmt_options::{FmtOptions, LineEnd};
 
 /// Where a comment sits relative to surrounding code.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
-#[allow(dead_code)] // WP2 primitive; consumed by later formatting work.
 pub(crate) enum CommentPlacement {
     /// The comment starts on the same line as the preceding token or comment
     /// and therefore stays attached to it (nachgestellt).
@@ -28,7 +27,6 @@ pub(crate) enum CommentPlacement {
 impl CommentPlacement {
     /// Classifies `comment` given the end line of whatever content precedes
     /// it (a token, an earlier comment, or nothing at all — e.g. file start).
-    #[allow(dead_code)] // WP2 primitive; consumed by later formatting work.
     pub(crate) fn from_token(prev_end_line: Option<u32>, comment: &OwnedToken) -> Self {
         match prev_end_line {
             Some(prev_end) if comment.location.start_line == prev_end => CommentPlacement::Inline,

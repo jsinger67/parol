@@ -84,8 +84,15 @@ impl Fmt for Production {
             }
         };
 
+        // The colon slot may hold a line comment, which already closes its
+        // line; the separator space in front of the alternatives must then
+        // become just the standard 4-space continuation indent — otherwise
+        // they start at column 1 on the line after the comment. (No extra
+        // newline here: the slot's own trailing newline already broke it.)
+        let alternations_separator = if Line::ends_with_nl(&lhs) { "    " } else { " " };
+
         format!(
-            "{lhs} {alternations_str}{semi_nl_opt}{}{trailing_comments}{prod_nl_opt}",
+            "{lhs}{alternations_separator}{alternations_str}{semi_nl_opt}{}{trailing_comments}{prod_nl_opt}",
             self.semicolon,
         )
     }
