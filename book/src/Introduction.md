@@ -47,3 +47,11 @@ a [Language Server](https://github.com/jsinger67/parol/tree/main/crates/parol-ls
 Generated parsers can recover from syntax errors automatically. This means the parser does not stop
 parsing after the first syntax error, but instead tries to synchronize with the input and continue
 analysis.
+
+## A Little Sister: `prl`
+
+[`prl`](https://github.com/jsinger67/prl) is `parol`'s little sister — a from-scratch rewrite of
+`parol` and `parol_runtime` that generates functionally equivalent parsers for Rust only, with
+significantly fewer dependencies and comparable speed. If you are looking for a drop-in replacement
+for `parol`, `prl` is worth a look; its repository includes
+[a migration guide from parol 5.x](https://github.com/jsinger67/prl/blob/main/docs/migration-from-parol.md).

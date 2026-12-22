@@ -68,6 +68,22 @@ and a [Language Server](https://github.com/jsinger67/parol/tree/main/crates/paro
 - Optional support for LALR(1) grammars in addition to LL(k)
 - Features that Lelek never received
 
+## The Little Sister: `prl`
+
+More recently, I did something bold: using local AI, I rebuilt the entire stack from scratch —
+generator and runtime alike — in about five days. That is roughly the level of development it took
+me about five years to reach with `parol` alone.
+
+The result is [`prl`](https://github.com/jsinger67/prl), `parol`'s little sister: functionally
+equivalent to `parol` version 5, with significantly fewer dependencies and at least on par in terms
+of speed. A `parol` user might well consider using it as a drop-in replacement — see its
+[migration guide](https://github.com/jsinger67/prl/blob/main/docs/migration-from-parol.md) for the
+full comparison. Known gaps: no C# target and no language server, although [`parol-ls`](https://github.com/jsinger67/parol/tree/main/crates/parol-ls)
+is fully compatible and usable with `prl` grammars.
+
+The development happened with VS Code and the Claude Code extension, plus Unsloth Desktop running
+the local model `unsloth/Qwen4-35B-A3B-GGUF` (`UD-IQ1_M`).
+
 [^1]: To be fair, parol is not immune to stack overflows. In deeply nested expressions, the
 resulting data structures also become deeply nested. Some compiler-generated trait implementations
 like `Debug`, `Clone`, or `Drop` can then cause stack overflows. This can be avoided by carefully
