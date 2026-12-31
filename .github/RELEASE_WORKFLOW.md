@@ -21,9 +21,12 @@ The workflow builds binaries for:
 |----------|--------|-----|
 | Linux x86_64 | `x86_64-unknown-linux-gnu` | ubuntu-latest |
 | Linux ARM64 | `aarch64-unknown-linux-gnu` | ubuntu-latest (with cross) |
-| macOS Intel | `x86_64-apple-darwin` | macos-13 |
 | macOS Apple Silicon | `aarch64-apple-darwin` | macos-latest |
 | Windows x86_64 | `x86_64-pc-windows-msvc` | windows-latest |
+
+> **Note:** The macOS Intel target (`x86_64-apple-darwin`, runner `macos-13`) is currently
+> disabled in the workflow matrix because that runner times out permanently. See the comment in
+> the `strategy.matrix` section of `.github/workflows/release.yml`.
 
 ## Usage
 
@@ -105,6 +108,9 @@ Users can verify binary integrity:
 sha256sum -c checksums.txt
 ```
 
+> **Note:** On Windows releases, `checksums.txt` is generated with `certutil -hashfile`, whose
+> output format differs from the Unix `sha256sum` format; compare the hash value manually there.
+
 ## Pre-release Versions
 
 To create a pre-release, use tags with `alpha`, `beta`, or `rc`:
@@ -141,7 +147,8 @@ To modify the workflow, edit `.github/workflows/release.yml`:
 
 ## Notes
 
-- The workflow runs in parallel across all platforms for speed
+- The workflow runs in parallel across all platforms for speed (fail-fast is disabled, so a
+  single platform failure does not cancel the other builds)
 - Binaries are optimized for size with `--release` builds
 - Each platform has its own artifact upload
 - GitHub Actions provides free build minutes for public repositories
