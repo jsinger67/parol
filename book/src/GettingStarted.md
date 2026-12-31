@@ -123,5 +123,4 @@ For documentation editing conventions, see the
 > The extension exposes language server settings, for example the lookahead limit
 > (`parol-vscode.max_k`) and formatting options (`parol-vscode.formatting.*`).
 > 
-> For Neovim, Helix, Emacs, and other editors that work with standard LSP clients, see
-> [Editor Support](./EditorSupport.md).
+> For Neovim, Helix, Emacs, and Zed, see [Editor Support](./EditorSupport.md).

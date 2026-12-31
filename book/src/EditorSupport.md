@@ -5,7 +5,7 @@ It is a standard LSP server that understands Parol grammar description files (`.
 VS Code users get syntax highlighting, folding, and language icons through the
 [parol-vscode extension](https://marketplace.visualstudio.com/items?itemName=jsinger67.parol-vscode).
 
-This page shows how to use `parol-ls` with other popular editors: Neovim, Helix, and Emacs.
+This page shows how to use `parol-ls` with other popular editors: Neovim, Helix, Emacs, and Zed.
 The setups only require a standard LSP client plugin and the `parol-ls` binary — there is no
 editor-specific code involved.
 
@@ -161,6 +161,34 @@ Opening a `.par` file now starts `parol-ls` automatically via eglot; if that doe
 `M-x eglot`. If you prefer [lsp-mode](https://github.com/emacs-lsp/lsp-mode), register the server
 with `lsp-register-client` in the same way (command `parol-ls`, arguments `--stdio`).
 
+## Zed
+
+Zed support is provided by the [zed-parol](https://github.com/jsinger67/zed-parol) extension.
+It bundles the Tree-sitter grammar
+([tree-sitter-parol](https://github.com/jsinger67/tree-sitter-parol)) together with highlight
+queries, so both syntax highlighting and all `parol-ls` features work out of the box.
+
+The extension is installed as a dev extension from a local clone (Zed compiles the grammar and
+the extension automatically on first install, which requires an internet connection):
+
+1. Clone the extension repository:
+
+    ```shell
+    git clone https://github.com/jsinger67/zed-parol.git
+    ```
+
+2. Make sure `parol-ls` is installed and on your PATH (`cargo install --force parol-ls`).
+
+3. In Zed, open the Extensions page and choose **Install Dev Extension**, then select the
+   cloned directory.
+
+4. Open any `.par` file. The status bar should show the language `Parol`, syntax highlighting is
+   active, and diagnostics/hover/goto-definition/rename/formatting are provided by `parol-ls`,
+   started automatically with `--stdio`.
+
+If something does not work, check the Zed log (`zed: open log` command) for grammar compilation or
+language server startup errors.
+
 ## Verification
 
 Whatever editor you use, the following quick check confirms that everything works:
@@ -194,6 +222,7 @@ Whatever editor you use, the following quick check confirms that everything work
 | Neovim ≥ 0.11     | built-in LSP, this page        | ✓           | ✓                | ✓     | ✓       | ✓      | ✓          | via tree-sitter-parol|
 | Helix             | config.toml, this page         | ✓           | ✓                | ✓     | ✓       | ✓      | ✓          | requires grammar integration |
 | Emacs (eglot)     | eglot, this page               | ✓           | ✓                | ✓     | ✓       | ✓      | ✓          | none (no Tree-sitter)|
+| Zed               | zed-parol extension            | ✓           | ✓                | ✓     | ✓       | ✓      | ✓          | ✓ (bundled grammar + queries)|
 
 ✓ means: provided by `parol-ls` and verified to work with the setup shown above.
 
