@@ -26,8 +26,8 @@ Every archive also contains a `checksums.txt` with SHA256 hashes.
 # Replace <TARGET> with your platform:
 #   - x86_64-unknown-linux-gnu (Linux Intel)
 #   - aarch64-unknown-linux-gnu (Linux ARM64)
-#   - x86_64-apple-darwin (macOS Intel)
 #   - aarch64-apple-darwin (macOS Apple Silicon)
+# (macOS Intel is currently disabled in the release workflow; see Platform Support below)
 # Note: single-binary releases (parol-v*/parol-ls-v* tags) only provide the
 # corresponding archive; download just the one you need.
 
@@ -83,15 +83,21 @@ sha256sum -c checksums.txt
 shasum -a 256 -c checksums.txt
 ```
 
+> **Note:** On Windows releases, `checksums.txt` is generated with `certutil -hashfile`, whose
+> output format differs from the Unix `sha256sum` format; compare the hash value manually there.
+
 ## Platform Support
 
 | Platform | Binary | Target |
 |----------|--------|--------|
 | Linux x86_64 | parol, parol-ls | x86_64-unknown-linux-gnu |
 | Linux ARM64 | parol, parol-ls | aarch64-unknown-linux-gnu |
-| macOS Intel | parol, parol-ls | x86_64-apple-darwin |
 | macOS Apple Silicon | parol, parol-ls | aarch64-apple-darwin |
 | Windows x86_64 | parol.exe, parol-ls.exe | x86_64-pc-windows-msvc |
+
+> **Note:** The macOS Intel target (`x86_64-apple-darwin`) is currently disabled in the release
+> workflow because the `macos-13` runner times out permanently. See
+> [.github/RELEASE_WORKFLOW.md](.github/RELEASE_WORKFLOW.md) for details.
 
 ## Alternative: Build from Source
 
