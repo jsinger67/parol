@@ -5,6 +5,14 @@ All notable changes to the "parol-ls" extension will be documented in this file.
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this
 file.
 
+## 5.1.1 - 2026-12-31
+
+* Fixed empty document outline in editors that do not declare `hierarchicalDocumentSymbolSupport`
+  (e.g. Zed): `textDocument/documentSymbol` now always answers with nested `DocumentSymbols`.
+  Editors without that capability silently ignored the deprecated flat `SymbolInformation[]`
+  response, so their Outline panel stayed empty; the capability negotiation has been dropped.
+* Added a regression test ensuring the nested response shape for any client.
+
 ## 5.1.0 - 2026-12-19
 
 * Rework of comment handling in the formatter:
