@@ -2,21 +2,39 @@
 
 Pre-built binaries for `parol` and `parol-ls` are available on the [GitHub Releases](https://github.com/jsinger67/parol/releases) page.
 
+## Asset Naming
+
+Each release contains one archive per released binary, named after its content:
+
+- `parol-<TARGET>.tar.gz` / `parol-<TARGET>.zip` — contains the `parol` CLI binary
+- `parol-ls-<TARGET>.tar.gz` / `parol-ls-<TARGET>.zip` — contains the `parol-ls` language server
+
+Which archives exist depends on the tag that created the release: a `parol-v*` tag ships only the
+`parol` archive, a `parol-ls-v*` tag only the `parol-ls` archive, and a plain `v*` tag ships both.
+Every archive also contains a `checksums.txt` with SHA256 hashes.
+
+> **Note:** Releases created before this naming change (for example `parol-ls-v5.1.0`) still use
+> the legacy archive name `parol-<TARGET>` even when they only contain the `parol-ls` binary.
+
 ## Quick Start
 
 ### Linux and macOS
 
 ```bash
-# Download the latest release for your platform
-# Replace <VERSION> with the release version (e.g., v5.0.4)
+# Download the release for your platform
+# Replace <VERSION> with the release version (e.g., v5.1.0)
 # Replace <TARGET> with your platform:
 #   - x86_64-unknown-linux-gnu (Linux Intel)
 #   - aarch64-unknown-linux-gnu (Linux ARM64)
 #   - x86_64-apple-darwin (macOS Intel)
 #   - aarch64-apple-darwin (macOS Apple Silicon)
+# Note: single-binary releases (parol-v*/parol-ls-v* tags) only provide the
+# corresponding archive; download just the one you need.
 
 wget https://github.com/jsinger67/parol/releases/download/<VERSION>/parol-<TARGET>.tar.gz
+wget https://github.com/jsinger67/parol/releases/download/<VERSION>/parol-ls-<TARGET>.tar.gz
 tar xzf parol-<TARGET>.tar.gz
+tar xzf parol-ls-<TARGET>.tar.gz
 
 # Move binaries to a directory in your PATH
 sudo mv parol parol-ls /usr/local/bin/
@@ -29,20 +47,23 @@ parol-ls --version
 ### Windows
 
 1. Go to [GitHub Releases](https://github.com/jsinger67/parol/releases)
-2. Download the `.zip` file for your platform
+2. Download the `.zip` file(s) for your platform (`parol-*` and/or `parol-ls-*`)
 3. Extract the files
 4. Add the extraction directory to your `PATH` or move binaries to a directory already in `PATH`
 
 Or use PowerShell:
 
 ```powershell
-# Example: Download and extract parol for Windows
-$version = "v5.0.4"  # Replace with desired version
+# Example: Download and extract parol and parol-ls for Windows
+$version = "<VERSION>"  # Replace with the release tag you want (e.g., parol-ls-v5.1.0)
 $target = "x86_64-pc-windows-msvc"
 
 Invoke-WebRequest -Uri "https://github.com/jsinger67/parol/releases/download/$version/parol-$target.zip" `
   -OutFile "parol.zip"
+Invoke-WebRequest -Uri "https://github.com/jsinger67/parol/releases/download/$version/parol-ls-$target.zip" `
+  -OutFile "parol-ls.zip"
 Expand-Archive -Path "parol.zip" -DestinationPath "."
+Expand-Archive -Path "parol-ls.zip" -DestinationPath "."
 
 # Verify installation
 ./parol.exe --version

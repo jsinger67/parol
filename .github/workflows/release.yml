@@ -164,12 +164,14 @@ jobs:
         if: runner.os != 'Windows'
         run: |
           cd release
-          if [ "${{ steps.release_binaries.outputs.binaries }}" = "parol-ls" ]; then
-            tar czf parol-${{ matrix.target }}.tar.gz ${{ matrix.binary_name_ls }} checksums.txt
-          elif [ "${{ steps.release_binaries.outputs.binaries }}" = "parol" ]; then
+          # One archive per released binary, named after its content:
+          # parol-<target>.tar.gz holds the parol binary,
+          # parol-ls-<target>.tar.gz holds the parol-ls binary.
+          if [ "${{ steps.release_binaries.outputs.binaries }}" != "parol" ]; then
+            tar czf parol-ls-${{ matrix.target }}.tar.gz ${{ matrix.binary_name_ls }} checksums.txt
+          fi
+          if [ "${{ steps.release_binaries.outputs.binaries }}" != "parol-ls" ]; then
             tar czf parol-${{ matrix.target }}.tar.gz ${{ matrix.binary_name_parol }} checksums.txt
-          else
-            tar czf parol-${{ matrix.target }}.tar.gz ${{ matrix.binary_name_parol }} ${{ matrix.binary_name_ls }} checksums.txt
           fi
         shell: bash
 
@@ -177,12 +179,14 @@ jobs:
         if: runner.os == 'Windows'
         run: |
           cd release
-          if [ "${{ steps.release_binaries.outputs.binaries }}" = "parol-ls" ]; then
-            powershell -Command "Compress-Archive -Path '${{ matrix.binary_name_ls }}', 'checksums.txt' -DestinationPath parol-${{ matrix.target }}.zip"
-          elif [ "${{ steps.release_binaries.outputs.binaries }}" = "parol" ]; then
+          # One archive per released binary, named after its content:
+          # parol-<target>.zip holds the parol binary,
+          # parol-ls-<target>.zip holds the parol-ls binary.
+          if [ "${{ steps.release_binaries.outputs.binaries }}" != "parol" ]; then
+            powershell -Command "Compress-Archive -Path '${{ matrix.binary_name_ls }}', 'checksums.txt' -DestinationPath parol-ls-${{ matrix.target }}.zip"
+          fi
+          if [ "${{ steps.release_binaries.outputs.binaries }}" != "parol-ls" ]; then
             powershell -Command "Compress-Archive -Path '${{ matrix.binary_name_parol }}', 'checksums.txt' -DestinationPath parol-${{ matrix.target }}.zip"
-          else
-            powershell -Command "Compress-Archive -Path '${{ matrix.binary_name_parol }}', '${{ matrix.binary_name_ls }}', 'checksums.txt' -DestinationPath parol-${{ matrix.target }}.zip"
           fi
         shell: bash
 
@@ -195,7 +199,9 @@ jobs:
             release/${{ matrix.binary_name_ls }}
             release/checksums.txt
             release/parol-${{ matrix.target }}.tar.gz
+            release/parol-ls-${{ matrix.target }}.tar.gz
             release/parol-${{ matrix.target }}.zip
+            release/parol-ls-${{ matrix.target }}.zip
 
   create-release:
     name: Create Release

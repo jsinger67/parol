@@ -86,12 +86,15 @@ A release contains the binary(s) selected by the tag:
   - `parol` / `parol.exe` - Parser generator CLI
   - `parol-ls` / `parol-ls.exe` - Language server
 
-- **Checksums**:
-  - `checksums.txt` - SHA256 hashes for verification
+- **Archives** — one per released binary, named after its content:
+  - `parol-<target>.tar.gz` / `parol-<target>.zip` - contains the `parol` binary
+  - `parol-ls-<target>.tar.gz` / `parol-ls-<target>.zip` - contains the `parol-ls` binary
+  - A `parol-v*` tag ships only the `parol` archives, a `parol-ls-v*` tag only the `parol-ls`
+    archives, and a plain `v*` tag ships both. Archives are `.tar.gz` on Unix, `.zip` on Windows.
 
-- **Archives**:
-  - Unix: `.tar.gz` files
-  - Windows: `.zip` files
+- **Checksums**:
+  - `checksums.txt` - SHA256 hashes for verification; included in every archive and merged into
+    a single root file at the release
 
 ## Verifying Downloads
 
