@@ -3,6 +3,7 @@
 - [Introduction](./Introduction.md)
 - [History](./History.md)
 - [Getting Started](./GettingStarted.md)
+- [Editor Support](./EditorSupport.md)
 - [Grammar Description Syntax](./ParGrammar.md)
 - [Operator Precedence](./OperatorPrecedence.md)
 - [Operator Associativity](./OperatorAssociativity.md)

@@ -106,15 +106,22 @@ For documentation editing conventions, see the
 > ## VS Code Extension and Language Server
 > 
 > A VS Code extension, [parol-vscode](https://github.com/jsinger67/parol/tree/main/tools/parol-vscode),
-is available.
+> is available.
 > 
 > Install this extension from the VS Code
 > [Marketplace](https://marketplace.visualstudio.com/items?itemName=jsinger67.parol-vscode).
 > It provides syntax highlighting, folding, and language icons, which will be useful for you.
 > 
 > The extension utilizes a
-[Language Server](https://github.com/jsinger67/parol/tree/main/crates/parol-ls) that must be
-installed separately.
+> [Language Server](https://github.com/jsinger67/parol/tree/main/crates/parol-ls) that must be
+> installed separately.
 > 
 > ```shell
 > cargo install --force parol-ls
+> ```
+> 
+> The extension exposes language server settings, for example the lookahead limit
+> (`parol-vscode.max_k`) and formatting options (`parol-vscode.formatting.*`).
+> 
+> For Neovim, Helix, Emacs, and other editors that work with standard LSP clients, see
+> [Editor Support](./EditorSupport.md).
