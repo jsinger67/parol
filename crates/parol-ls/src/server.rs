@@ -63,17 +63,13 @@ pub(crate) struct Server {
 
     /// Aggregated formatting settings
     formatting_settings: FormattingSettings,
-
-    /// Client capability negotiation result for document symbols.
-    supports_hierarchical_document_symbols: bool,
 }
 
 impl Server {
-    pub(crate) fn new(max_k: usize, supports_hierarchical_document_symbols: bool) -> Self {
+    pub(crate) fn new(max_k: usize) -> Self {
         Self {
             max_k,
             formatting_settings: FormattingSettings::default(),
-            supports_hierarchical_document_symbols,
             ..Default::default()
         }
     }
@@ -405,8 +401,7 @@ impl Server {
         if self.ensure_document(uri, connection.clone())
             && let Some(document_state) = self.documents.get(uri)
         {
-            return document_state
-                .document_symbols(params, self.supports_hierarchical_document_symbols);
+            return document_state.document_symbols();
         }
         DocumentSymbolResponse::Nested(Vec::new())
     }

@@ -15,11 +15,10 @@ use crate::{
     utils::{extract_text_range, location_to_range, to_markdown},
 };
 use lsp_types::{
-    DocumentChanges, DocumentFormattingParams, DocumentSymbol, DocumentSymbolParams,
-    DocumentSymbolResponse, Hover, HoverContents::Markup, HoverParams, Location, MarkupContent,
-    MarkupKind, OneOf, OptionalVersionedTextDocumentIdentifier, Position, PrepareRenameResponse,
-    Range, RenameParams, SymbolInformation, SymbolKind, TextDocumentEdit,
-    TextDocumentPositionParams, TextEdit, Uri, WorkspaceEdit,
+    DocumentChanges, DocumentFormattingParams, DocumentSymbol, DocumentSymbolResponse, Hover,
+    HoverContents::Markup, HoverParams, MarkupContent, MarkupKind, OneOf,
+    OptionalVersionedTextDocumentIdentifier, Position, PrepareRenameResponse, Range, RenameParams,
+    SymbolKind, TextDocumentEdit, TextDocumentPositionParams, TextEdit, WorkspaceEdit,
 };
 use parol::TerminalKind;
 #[allow(unused_imports)]
@@ -469,49 +468,11 @@ impl ParolLsGrammar {
         }
     }
 
-    pub(crate) fn document_symbols(
-        &self,
-        params: DocumentSymbolParams,
-        _input: &str,
-        supports_hierarchical_document_symbols: bool,
-    ) -> DocumentSymbolResponse {
-        if supports_hierarchical_document_symbols {
-            return DocumentSymbolResponse::Nested(self.symbols.clone());
-        }
-        let mut flat_symbols = Vec::new();
-        Self::collect_flat_symbols(
-            &self.symbols,
-            &params.text_document.uri,
-            None,
-            &mut flat_symbols,
-        );
-        DocumentSymbolResponse::Flat(flat_symbols)
-    }
-
-    fn collect_flat_symbols(
-        symbols: &[DocumentSymbol],
-        uri: &Uri,
-        container_name: Option<&str>,
-        target: &mut Vec<SymbolInformation>,
-    ) {
-        for symbol in symbols {
-            #[allow(deprecated)]
-            target.push(SymbolInformation {
-                name: symbol.name.clone(),
-                kind: symbol.kind,
-                tags: symbol.tags.clone(),
-                deprecated: symbol.deprecated,
-                location: Location {
-                    uri: uri.clone(),
-                    range: symbol.selection_range,
-                },
-                container_name: container_name.map(ToOwned::to_owned),
-            });
-
-            if let Some(children) = symbol.children.as_ref() {
-                Self::collect_flat_symbols(children, uri, Some(symbol.name.as_str()), target);
-            }
-        }
+    pub(crate) fn document_symbols(&self) -> DocumentSymbolResponse {
+        // Always return nested symbols: editors that do not declare
+        // `hierarchicalDocumentSymbolSupport` silently ignore the deprecated
+        // flat `SymbolInformation[]` response, leaving their outline empty.
+        DocumentSymbolResponse::Nested(self.symbols.clone())
     }
 
     pub(crate) fn prepare_rename(
@@ -1130,5 +1091,48 @@ impl Display for UserTypeName {
             write!(f, "::{}", id.identifier.identifier)?;
         }
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn document_symbols_always_returns_nested_response() {
+        let input = r#"%start S
+%scanner Esc {
+    %skip BAD
+}
+
+%%
+
+S: <Esc>"x";
+BAD: "bad";
+GOOD: <Esc>"good";
+WS: /[ \t\r\n]+/;
+"#;
+        let mut grammar = ParolLsGrammar::default();
+        crate::parol_ls_parser::parse(input, std::path::Path::new("sample.par"), &mut grammar)
+            .unwrap();
+
+        assert!(
+            !grammar.symbols.is_empty(),
+            "parsing the sample grammar should yield document symbols"
+        );
+
+        // Editors that do not declare hierarchicalDocumentSymbolSupport silently
+        // ignore the deprecated flat SymbolInformation[] response, leaving their
+        // outline empty. The server must therefore always answer with nested
+        // DocumentSymbols.
+        #[allow(deprecated)]
+        match grammar.document_symbols() {
+            DocumentSymbolResponse::Nested(symbols) => {
+                assert_eq!(symbols.len(), grammar.symbols.len());
+            }
+            DocumentSymbolResponse::Flat(_) => {
+                panic!("document_symbols must never return the flat SymbolInformation[] response");
+            }
+        }
     }
 }

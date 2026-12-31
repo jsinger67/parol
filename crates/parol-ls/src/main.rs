@@ -167,10 +167,7 @@ fn main_loop(connection: Arc<Connection>, config: Config) -> Result<(), Box<dyn 
         config.initialization_options()
     );
     // First initialize the server with the lookahead from the server invocation
-    let server = Arc::new(Mutex::new(server::Server::new(
-        config.lookahead(),
-        config.supports_hierarchical_document_symbols(),
-    )));
+    let server = Arc::new(Mutex::new(server::Server::new(config.lookahead())));
     // Then update properties from client configuration (i.e. settings).
     server
         .lock()
